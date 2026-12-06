@@ -1,0 +1,3 @@
+<?php
+function whatsappReady(): bool { global $site; return (bool)preg_match('/^[1-9][0-9]{7,14}$/',$site['whatsapp']); }
+function whatsappButton($label='Enquire on WhatsApp',$message='Hello Saboo Plywood, please help me with plywood sheet specifications, pricing and availability.',$class='btn'): void { global $site; if(whatsappReady()) echo '<a class="'.e($class).'" target="_blank" rel="noopener" href="https://wa.me/'.e($site['whatsapp']).'?text='.rawurlencode($message).'">'.icon('message-circle').e($label).'</a>'; else echo '<button type="button" class="'.e($class).'" disabled title="WhatsApp contact is not configured">'.icon('message-circle').e($label).' · unavailable</button>'; }

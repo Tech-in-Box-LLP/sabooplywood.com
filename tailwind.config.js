@@ -1,0 +1,1 @@
+module.exports = {content:['./*.php','./includes/*.php','./functions/*.php','./assets/js/*.js'],theme:{extend:{colors:{forest:'#3e281c',gold:'#9b622f',ivory:'#fcf8f2'}}},plugins:[]};

@@ -1,0 +1,2 @@
+<?php
+return json_decode('[{"id": 1, "name": "CenturyPly", "slug": "centuryply", "logo": "", "description": "Illustrative plywood collection. Product range, brand availability and dealership status require confirmation."}, {"id": 2, "name": "Greenply", "slug": "greenply", "logo": "", "description": "Illustrative plywood collection. Product range, brand availability and dealership status require confirmation."}]', true);

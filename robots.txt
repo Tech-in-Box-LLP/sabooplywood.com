@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /data/
+Disallow: /includes/
+Disallow: /functions/
+Sitemap: https://sabooplywood.com/sitemap.xml

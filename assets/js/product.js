@@ -1,0 +1,18 @@
+'use strict';
+(()=>{
+const dataNode=document.querySelector('#product-data');if(!dataNode)return;
+const p=JSON.parse(dataNode.textContent),form=document.querySelector('#product-options'),quantity=document.querySelector('#quantity'),keys=Object.keys(p.variants[0]),unit=p.unit||'units';
+const ready=/^[1-9][0-9]{7,14}$/.test(p.whatsapp);
+const optionValue=key=>form.elements.namedItem(key)?.value||'';
+const clampQuantity=()=>{const n=Math.max(1,Math.min(100,Math.trunc(Number(quantity.value)||1)));quantity.value=n;return n;};
+function updateSummary(){const n=clampQuantity(),singleUnit=unit.replace(/s$/i,''),summary=[...keys.map(optionValue),`${n} ${n===1?singleUnit:unit}`].join(' · ');document.querySelector('#selection-summary').textContent=summary;const sticky=document.querySelector('.mobile-product-summary');if(sticky)sticky.textContent=summary;document.querySelector('[data-quantity="-1"]').disabled=n<=1;document.querySelector('[data-quantity="1"]').disabled=n>=100;}
+function syncVariants(){keys.forEach((key,index)=>{const inputs=[...form.querySelectorAll('input[type="radio"]')].filter(i=>i.name===key);inputs.forEach(input=>{input.disabled=!p.variants.some(v=>v[key]===input.value&&keys.slice(0,index).every(previous=>v[previous]===optionValue(previous)));});if(!inputs.some(i=>i.checked&&!i.disabled)){const first=inputs.find(i=>!i.disabled);if(first)first.checked=true;}});updateSummary();}
+form.querySelectorAll('input[type="radio"]').forEach(input=>input.addEventListener('change',syncVariants));
+document.querySelectorAll('[data-quantity]').forEach(button=>button.addEventListener('click',()=>{quantity.value=clampQuantity()+Number(button.dataset.quantity);updateSummary();}));quantity.addEventListener('change',updateSummary);quantity.addEventListener('blur',updateSummary);quantity.addEventListener('input',()=>{if(quantity.value!=='')updateSummary();});
+form.addEventListener('submit',event=>{event.preventDefault();if(!ready)return;if(!p.variants.some(v=>keys.every(key=>v[key]===optionValue(key))))return;const options=keys.map(key=>`${key}: ${optionValue(key)}`).join('\n');const message=`Hello Saboo Plywood,\n\nI would like to enquire about this product:\n\nProduct: ${p.name}\nBrand: ${p.brand}\nCategory: ${p.category}\n${options}\nQuantity: ${clampQuantity()} ${p.unit}\n\nProduct Link: ${p.url}\n\nPlease share pricing and availability.\n\nThank you.`;window.open(`https://wa.me/${p.whatsapp}?text=${encodeURIComponent(message)}`,'_blank','noopener');});
+const main=document.querySelector('#main-product-image'),zoom=document.querySelector('.zoom-dialog');
+document.querySelectorAll('.thumbnail').forEach(button=>button.addEventListener('click',()=>{main.src=button.dataset.image;zoom.querySelector('img').src=button.dataset.image;document.querySelectorAll('.thumbnail').forEach(other=>{other.classList.toggle('active',other===button);other.setAttribute('aria-pressed',String(other===button));});}));
+document.querySelector('.gallery-main').addEventListener('click',()=>zoom.showModal());document.querySelector('.zoom-close').addEventListener('click',()=>zoom.close());zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
+const mobile=document.querySelector('.mobile-enquiry');if(mobile){mobile.classList.add('product-mobile-bar');mobile.innerHTML='<div><strong>Price on request</strong><span class="mobile-product-summary"></span></div><button type="button" class="btn"'+(ready?'':' disabled')+'>'+(ready?'Request quote':'Quote unavailable')+'</button>';mobile.querySelector('button').addEventListener('click',()=>form.requestSubmit());}
+syncVariants();
+})();

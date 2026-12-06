@@ -1,0 +1,1 @@
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.php">Home</a><?php foreach($crumbs as $label=>$href):?><span>/</span><?php if($href):?><a href="<?=e($href)?>"><?=e($label)?></a><?php else:?><span aria-current="page"><?=e($label)?></span><?php endif;?><?php endforeach;?></nav>
