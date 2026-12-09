@@ -1,21 +1,33 @@
 <?php
 require 'functions/helpers.php';
-pageStart('Plywood Guide & Articles','Practical reading on plywood types, product details and preparing a clear quote request.');
-$posts=[
-    ['plywood-selection-checklist','A simple checklist before choosing plywood','Gather the application, required dimensions and quantity before comparing sheets. Always confirm the product grade and specifications for your use.','Choosing plywood','photo-1504148455328-c376907d081c','6 min read'],
-    ['understanding-plywood-specifications','How to read plywood product details','Learn which product details to verify, from thickness and dimensions to grade and manufacturer guidance.','Product guide','photo-1620626011761-996317b8d101','5 min read'],
-    ['requesting-a-plywood-quote','What to include in a plywood quote request','A few clear details can make it easier to discuss availability and pricing for your plywood requirement.','Buying guide','photo-1518012312832-96aea3c91144','4 min read'],
-    ['choosing-a-plywood-type','Questions to ask when comparing plywood types','Compare the intended use, grade and manufacturer documentation before choosing a panel.','Choosing plywood','photo-1681752972950-6229ca099fbc','5 min read'],
-    ['measuring-for-sheet-goods','Planning sheet sizes for a project','Record your required dimensions and confirm available sheet sizes before planning cuts.','Project planning','photo-1690768162439-7ca7a1813038','4 min read'],
-    ['checking-product-availability','What to confirm before ordering materials','Check the exact product, quantity, current availability and delivery terms with the seller.','Buying guide','photo-1621295693450-080546d2ec8e','3 min read'],
-];
-$query=is_string($_GET['q']??null)?trim($_GET['q']):'';
+$query=is_string($_GET['q']??null)?mb_substr(trim($_GET['q']),0,100):'';
 $topic=is_string($_GET['topic']??null)?$_GET['topic']:'';
-$topics=array_values(array_unique(array_column($posts,3)));
-$visiblePosts=array_values(array_filter($posts,fn($post)=>(!$topic||$post[3]===$topic)&&(!$query||stripos($post[1].' '.$post[2].' '.$post[3],$query)!==false)));
+$topics=blogTopics();
+$list=blogPosts($query,$topic,(int)($_GET['page']??1));
+$posts=$list['posts'];
+// The newest article leads the first page when nothing is being filtered.
+$lead=($query===''&&$topic===''&&$list['page']===1&&$posts)?array_shift($posts):null;
+$link=fn(array $post)=>'blog-post.php?slug='.rawurlencode($post['slug']);
+pageStart('Plywood Guide & Articles','Practical reading on plywood types, product details and preparing a clear quote request.');
 ?>
 <div class="container utility-breadcrumb"><?php $crumbs=['Blog'=>''];include 'includes/breadcrumb.php';?></div>
 <section class="project-hero blog-hero"><div class="container project-hero-inner"><div><span class="eyebrow">SABOO PLYWOOD JOURNAL</span><h1>Useful notes<br>for your next build.</h1><p>Read about plywood selection, product details and preparing a clear enquiry.</p></div><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1000&q=85" alt="Workshop table and woodworking tools" width="1000" height="650" fetchpriority="high"></div></section>
-<section class="container blog-controls"><nav aria-label="Filter articles"><a class="<?=$topic===''?'selected':''?>" href="blog.php">All</a><?php foreach($topics as $label):?><a class="<?=$topic===$label?'selected':''?>" href="blog.php?<?=e(http_build_query(['topic'=>$label]))?>"><?=e($label)?></a><?php endforeach;?></nav><form action="blog.php" role="search"><label class="sr-only" for="blog-search">Search articles</label><input id="blog-search" name="q" type="search" value="<?=e($query)?>" placeholder="Search articles"><button aria-label="Search articles"><?=icon('search')?></button></form></section>
-<section class="container section blog-listing"><div class="section-heading"><div><span class="eyebrow">FROM THE JOURNAL</span><h2>Articles & guides</h2></div><span><?=count($visiblePosts)?> articles</span></div><div class="blog-grid"><?php foreach($visiblePosts as [$slug,$title,$summary,$category,$image,$reading]):?><article class="blog-card"><a href="blog-post.php?slug=<?=e($slug)?>"><img src="https://images.unsplash.com/<?=e($image)?>?auto=format&fit=crop&w=900&q=85" alt="<?=e($title)?>" width="900" height="600" loading="lazy"></a><div><span class="blog-category"><?=e($category)?></span><h3><a href="blog-post.php?slug=<?=e($slug)?>"><?=e($title)?></a></h3><p><?=e($summary)?></p><div class="blog-meta"><span><?=e($reading)?></span><a href="blog-post.php?slug=<?=e($slug)?>">Read article <?=icon('arrow-right')?></a></div></div></article><?php endforeach;?></div><?php if(!$visiblePosts):?><p class="blog-empty">No articles match that search. <a href="blog.php">Clear filters</a></p><?php endif;?></section>
+<section class="container blog-controls">
+    <nav aria-label="Filter articles"><a class="<?=$topic===''?'selected':''?>" href="blog.php">All</a><?php foreach($topics as $slug=>$label):?><a class="<?=$topic===$slug?'selected':''?>" href="blog.php?<?=e(http_build_query(['topic'=>$slug]))?>"><?=e($label)?></a><?php endforeach;?></nav>
+    <form action="blog.php" role="search"><label class="sr-only" for="blog-search">Search articles</label><input id="blog-search" name="q" type="search" value="<?=e($query)?>" placeholder="Search articles"><button aria-label="Search articles"><?=icon('search')?></button></form>
+</section>
+<?php if($lead):?>
+<article class="container blog-featured">
+    <a href="<?=e($link($lead))?>"><img src="<?=e($lead['image'])?>" alt="<?=e($lead['image_alt'])?>" width="900" height="600"></a>
+    <div><span class="eyebrow">LATEST<?=$lead['topic']!==''?' · '.e(mb_strtoupper($lead['topic'])):''?></span><h2><a href="<?=e($link($lead))?>"><?=e($lead['title'])?></a></h2><p><?=e($lead['excerpt'])?></p><div class="blog-meta"><span><?=e($lead['date'])?> · <?=e($lead['reading'])?></span><a href="<?=e($link($lead))?>">Read article <?=icon('arrow-right')?></a></div></div>
+</article>
+<?php endif;?>
+<section class="container section blog-listing">
+    <div class="section-heading"><div><span class="eyebrow">FROM THE JOURNAL</span><h2>Articles &amp; guides</h2></div><span><?=plural($list['total'],'article')?></span></div>
+    <div class="blog-grid"><?php foreach($posts as $post):?>
+        <article class="blog-card"><a href="<?=e($link($post))?>"><img src="<?=e($post['image'])?>" alt="<?=e($post['image_alt'])?>" width="900" height="600" loading="lazy"></a><div><?php if($post['topic']!==''):?><span class="blog-category"><?=e($post['topic'])?></span><?php endif;?><h3><a href="<?=e($link($post))?>"><?=e($post['title'])?></a></h3><p><?=e($post['excerpt'])?></p><div class="blog-meta"><span><?=e($post['date'])?> · <?=e($post['reading'])?></span><a href="<?=e($link($post))?>">Read <?=icon('arrow-right')?></a></div></div></article>
+    <?php endforeach;?></div>
+    <?php if(!$list['total']):?><p class="blog-empty"><?=$query!==''||$topic!==''?'No articles match that search. <a href="blog.php">Clear filters</a>':'Articles are coming soon.'?></p><?php endif;?>
+    <?php if($list['pages']>1):?><nav class="pagination" aria-label="Article pages"><?php for($i=1;$i<=$list['pages'];$i++):?><a <?=$i===$list['page']?'aria-current="page"':''?> href="blog.php?<?=e(http_build_query(array_filter(['q'=>$query,'topic'=>$topic])+['page'=>$i]))?>"><?=$i?></a><?php endfor;?></nav><?php endif;?>
+</section>
 <?php pageEnd();?>

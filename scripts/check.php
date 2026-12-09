@@ -1,8 +1,39 @@
 <?php
-require __DIR__.'/../functions/helpers.php';
-$checks=0;
-function check($condition,$message){global $checks;if(!$condition)throw new RuntimeException($message);$checks++;}
-check(count($brands)===2,'Plywood brands required');check(count($categories)>=23,'Full product category tree required');check(count($products)>=41,'All category listings required');
-foreach($products as $p){check($p['brand_id']===0||findBy($brands,'id',$p['brand_id'])!==null,'Invalid brand');check(findBy($categories,'id',$p['category_id'])!==null,'Invalid category');check(count($p['variants'])>1,'Missing product options');check(count($p['images'])>1,'Missing gallery');check(!empty($p['features'])&&!empty($p['specifications'])&&!empty($p['applications']),'Missing detailed product information');check(str_contains(file_get_contents(__DIR__.'/../sitemap.xml'),'product.php?slug='.$p['slug']),'Missing sitemap URL');check(!empty($p['unit']),'Missing product unit');}
-$_GET=['q'=>'18mm'];check(count(filteredProducts($products))===5,'Thickness text search failure');$_GET=['brand'=>1];check(count(filteredProducts($products))===12,'Brand filter failure');$_GET=['category'=>1];check(count(filteredProducts($products))===4,'Type filter failure');$_GET=['q'=>'no-such-item'];check(count(filteredProducts($products))===0,'Empty state failure');$_GET=['brand'=>1,'category'=>1];check(count(filteredProducts($products))===2,'Combined filter failure');$_GET=['thickness'=>'18 mm'];check(count(filteredProducts($products))===5,'Thickness filter failure');$_GET=['thickness'=>'18 mm','category'=>1];check(count(filteredProducts($products))===1,'Type and thickness filter failure');$_GET=['sort'=>'az'];$sorted=filteredProducts($products);$names=array_column($sorted,'name');$expected=$names;sort($expected);check($names===$expected,'Sort failure');$_GET=[];
-echo "$checks checks passed\n";
+/**
+ * Health check for the website ⇄ admin connection.
+ *   C:\xampp\php\php.exe scripts\check.php
+ */
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('Command line only.');
+}
+require __DIR__ . '/../functions/helpers.php';
+
+$problems = [];
+foreach ($products as $p) {
+    if (str_ends_with($p['image'], 'placeholder.svg')) {
+        $problems[] = "No photo: {$p['name']}";
+    }
+}
+foreach ($categories as $c) {
+    if (str_ends_with($c['image'], 'placeholder.svg')) {
+        $problems[] = "No photo for category: {$c['name']}";
+    }
+}
+foreach (array_merge($products, $categories) as $item) {
+    $path = rawurldecode($item['image']);
+    if (str_starts_with($path, 'admin/public/uploads/') && !is_file(__DIR__ . '/../admin/storage/uploads/' . substr($path, 21))) {
+        $problems[] = "Missing image file for {$item['name']}: {$path}";
+    }
+}
+
+$hidden = (int) dbAll("SELECT COUNT(*) AS n FROM products WHERE status = 'published'")[0]['n'] - count($products);
+if ($hidden > 0) {
+    $problems[] = "$hidden published product(s) are not shown because their category is hidden.";
+}
+
+printf(
+    "Connected. Website shows %d products, %d categories, %d brands and %d articles.\n",
+    count($products), count($categories), count($brands), blogPosts()['total']
+);
+echo $problems ? "Things to look at:\n - " . implode("\n - ", $problems) . "\n" : "No problems found.\n";

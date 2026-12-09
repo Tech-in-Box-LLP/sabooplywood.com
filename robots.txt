@@ -1,7 +1,10 @@
 User-agent: *
 Allow: /
+Allow: /admin/public/uploads/
+Disallow: /admin/
 Disallow: /config/
-Disallow: /data/
+Disallow: /database/
 Disallow: /includes/
 Disallow: /functions/
+Disallow: /scripts/
 Sitemap: https://sabooplywood.com/sitemap.xml

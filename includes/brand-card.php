@@ -1,1 +1,0 @@
-<article class="brand-card"><a href="brand.php?slug=<?=e($brand['slug'])?>"><span class="brand-wordmark brand-<?=e($brand['slug'])?>"><?=e($brand['name'])?></span><span class="brand-caption">Sample brand collection <?=icon('arrow-up-right')?></span></a></article>

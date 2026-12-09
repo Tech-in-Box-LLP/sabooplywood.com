@@ -6,3 +6,6 @@ document.querySelector('select[form="catalogue-filters"]')?.addEventListener('ch
 
 const filterToggle=document.querySelector('.mobile-filter-toggle');
 filterToggle?.addEventListener('click',()=>{const open=catalogueForm.classList.toggle('filters-open');filterToggle.setAttribute('aria-expanded',String(open));});
+
+const categorySearch=document.querySelector('#category-search');
+categorySearch?.addEventListener('input',()=>{const q=categorySearch.value.toLowerCase().trim();let shown=0;document.querySelectorAll('[data-category-group]').forEach(group=>{const whole=group.dataset.categoryGroup.includes(q);let matches=0;group.querySelectorAll('[data-category]').forEach(card=>{card.hidden=!(whole||card.dataset.category.includes(q));if(!card.hidden)matches++;});group.hidden=!(whole||matches);if(!group.hidden)shown++;});document.querySelector('#categories-empty').hidden=shown>0;});

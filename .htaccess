@@ -1,8 +1,15 @@
 Options -Indexes
 DirectoryIndex index.php
-<FilesMatch "^(package(-lock)?\.json|tailwind\.config\.js|README\.md)$">
+<FilesMatch "^(package(-lock)?\.json|tailwind\.config\.js|README\.md|\.gitignore|\.env)$">
 Require all denied
 </FilesMatch>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Never serve the git history.
+RewriteRule (^|/)\.git(/|$) - [F,L]
+# The sitemap is generated from the database.
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"

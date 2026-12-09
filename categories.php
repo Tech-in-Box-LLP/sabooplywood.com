@@ -1,23 +1,43 @@
 <?php
 require 'functions/helpers.php';
 pageStart('Product Categories','Browse plywood, doors, laminates, veneer, boards and other product categories at Saboo Plywood.');
+$subCount=array_sum(array_map(fn($g)=>count($g['items']),$categoryGroups));
 ?>
 <div class="container utility-breadcrumb"><?php $crumbs=['Categories'=>''];include 'includes/breadcrumb.php';?></div>
-<section class="container category-directory-intro"><span class="eyebrow">BROWSE OUR RANGE</span><h1>Categories & subcategories</h1><p>Choose a category to explore its product types. Product details, brands and availability can be confirmed with us.</p></section>
-<section class="container category-tree" aria-label="Product categories">
-    <?php foreach($categoryGroups as $group): ?>
-        <section class="category-tree-group" id="<?=e($group['slug'])?>">
-            <div class="category-tree-heading"><div><span class="eyebrow">PRODUCT CATEGORY</span><h2><a href="category-group.php?slug=<?=e($group['slug'])?>"><?=e($group['name'])?></a></h2></div><span class="category-item-count"><?=count($group['items'])?> <?=count($group['items'])===1?'subcategory':'subcategories'?></span></div>
-            <p><?=e($group['description'])?></p>
-            <div class="category-tree-items">
-                <?php foreach($group['items'] as $item):
-                    $href=isset($item['catalogue_slug'])?'category.php?slug='.$item['catalogue_slug']:'category-item.php?slug='.$item['slug'];
-                ?>
-                    <a href="<?=e($href)?>"><span><?=e($item['name'])?></span><?=icon('arrow-up-right')?></a>
-                <?php endforeach; ?>
-            </div>
+<section class="container category-directory-intro">
+    <span class="eyebrow">BROWSE OUR RANGE</span>
+    <h1>Categories &amp; subcategories</h1>
+    <p><?=plural(count($categoryGroups),'category','categories')?>, <?=plural($subCount,'subcategory','subcategories')?> and <?=plural(count($products),'product')?>. Choose a type to see what is listed.</p>
+    <label class="directory-search"><?=icon('search')?><input id="category-search" type="search" placeholder="Find a category…" aria-label="Find a category" autocomplete="off"></label>
+    <?php if(count($categoryGroups)>1):?><nav class="category-jump" aria-label="Jump to a category"><?php foreach($categoryGroups as $group):?><a href="#<?=e($group['slug'])?>"><?=icon($group['icon'])?><?=e($group['name'])?></a><?php endforeach;?></nav><?php endif;?>
+</section>
+
+<div class="container category-sections">
+    <?php foreach($categoryGroups as $group): $total=count(productsIn($group)); ?>
+        <section class="category-section" id="<?=e($group['slug'])?>" data-category-group="<?=e(mb_strtolower($group['name']))?>">
+            <header class="category-section-head">
+                <img src="<?=e($group['image'])?>" alt="<?=e($group['image_alt'])?>" width="320" height="220" loading="lazy">
+                <div>
+                    <h2><a href="<?=e(categoryUrl($group))?>"><?=e($group['name'])?></a></h2>
+                    <?php if($group['description']!==''):?><p><?=e($group['description'])?></p><?php endif;?>
+                    <span><?=$group['items']?plural(count($group['items']),'subcategory','subcategories').' · ':''?><?=plural($total,'product')?></span>
+                </div>
+                <a class="btn btn-outline" href="<?=e(categoryUrl($group))?>">View all <?=icon('arrow-right')?></a>
+            </header>
+            <?php if($group['items']):?>
+                <div class="category-sub-cards">
+                    <?php foreach($group['items'] as $item):?>
+                        <a href="<?=e(categoryUrl($item))?>" data-category="<?=e(mb_strtolower($item['name']))?>">
+                            <img src="<?=e($item['image'])?>" alt="<?=e($item['image_alt'])?>" width="360" height="240" loading="lazy">
+                            <span><strong><?=e($item['name'])?></strong><small><?=plural(count(productsIn($item)),'product')?></small></span>
+                        </a>
+                    <?php endforeach;?>
+                </div>
+            <?php endif;?>
         </section>
     <?php endforeach; ?>
-</section>
-<section class="container category-note"><div><?=icon('info')?><p>Explore products in every listed subcategory. Photos and descriptions are illustrative; confirm the exact product, brand, specifications, price and availability with us.</p></div><a class="btn" href="products.php">Browse all products <?=icon('arrow-right')?></a></section>
+    <div id="categories-empty" class="empty-state" <?=$categoryGroups?'hidden':''?>><?=icon('search')?><h2>No matching categories</h2><p>Try another name, or browse all products.</p></div>
+</div>
+
+<section class="container category-note"><div><?=icon('info')?><p>Confirm the exact product, brand, specifications, price and availability with us before ordering.</p></div><a class="btn" href="products.php">Browse all products <?=icon('arrow-right')?></a></section>
 <?php pageEnd();?>
