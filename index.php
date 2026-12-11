@@ -27,7 +27,7 @@ $heroCtrl=function() use($heroTotal){ ?><div class="hs-ctrl"><button type="butto
     <aside class="shop-departments"><div class="department-heading"><?=icon('layers')?> Categories</div><?php foreach($categoryGroups as $group):?><a href="category-group.php?slug=<?=e($group['slug'])?>"><?=e($group['name'])?> <?=icon('chevron-right')?></a><?php endforeach;?><div class="department-help"><span>Looking for something specific?</span><a href="contact.php">Ask about a product <?=icon('arrow-right')?></a></div></aside>
     <div class="hs" data-hero-slider data-autoplay role="region" aria-roledescription="carousel" aria-label="Featured categories">
     <div class="hs-track">
-    <div class="store-banner hs-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of <?=$heroTotal?>"><div class="store-banner-copy"><span class="eyebrow">SABOO PLYWOOD</span><h1>Materials for<br>every space.</h1><p>From marine plywood and flush doors to laminates, veneers and kitchen hardware — everything for your furniture and interiors, in one place. Choose a category, see the brands, then get a quote on WhatsApp.</p><a href="categories.php" class="btn">Explore Categories <?=icon('arrow-right')?></a><span class="banner-footnote">Get a free quote on WhatsApp.</span></div><div class="store-banner-image"><img src="https://images.unsplash.com/photo-1690768162439-7ca7a1813038?auto=format&fit=crop&w=1000&q=90" alt="Stacked plywood sheet edges showing layered construction" width="1000" height="850" fetchpriority="high"><span class="sheet-tag"><?=icon('layers')?><strong>Find your material.<small>Sheets, doors, laminates &amp; more.</small></strong></span><?php $heroCtrl();?></div></div>
+    <div class="store-banner hs-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of <?=$heroTotal?>"><div class="store-banner-copy"><span class="eyebrow">SABOO PLYWOOD</span><h1>Materials for<br>every space.</h1><p>From marine plywood and flush doors to laminates, veneers and kitchen hardware — everything for your furniture and interiors, in one place. Choose a category, see the brands, then get a quote on WhatsApp.</p><a href="categories.php" class="btn">Explore Categories <?=icon('arrow-right')?></a></div><div class="store-banner-image"><img src="https://images.unsplash.com/photo-1690768162439-7ca7a1813038?auto=format&fit=crop&w=1000&q=90" alt="Stacked plywood sheet edges showing layered construction" width="1000" height="850" fetchpriority="high"><span class="sheet-tag"><?=icon('layers')?><strong>Find your material.<small>Sheets, doors, laminates &amp; more.</small></strong></span><?php $heroCtrl();?></div></div>
     <?php foreach($heroSlides as $n=>$sl):$g=$sl['group'];$gb=count($g['brand_ids']??[]);?>
     <div class="store-banner hs-slide" role="group" aria-roledescription="slide" aria-label="<?=$n+2?> of <?=$heroTotal?>" aria-hidden="true"><div class="store-banner-copy"><span class="eyebrow"><?=e(mb_strtoupper($g['name']))?></span><h2><?=$sl['title']?></h2><p><?=e($sl['text'])?></p><a href="<?=e(categoryUrl($g))?>" class="btn"><?=e($sl['cta'])?> <?=icon('arrow-right')?></a><span class="banner-footnote">Get a free quote on WhatsApp.</span></div><div class="store-banner-image"><img src="<?=e($sl['photo']['image'])?>" alt="<?=e($sl['photo']['image_alt'])?>" width="1000" height="850" loading="lazy"><span class="sheet-tag"><?=icon($g['icon'])?><strong><?=e($g['name'])?><small><?=$gb?e(plural($gb,'brand')):'Ask for brands'?></small></strong></span><?php $heroCtrl();?></div></div>
     <?php endforeach;?>
@@ -50,10 +50,21 @@ $heroCtrl=function() use($heroTotal){ ?><div class="hs-ctrl"><button type="butto
     <button type="button" class="bs-btn bs-next" aria-label="Next brands"><?=icon('chevron-right')?></button>
 </div>
 </section></div><?php endif;?>
-<section class="band band-dark" aria-labelledby="band-quote-title"><div class="container band-in">
-    <div class="band-copy"><span class="band-eyebrow">Get a quote</span><h2 id="band-quote-title">Know what you need? Send it on WhatsApp.</h2><p>Share the category, brand, thickness, size and quantity. We reply with current pricing and availability.</p></div>
-    <div class="band-actions"><?php whatsappButton('Get a quote on WhatsApp','Hello Saboo Plywood, I would like a quote. Category, brand, thickness, size and quantity: ','sf-btn sf-btn-wa');?><a class="sf-btn sf-btn-ghost" href="contact.php"><?=icon('send')?> Use the enquiry form</a></div>
+<?php // Director's Talk: text and photo are set in config/director.php.
+$director=require 'config/director.php';
+if($director['message']):$dtPhoto=$director['photo']!==''&&is_file(__DIR__.'/'.$director['photo'])?$director['photo']:'';?>
+<section class="band band-dark dt" aria-labelledby="dt-title"><div class="container dt-in">
+    <figure class="dt-photo">
+        <?php if($dtPhoto):?><img src="<?=e(asset($dtPhoto))?>" alt="<?=e($director['name']?:$director['designation'])?>" width="800" height="1000" loading="lazy"><?php else:?><span class="dt-mark" aria-hidden="true">S<span>／</span></span><?php endif;?>
+    </figure>
+    <div class="dt-copy">
+        <span class="band-eyebrow">Director’s Talk</span>
+        <h2 id="dt-title"><?=e($director['heading'])?></h2>
+        <blockquote><?php foreach($director['message'] as $paragraph):?><p><?=e($paragraph)?></p><?php endforeach;?></blockquote>
+        <p class="dt-sign"><?php if($director['name']!==''):?><strong><?=e($director['name'])?></strong><?php endif;?><span><?=e($director['designation'])?></span></p>
+    </div>
 </div></section>
+<?php endif;?>
 <?php $homeIdeas=projectIdeas();?>
 <section class="container section pj" aria-labelledby="pj-title">
     <div class="pj-head">
@@ -77,42 +88,7 @@ $heroCtrl=function() use($heroTotal){ ?><div class="hs-ctrl"><button type="butto
         </a>
     <?php endforeach;?>
     </div>
-    <div class="pj-cta">
-        <div><strong>Have a project in mind?</strong><span>Share the application, sheet size and approximate quantity and we’ll suggest suitable materials.</span></div>
-        <div class="pj-cta-actions">
-            <?php whatsappButton('Ask on WhatsApp','Hello Saboo Plywood, I am planning a project and would like help choosing materials.','btn btn-wa');?>
-            <a class="btn btn-outline" href="contact.php">Talk to us</a>
-        </div>
-    </div>
 </section>
-<?php $rv=loadReviews();if($rv['reviews']):?>
-<section class="container section rv-section" aria-labelledby="rv-title">
-    <div class="wire-section-heading"><span></span><h2 id="rv-title">What our customers say</h2><span></span></div>
-    <div class="rv-summary">
-        <strong class="rv-score"><?=e(number_format($rv['rating'],1))?></strong>
-        <?=reviewStars($rv['rating'],'rv-stars rv-stars-lg')?>
-        <?php $rvCount='Based on '.plural($rv['count'],$rv['source'].' review');?>
-        <?php if($rv['profile_url']):?><a class="rv-count" href="<?=e($rv['profile_url'])?>" target="_blank" rel="noopener"><?=e($rvCount)?></a><?php else:?><span class="rv-count"><?=e($rvCount)?></span><?php endif;?>
-        <?php if($rv['write_url']):?><a class="btn btn-outline rv-write" href="<?=e($rv['write_url'])?>" target="_blank" rel="noopener">Write a review</a><?php endif;?>
-    </div>
-    <div class="bs rv" data-slider>
-        <button type="button" class="bs-btn bs-prev" aria-label="Previous reviews" disabled><?=icon('chevron-left')?></button>
-        <div class="bs-track"><?php foreach($rv['reviews'] as $r):?>
-            <article class="bs-item rv-card">
-                <header class="rv-top">
-                    <span class="rv-avatar" style="--h:<?=reviewHue($r['name'])?>" aria-hidden="true"><?=e(mb_strtoupper(mb_substr($r['name'],0,1)))?></span>
-                    <div class="rv-who"><strong><?=e($r['name'])?></strong><?php if($age=reviewAge($r['date'])):?><small><?=e($age)?></small><?php endif;?></div>
-                    <?php if($r['source']==='google'):?><span class="rv-g" title="Posted on Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="sr-only">Posted on Google</span></span><?php endif;?>
-                </header>
-                <?=reviewStars($r['rating'])?>
-                <p class="rv-text"><?=nl2br(e($r['text']))?></p>
-                <button type="button" class="rv-more" hidden aria-expanded="false">Read more</button>
-            </article>
-        <?php endforeach;?></div>
-        <button type="button" class="bs-btn bs-next" aria-label="Next reviews"><?=icon('chevron-right')?></button>
-    </div>
-</section>
-<?php endif;?>
 <?php if($homeBlogs):?><section class="container section gd" aria-labelledby="gd-title">
     <div class="gd-head">
         <div><span class="eyebrow">GUIDES &amp; ADVICE</span><h2 id="gd-title">Plywood buying guides</h2></div>
@@ -132,11 +108,7 @@ $heroCtrl=function() use($heroTotal){ ?><div class="hs-ctrl"><button type="butto
     <?php endforeach;?>
     </div>
 </section><?php endif;?>
-<?php $bandPhone=!empty($site['phone'])?preg_replace('/[^+0-9]/','',$site['phone']):'';?>
-<section class="band band-sand" aria-labelledby="band-help-title"><div class="container band-in">
-    <div class="band-copy"><span class="band-eyebrow">Need a hand?</span><h2 id="band-help-title">Not sure which brand or category?</h2><p>Tell us the room, how it will be used and roughly how much you need. We will suggest a suitable category and the brands that offer it.</p></div>
-    <div class="band-actions"><?php whatsappButton('Ask us on WhatsApp','Hello Saboo Plywood, I am not sure which brand or category to choose. My requirement: ','btn btn-wa');?><?php if($bandPhone):?><a class="btn btn-outline" href="tel:<?=e($bandPhone)?>"><?=icon('phone')?> Call <?=e($site['phone'])?></a><?php else:?><a class="btn btn-outline" href="contact.php"><?=icon('send')?> Send an enquiry</a><?php endif;?></div>
-</div></section>
+<?php include 'includes/google-reviews.php';?>
 <?php $homeFaqs=[
     'Is everything listed in stock?'=>'Listings show what we can supply and discuss. Stock changes, so we confirm brand, specification and availability with you before you order.',
     'How do I get a price?'=>$hasProducts?'Open any product, pick your size and quantity, and send the request on WhatsApp — or contact us with the product name, quantity and delivery location.':'Pick a category and brand, then message us on WhatsApp or use the contact form with the thickness, size, quantity and delivery location. We confirm the price in your quote.',
@@ -158,10 +130,6 @@ $hqCols=array_chunk($homeFaqs,(int)ceil(count($homeFaqs)/2),true);?>
             <span class="eyebrow">HELP WITH YOUR ENQUIRY</span>
             <h2 id="hq-title">Questions before you order?</h2>
             <p>Quick answers on stock, pricing, sizes and choosing the right board. Still unsure? Message us and we will help.</p>
-        </div>
-        <div class="hq-actions">
-            <?php whatsappButton('Ask on WhatsApp','Hello Saboo Plywood, I have a question before I order.','btn btn-wa');?>
-            <a class="btn btn-outline" href="contact.php">Send a message</a>
         </div>
     </div>
     <ul class="hq-facts" aria-label="At a glance">

@@ -1,5 +1,5 @@
 {
-  "_note": "Add REAL customer reviews only (copy them from the Google Business Profile). The Reviews section on the home page stays hidden while \"reviews\" is empty. Each review: name, rating (1-5), text, date (YYYY-MM-DD), source (default \"google\"). Set \"summary\" to the real rating/count shown on your profile if there are more reviews than listed here. profile_url / write_url are optional https links (\"see all reviews\" and \"write a review\"). Add \"hidden\": true to a review to switch it off.",
+  "_note": "Add REAL customer reviews only (copy them from the Google Business Profile). While \"reviews\" is empty, the home page shows marked placeholders on localhost only; the live site shows just the review button (or nothing if write_url is empty). Each review: name, rating (1-5), text, date (YYYY-MM-DD), source (default \"google\"). Set \"summary\" to the real rating/count shown on your profile if there are more reviews than listed here. profile_url / write_url are optional https links (\"see all reviews\" and \"write a review\"). Add \"hidden\": true to a review to switch it off.",
   "summary": { "rating": null, "count": null, "source": "Google" },
   "profile_url": "",
   "write_url": "",

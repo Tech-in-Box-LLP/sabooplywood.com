@@ -1,5 +1,5 @@
 <?php
-/* Site header: utility strip, main bar (logo, nav, search, cart, quote) and the mobile drawer. */
+/* Site header: main bar (logo, nav, search, cart, quote) and the mobile drawer. */
 $hdGroups=$categoryGroups??[];
 $hdPage=basename($_SERVER['SCRIPT_NAME'],'.php');
 $hdActive=['index'=>'home','products'=>'products','product'=>'products','category'=>'products','category-group'=>'products','categories'=>'products','brands'=>'brands','brand'=>'brands','projects'=>'projects','about'=>'about','blog'=>'blog','blog-post'=>'blog','contact'=>'contact'][$hdPage]??'';
@@ -38,13 +38,6 @@ if(!$hdShop)unset($hdNav['categories']);
 $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'';
 ?>
 <header class="site-header hd">
-<div class="hd-strip"><div class="container hd-strip-in">
-    <p>Plywood, doors, laminates &amp; hardware — get a free quote on WhatsApp.</p>
-    <div class="hd-strip-links">
-        <?php if($hdPhone):?><a href="tel:<?=e($hdPhone)?>"><?=icon('phone')?><?=e($site['phone'])?></a><?php endif;?>
-        <?php if(whatsappReady()):?><a href="<?=e(whatsappUrl())?>" target="_blank" rel="noopener"><?=waIcon()?>WhatsApp us</a><?php endif;?>
-    </div>
-</div></div>
 <div class="hd-main"><div class="container hd-bar">
     <button type="button" class="icon-button menu-open hd-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="site-drawer"><?=icon('menu')?></button>
     <a href="index.php" class="logo hd-logo" aria-label="Saboo Plywood home"><span class="logo-mark">S<span>／</span></span><span class="hd-wordmark">SABOO<small>PLYWOOD</small></span></a>
