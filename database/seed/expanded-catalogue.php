@@ -115,7 +115,7 @@ $expandedProducts = [
     ],
     [
         'name' => 'Kingtree Joint Board', 'slug' => 'kingtree-joint-board', 'group' => 'Other', 'unit' => 'Boards',
-        'image' => 'photo-1681752972950-6229ca099fbc', 'description' => 'Kingtree Joint Board is listed here as supplied in the business category notes. Confirm the exact manufacturer, board construction, intended use and current product datasheet before ordering. Share the required dimensions and application so the supplier can identify the matching board, joining detail, finish and quantity.',
+        'image' => 'photo-1681752972950-6229ca099fbc', 'description' => 'Kingtree Joint Board is an edge-joined timber panel used for furniture, shelving and interior carpentry. Confirm the exact manufacturer, board construction, intended use and current product datasheet before ordering. Share the required dimensions and application so the supplier can identify the matching board, joining detail, finish and quantity.',
         'features' => ['Confirm the exact product name and manufacturer', 'Request a current datasheet and sample', 'Verify joining details, dimensions and application'],
         'applications' => ['Panel work', 'Furniture enquiries', 'Interior fit-outs'], 'specs' => ['Manufacturer / product code' => 'Confirm exact identification', 'Board construction' => 'Request current datasheet', 'Dimensions / thickness' => 'Confirm current options', 'Joint detail' => 'Review product drawing', 'Application' => 'Confirm with manufacturer'],
         'options' => [['Board size' => 'Confirm stock dimensions', 'Finish' => 'Confirm available finish'], ['Board size' => 'Project requirement', 'Finish' => 'Confirm available finish']],

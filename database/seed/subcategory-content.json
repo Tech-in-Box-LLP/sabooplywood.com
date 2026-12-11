@@ -1,0 +1,97 @@
+{
+ "_note": "About text for each sub-category (slug → paragraphs). Applied once into product_categories.long_description where it is empty.",
+ "content": {
+  "commercial-plywood": [
+   "Commercial plywood is built from layered hardwood veneers bonded with moisture-resistant (MR) glue. It cuts, screws and finishes easily, which makes it the usual choice for wardrobes, shelves, drawers and partitions in dry, well-ventilated rooms.",
+   "For kitchens, bathrooms or other damp areas, marine plywood is the safer choice. Tell us the room, the thickness and the quantity, and we will suggest a suitable board and the brands that supply it."
+  ],
+  "marine-plywood": [
+   "Marine plywood is bonded with water-resistant (BWP-type) glue, so the layers stay together when the board is exposed to moisture. That makes it a preferred base for kitchen cabinets, bathroom vanities, sink units and other humid interiors.",
+   "It costs more than commercial plywood, so it is best used where moisture is a real concern. Share where you plan to use it and we will help you choose the thickness and brand."
+  ],
+  "calibrated-plywood": [
+   "Calibrated plywood is sanded to a uniform, accurate thickness across the whole sheet. That consistency helps joints fit cleanly and gives a flat base for laminates and veneers, which suits modular furniture workshops and CNC cutting.",
+   "If your project needs tight tolerances, tell us the thickness and sheet size and we will confirm what is available."
+  ],
+  "shuttering-plywood": [
+   "Shuttering plywood has a smooth, film-coated face made for concrete formwork. The coating helps the board release cleanly from set concrete and lets it be reused several times, depending on how it is handled and cleaned.",
+   "It is used for slabs, beams, columns and walls. Share your quantity and sheet size and we will confirm brands and availability."
+  ],
+  "flexible-plywood": [
+   "Flexible plywood is made with thin veneers arranged so the sheet bends in one direction without cracking. It is used for curved counters, arched wall features, rounded furniture edges and reception desks.",
+   "The bend radius depends on the thickness and the direction of the bend, so tell us the curve you have in mind and we will suggest a suitable sheet."
+  ],
+  "decorative-plywood": [
+   "Decorative plywood has a strong plywood core with a thin natural wood-veneer face, so you get real grain with the stability of plywood. It is usually finished with polish or lacquer for wardrobes, wall panelling, doors and feature furniture.",
+   "Grain and tone vary by species and batch, so share the look you want and we will confirm what is available."
+  ],
+  "block-board": [
+   "Block board has a core of solid wood strips with veneered faces. The result is a flat, rigid and relatively light panel that holds screws well and resists sagging over longer spans.",
+   "It is a common choice for tabletops, long shelves, doors and partitions. Tell us the span and the load and we will suggest a suitable thickness."
+  ],
+  "flush-door": [
+   "Flush doors have a flat face with no panels or grooves, so they can be painted, laminated or veneered to match the room. The clean look suits bedrooms, bathrooms, offices and apartment interiors.",
+   "Share the opening size and the finish you want and we will confirm the options and brands."
+  ],
+  "mica-laminated-door": [
+   "Mica and laminated doors are faced with a decorative laminate that resists scratches and wipes clean easily. They come in woodgrain and solid colours, which makes them practical for bedrooms, kitchens, bathrooms and busy family homes.",
+   "Tell us the door size and finish and we will confirm what is available."
+  ],
+  "veneer-door": [
+   "Veneer doors carry a thin layer of real wood on the face, giving natural grain and warmth that a laminate cannot copy exactly. They are usually finished with polish or lacquer in teak, walnut or oak tones.",
+   "Grain varies from door to door, so tell us the shade you prefer and we will confirm the options."
+  ],
+  "cnc-door": [
+   "CNC doors are cut by computer-controlled routers into floral, geometric or linear patterns, so the design is precise and repeatable. They work well as a statement main door or a feature door in a living room.",
+   "Share the design you like, the door size and the finish, and we will confirm what can be supplied."
+  ],
+  "decorative-door": [
+   "Decorative doors add character through grooves, raised panels and patterned faces. They suit homes that want something more distinctive than a flat flush door without going to a fully custom design.",
+   "Tell us the room, size and finish and we will show suitable options."
+  ],
+  "wpc-pvc-door": [
+   "WPC and PVC doors are made from wood-plastic composite or PVC, so they do not swell with moisture and are not eaten by termites. That makes them a practical choice for bathrooms, balconies, utility areas and humid regions.",
+   "Share the door size and colour and we will confirm what is available."
+  ],
+  "teak-wood-door": [
+   "Teak wood doors are valued for their natural grain, durability and warm colour. They are commonly chosen for main entrances and premium interiors where a solid-wood look is wanted.",
+   "Wood quality, size and finish affect the price a lot, so share your requirement and we will confirm the options."
+  ],
+  "decorative-laminate": [
+   "Decorative laminates are thin, hard-wearing sheets pressed onto plywood or MDF to give a woodgrain, solid or textured surface. They resist everyday scratches and wipe clean, which suits wardrobes, kitchen shutters, wall panels and office furniture.",
+   "Choose the finish and thickness you need and we will confirm the brands and shades available."
+  ],
+  "decorative-wood-veneer": [
+   "Decorative wood veneer is a thin slice of real timber used to give furniture, doors and wall panels a natural grain. It is bonded onto a plywood or MDF base and finished with polish or lacquer.",
+   "Species, cut and shade change the look, so tell us what you have in mind and we will confirm the options."
+  ],
+  "cement-board-products": [
+   "Cement boards are made from cement and reinforcing fibres, so they stay stable around fire and moisture. They are used for partitions, false ceilings, external cladding and as a tile backing in wet areas.",
+   "Share the thickness and sheet size you need and we will confirm availability."
+  ],
+  "hdhmr-board": [
+   "HDHMR boards (high density, high moisture resistance) have a dense core that holds screws well and resists moisture better than ordinary particle board. They are widely used for modular kitchens, wardrobes and other furniture.",
+   "Tell us the thickness and finish you need and we will confirm the brands and availability."
+  ],
+  "kitchen-hardware": [
+   "Kitchen hardware covers the moving parts and fittings that decide how a modular kitchen feels every day: soft-close hinges, drawer channels, tandem boxes, baskets and handles.",
+   "Hardware is usually chosen along with the cabinet material, so tell us what you are building and we will help you shortlist the brands and parts."
+  ],
+  "mdf-boards": [
+   "MDF is made from fine wood fibres pressed into a smooth, uniform board. The even surface takes paint and laminate well and can be routed into mouldings and profiles, which suits painted cabinets, wall panelling and decorative interior work.",
+   "MDF is best used in dry areas. Share the thickness and finish you need and we will confirm what is available."
+  ],
+  "louvers-sheet": [
+   "Louver sheets have a fluted, linear profile that adds depth and texture to feature walls, TV units and ceilings. They are lightweight and can be fixed directly onto a wall or panel.",
+   "Tell us the wall size and the finish you want and we will confirm the options."
+  ],
+  "stone-veneer-sheet": [
+   "Stone veneer sheets are thin slices of natural stone backed onto a flexible layer. They bring a real stone texture to feature walls and furniture at a fraction of the weight of solid stone.",
+   "Pattern and shade vary by stone and batch, so share the look you want and we will confirm availability."
+  ],
+  "kingtree-joint-board": [
+   "Kingtree joint boards are made from timber strips joined edge to edge, which keeps the panel stable and resistant to warping. They are used for shelves, tabletops and furniture panels where a solid-wood character is wanted.",
+   "Share the size and thickness you need and we will confirm availability."
+  ]
+ }
+}

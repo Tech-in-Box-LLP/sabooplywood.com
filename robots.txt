@@ -7,4 +7,9 @@ Disallow: /database/
 Disallow: /includes/
 Disallow: /functions/
 Disallow: /scripts/
+Disallow: /cart.php
+Disallow: /checkout.php
+Disallow: /order-success.php
+Disallow: /cart-action.php
+
 Sitemap: https://sabooplywood.com/sitemap.xml

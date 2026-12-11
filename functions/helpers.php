@@ -25,12 +25,18 @@ try {
 } catch (PDOException $error) {
     catalogueUnavailable($error);
 }
+/** Without any products the site works as a category and brand directory (no cart, no product search). */
+$hasProducts=(bool)$products;
 
 /** The main category a category belongs to (with its sub-categories in "items"). */
 function mainCategoryOf(array $category): ?array { global $categoryGroups; return findBy($categoryGroups,'id',$category['parent_id']?:$category['id']); }
 /** A main category covers its sub-categories as well. */
 function categoryIds(array $category): array { $group=$category['parent_id']?null:mainCategoryOf($category); return array_merge([$category['id']],array_column($group['items']??[],'id')); }
 function productsIn(array $category): array { global $products; $ids=categoryIds($category); return array_values(array_filter($products,fn($p)=>in_array($p['category_id'],$ids,true))); }
+/** Brands that sell a category (a main category covers its sub-categories). Follows the brand order. */
+function brandsIn(array $category): array { global $brands; $ids=$category['brand_ids']??[]; return array_values(array_filter($brands,fn($b)=>in_array($b['id'],$ids,true))); }
+/** What a brand sells, as a list of ['group'=>main category, 'items'=>its sub-categories the brand covers]. */
+function categoriesOfBrand(array $brand): array { global $categoryGroups; $out=[]; foreach($categoryGroups as $group){ $items=array_values(array_filter($group['items'],fn($i)=>in_array($i['id'],$brand['category_ids']??[],true))); if($items) $out[]=['group'=>$group,'items'=>$items]; } return $out; }
 function categoryUrl(array $category): string { return ($category['parent_id']?'category.php':'category-group.php').'?slug='.rawurlencode($category['slug']); }
 /** The categories a customer actually picks from: sub-categories, plus main categories without any. */
 function leafCategories(): array { global $categoryGroups; $out=[]; foreach($categoryGroups as $group) array_push($out,...($group['items']?:[$group])); return $out; }
@@ -43,15 +49,16 @@ function brandMark(array $brand,string $class='brand-wordmark'): string { return
 function asset(string $path): string { return $path.'?v='.@filemtime(__DIR__.'/../'.$path); }
 function absoluteUrl(string $path): string { global $site; return preg_match('#^https?://#i',$path) ? $path : $site['url'].'/'.ltrim($path,'/'); }
 function pageStart($title,$description,$query='',$image=''): void {
-    global $site,$brands,$categories,$categoryGroups,$products;
+    global $site,$brands,$categories,$categoryGroups,$products,$hasProducts;
     $GLOBALS['pageTitle']=$title;
     $GLOBALS['pageDescription']=$description;
     $GLOBALS['canonical']=$site['url'].'/'.basename($_SERVER['SCRIPT_NAME']).$query;
     $GLOBALS['pageImage']=absoluteUrl($image ?: 'https://images.unsplash.com/photo-1690768162439-7ca7a1813038?auto=format&fit=crop&w=1200');
+    jsonLd(organizationSchema());
     include __DIR__.'/../includes/header.php';
 }
-function pageEnd(): void { global $site,$brands,$categories,$categoryGroups,$products; include __DIR__.'/../includes/footer.php'; }
+function pageEnd(): void { global $site,$brands,$categories,$categoryGroups,$products,$hasProducts; include __DIR__.'/../includes/footer.php'; }
 function renderProducts($items): void { global $brands,$categories,$site; foreach($items as $product) include __DIR__.'/../includes/product-card.php'; }
 function sectionHead($eyebrow,$title,$link='',$label='View all'): void { echo '<div class="section-heading"><div><span class="eyebrow">'.e($eyebrow).'</span><h2>'.e($title).'</h2></div>'; if($link) echo '<a class="text-link" href="'.e($link).'">'.e($label).' '.icon('arrow-up-right').'</a>'; echo '</div>'; }
 function notFound($type): never { http_response_code(404); pageStart($type.' not found','This catalogue entry could not be found.'); echo '<section class="container page-hero"><span class="eyebrow">404</span><h1>'.e($type).' not found</h1><p>Explore our catalogue to find another material.</p><a class="btn" href="products.php">Browse products</a></section>'; pageEnd(); exit; }
-require_once __DIR__.'/products.php'; require_once __DIR__.'/whatsapp.php';
+require_once __DIR__.'/products.php'; require_once __DIR__.'/whatsapp.php'; require_once __DIR__.'/cart.php'; require_once __DIR__.'/seo.php'; require_once __DIR__.'/reviews.php'; require_once __DIR__.'/projects.php';

@@ -1,13 +1,13 @@
 <?php
 require 'functions/helpers.php';
-pageStart('All Products','Browse plywood, doors, laminates, veneer, cement board, hardware and interior panels. Review product details and request current pricing from Saboo Plywood.');
+if(!$hasProducts){header('Location: categories.php',true,301);exit;} // no products listed: the site is a category and brand directory
+pageStart('All Products – Plywood, Doors, Laminates & More','Shop marine and commercial plywood, block board, doors, laminates, veneers, cement board, MDF, HDHMR and kitchen hardware. Filter by type and thickness, see price ranges and request a quote.');
 ?>
 <section class="container page-hero compact-hero">
     <?php $crumbs=['Products'=>''];include 'includes/breadcrumb.php';?>
     <span class="eyebrow">SABOO PLYWOOD CATALOGUE</span>
     <h1>Explore all products</h1>
     <p>Browse our product range by category, compare available options and enquire for a quote.</p>
-    <?php if(hasSamples($products)):?><p class="sample-note">Includes illustrative listings · Confirm specifications, brands and availability before ordering.</p><?php endif;?>
 </section>
 <?php if($categoryGroups):?>
 <section class="container category-strip" aria-label="Browse by category">

@@ -2,7 +2,7 @@
 // Served as /sitemap.xml (see .htaccess). Built from the database, so new items appear by themselves.
 require 'functions/helpers.php';
 
-$paths = ['', 'products.php', 'categories.php', 'brands.php', 'projects.php', 'about.php', 'blog.php', 'contact.php', 'privacy-policy.php'];
+$paths = ['', ...($hasProducts ? ['products.php'] : []), 'categories.php', 'brands.php', 'projects.php', 'about.php', 'blog.php', 'contact.php', 'privacy-policy.php'];
 foreach ($categoryGroups as $group) {
     $paths[] = categoryUrl($group);
     foreach ($group['items'] as $item) {
@@ -10,7 +10,10 @@ foreach ($categoryGroups as $group) {
     }
 }
 foreach ($brands as $brand) {
-    $paths[] = 'brand.php?slug=' . rawurlencode($brand['slug']);
+    // A brand page with neither categories nor products is an enquiry page that stays out of search results.
+    if (!empty($brand['category_ids']) || array_filter($products, fn ($p) => $p['brand_id'] === $brand['id'])) {
+        $paths[] = 'brand.php?slug=' . rawurlencode($brand['slug']);
+    }
 }
 foreach ($products as $product) {
     $paths[] = 'product.php?slug=' . rawurlencode($product['slug']);

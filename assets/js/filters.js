@@ -1,6 +1,10 @@
 'use strict';
 const brandSearch=document.querySelector('#brand-search');
-brandSearch?.addEventListener('input',()=>{let count=0;const q=brandSearch.value.toLowerCase().trim();document.querySelectorAll('[data-brand]').forEach(card=>{card.hidden=!card.dataset.brand.includes(q);if(!card.hidden)count++;});document.querySelector('#brands-empty').hidden=count>0;});
+const brandChips=document.querySelectorAll('.bf-chip');
+let brandGroup=document.querySelector('.bf-chip.is-on')?.dataset.group||'';
+const filterBrands=()=>{let count=0;const q=(brandSearch?.value||'').toLowerCase().trim();document.querySelectorAll('[data-brand]').forEach(card=>{const nameOk=card.dataset.brand.includes(q);const groupOk=!brandGroup||(' '+(card.dataset.groups||'')+' ').includes(' '+brandGroup+' ');card.hidden=!(nameOk&&groupOk);if(!card.hidden)count++;});const empty=document.querySelector('#brands-empty');if(empty)empty.hidden=count>0;const total=document.querySelector('#brands-count');if(total)total.textContent=count;};
+brandSearch?.addEventListener('input',filterBrands);
+brandChips.forEach(chip=>chip.addEventListener('click',()=>{brandGroup=chip.dataset.group||'';brandChips.forEach(other=>{const on=other===chip;other.classList.toggle('is-on',on);other.setAttribute('aria-pressed',String(on));});filterBrands();}));
 const catalogueForm=document.querySelector('#catalogue-filters');
 document.querySelector('select[form="catalogue-filters"]')?.addEventListener('change',()=>catalogueForm?.requestSubmit());
 

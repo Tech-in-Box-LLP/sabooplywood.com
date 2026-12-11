@@ -5,7 +5,7 @@ return array (
   array (
     'slug' => 'plywood-selection-checklist',
     'title' => 'A simple checklist before choosing plywood',
-    'excerpt' => 'Gather the application, required dimensions and quantity before comparing sheets. Always confirm the product grade and specifications for your use.',
+    'excerpt' => 'Know your application, dimensions and quantity before you compare sheets — a five-minute checklist that saves costly mistakes.',
     'topic' => 'Choosing plywood',
     'image' => 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=85',
     'content' => '<p>A clear requirement starts with your project. Before comparing listings, note where the sheet will be used, the dimensions you need and how many sheets you expect to use.</p>
@@ -22,7 +22,7 @@ return array (
   array (
     'slug' => 'understanding-plywood-specifications',
     'title' => 'How to read plywood product details',
-    'excerpt' => 'Learn which product details to verify, from thickness and dimensions to grade and manufacturer guidance.',
+    'excerpt' => 'Thickness, size, grade, glue type: what each detail on a plywood listing means and what to confirm before you buy.',
     'topic' => 'Product guide',
     'image' => 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&q=85',
     'content' => '<p>A product listing is a starting point for a conversation. Check the details that describe the sheet, then ask for current manufacturer documentation where a specification affects your project.</p>
@@ -39,7 +39,7 @@ return array (
   array (
     'slug' => 'requesting-a-plywood-quote',
     'title' => 'What to include in a plywood quote request',
-    'excerpt' => 'A few clear details can make it easier to discuss availability and pricing for your plywood requirement.',
+    'excerpt' => 'The few details that get you a faster, more accurate quote — and what to have ready before you message.',
     'topic' => 'Buying guide',
     'image' => 'https://images.unsplash.com/photo-1518012312832-96aea3c91144?auto=format&fit=crop&w=1200&q=85',
     'content' => '<p>A useful quote request gives the seller enough context to check the right sheet options and current pricing.</p>
@@ -56,7 +56,7 @@ return array (
   array (
     'slug' => 'choosing-a-plywood-type',
     'title' => 'Questions to ask when comparing plywood types',
-    'excerpt' => 'Compare the intended use, grade and manufacturer documentation before choosing a panel.',
+    'excerpt' => 'Marine, commercial, shuttering or decorative? How to match the panel to where and how you’ll use it.',
     'topic' => 'Choosing plywood',
     'image' => 'https://images.unsplash.com/photo-1681752972950-6229ca099fbc?auto=format&fit=crop&w=1200&q=85',
     'content' => '<p>Different products may have different grades, construction and intended uses. Compare the manufacturer details for the exact product you are considering.</p>
@@ -73,7 +73,7 @@ return array (
   array (
     'slug' => 'measuring-for-sheet-goods',
     'title' => 'Planning sheet sizes for a project',
-    'excerpt' => 'Record your required dimensions and confirm available sheet sizes before planning cuts.',
+    'excerpt' => 'Plan cuts around standard sheet sizes, allow for waste and avoid ordering too little or too much.',
     'topic' => 'Project planning',
     'image' => 'https://images.unsplash.com/photo-1690768162439-7ca7a1813038?auto=format&fit=crop&w=1200&q=85',
     'content' => '<p>A short measurement list helps you compare available sheets and ask clearer questions about material quantities.</p>
@@ -90,7 +90,7 @@ return array (
   array (
     'slug' => 'checking-product-availability',
     'title' => 'What to confirm before ordering materials',
-    'excerpt' => 'Check the exact product, quantity, current availability and delivery terms with the seller.',
+    'excerpt' => 'Confirm the exact product, quantity, stock and delivery before you commit, so your project stays on schedule.',
     'topic' => 'Buying guide',
     'image' => 'https://images.unsplash.com/photo-1621295693450-080546d2ec8e?auto=format&fit=crop&w=1200&q=85',
     'content' => '<p>Product pages and sample listings are a starting point. Confirm the actual product and current terms directly with the seller.</p>

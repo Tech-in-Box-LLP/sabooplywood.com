@@ -14,3 +14,13 @@ Free Unsplash photographs used as material and fitting references. These do not 
 - [Wooden kitchen drawer with cutlery organisers](https://unsplash.com/photos/UvRPoegkU2Y) — Orgalux / Unsplash
 
 The expanded sample catalogue uses additional representative images hosted by Unsplash, with image URLs recorded in `data/expanded-catalogue.php`. These are not photographs of the named SKUs. Verify the photographer and source page for each URL before production publication.
+
+## Brand logos
+
+Logos in `assets/images/brands/` are the registered trademarks of their respective owners (CenturyPly, Greenply, Kitply, Archidply, Austin Plywood, Duroply, Sharon Ply, Action Tesa, Greenpanel, Merino, Greenlam, Virgo, Stylam, Royale Touche, Hettich, Häfele, Ebco). They were taken from each brand's official website and are shown only to identify the brands Saboo Plywood can supply. Their use does not imply endorsement by, or an official partnership with, any brand. Before launch, confirm you may use each logo (for example under a dealer or channel-partner arrangement) and remove any brand you do not stock; if a brand supplies an official logo pack, replace the file with it.
+
+Austin Plywood, Ebco and Virgo are white-on-transparent on their own sites, so those three are placed on their brand-colour plate. Hettich is an inline SVG redrawn from the official header mark.
+
+## Project idea photos
+
+The six photos used for the project ideas on the home page and the Projects page (`functions/projects.php`) are free Unsplash images, hotlinked from images.unsplash.com. They illustrate applications such as kitchens, wardrobes and bathrooms and are not photographs of Saboo Plywood work. Before production publication, verify each photographer's credit on its Unsplash page, or replace them with your own project photos.

@@ -1,0 +1,101 @@
+{
+ "_note": "Which brand sells which category / sub-category. Keys are brand slugs, values are sub-category slugs. Edit this file, then run: php database/sync-brand-categories.php",
+ "brands": {
+  "centuryply": [
+   "commercial-plywood",
+   "marine-plywood",
+   "shuttering-plywood",
+   "block-board",
+   "calibrated-plywood",
+   "flexible-plywood",
+   "decorative-plywood",
+   "flush-door",
+   "decorative-laminate",
+   "decorative-wood-veneer",
+   "mdf-boards"
+  ],
+  "greenply": [
+   "commercial-plywood",
+   "marine-plywood",
+   "shuttering-plywood",
+   "block-board",
+   "calibrated-plywood",
+   "flexible-plywood",
+   "decorative-plywood",
+   "flush-door",
+   "decorative-wood-veneer",
+   "mdf-boards"
+  ],
+  "kitply": [
+   "commercial-plywood",
+   "marine-plywood",
+   "block-board",
+   "flush-door",
+   "mdf-boards"
+  ],
+  "archidply": [
+   "commercial-plywood",
+   "marine-plywood",
+   "block-board",
+   "flush-door"
+  ],
+  "austin-plywood": [
+   "commercial-plywood",
+   "marine-plywood",
+   "block-board"
+  ],
+  "duroply": [
+   "commercial-plywood",
+   "marine-plywood",
+   "block-board",
+   "flush-door"
+  ],
+  "sharon-ply": [
+   "commercial-plywood",
+   "marine-plywood",
+   "block-board"
+  ],
+  "action-tesa": [
+   "commercial-plywood",
+   "marine-plywood",
+   "shuttering-plywood",
+   "block-board",
+   "flush-door",
+   "mdf-boards"
+  ],
+  "greenpanel": [
+   "commercial-plywood",
+   "flush-door",
+   "mdf-boards",
+   "hdhmr-board"
+  ],
+  "merino": [
+   "decorative-laminate",
+   "mdf-boards"
+  ],
+  "greenlam": [
+   "decorative-laminate",
+   "decorative-wood-veneer"
+  ],
+  "virgo": [
+   "decorative-laminate",
+   "commercial-plywood"
+  ],
+  "stylam": [
+   "decorative-laminate"
+  ],
+  "royale-touche": [
+   "decorative-laminate",
+   "decorative-wood-veneer"
+  ],
+  "hettich": [
+   "kitchen-hardware"
+  ],
+  "hafele": [
+   "kitchen-hardware"
+  ],
+  "ebco": [
+   "kitchen-hardware"
+  ]
+ }
+}

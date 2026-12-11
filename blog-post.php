@@ -5,6 +5,8 @@ if(!$post)notFound('Article');
 $recent=array_values(array_filter(latestPosts(5),fn($p)=>$p['id']!==$post['id']));
 $link=fn(array $p)=>'blog-post.php?slug='.rawurlencode($p['slug']);
 pageStart($post['seo_title']?:$post['title'],$post['meta_description']?:$post['excerpt'],'?slug='.rawurlencode($post['slug']),$post['image']);
+jsonLd(['@type'=>'Article','headline'=>$post['title'],'description'=>$post['meta_description']?:$post['excerpt'],'image'=>[absoluteUrl($post['image'])],'datePublished'=>date('c',strtotime($post['date'])),'author'=>['@type'=>'Organization','name'=>$post['author']!==''?$post['author']:$site['name']],'publisher'=>['@id'=>$site['url'].'/#organization','@type'=>'Organization','name'=>$site['name']],'mainEntityOfPage'=>$GLOBALS['canonical']]);
+if(!empty($post['faqs']))jsonLd(faqSchema(array_column($post['faqs'],'answer','question')));
 ?>
 <div class="container utility-breadcrumb"><?php $crumbs=['Blog'=>'blog.php',$post['title']=>''];include 'includes/breadcrumb.php';?></div>
 <article class="container article-layout">
@@ -19,7 +21,7 @@ pageStart($post['seo_title']?:$post['title'],$post['meta_description']?:$post['e
             // Images uploaded in the editor point at the admin; make them work from the site root on any domain.
             echo preg_replace('#(src=")(?:(?:https?://[^"/]+)?(?:/[^"/]+)*?/admin/public/|(?:\.\./)+)uploads/#','$1admin/public/uploads/',$post['content']);
             ?>
-            <aside class="catalogue-disclosure"><?=icon('info')?>For project-specific recommendations and current product specifications, consult the manufacturer or a qualified professional.</aside>
+            <aside class="catalogue-disclosure"><?=icon('info')?>Need help choosing the right material? Message us on WhatsApp or send us your requirement for a quote.</aside>
         </div>
         <?php if($post['tags']):?><div class="article-tags"><?php foreach($post['tags'] as $tag):?><span><?=e($tag)?></span><?php endforeach;?></div><?php endif;?>
         <?php if($post['faqs']):?><section class="article-faq"><h2>FAQs</h2><?php foreach($post['faqs'] as $faq):?><details><summary><?=e($faq['question'])?><span><?=icon('plus')?></span></summary><p><?=nl2br(e(strip_tags($faq['answer'])))?></p></details><?php endforeach;?></section><?php endif;?>

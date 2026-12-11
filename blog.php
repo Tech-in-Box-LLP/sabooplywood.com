@@ -8,7 +8,7 @@ $posts=$list['posts'];
 // The newest article leads the first page when nothing is being filtered.
 $lead=($query===''&&$topic===''&&$list['page']===1&&$posts)?array_shift($posts):null;
 $link=fn(array $post)=>'blog-post.php?slug='.rawurlencode($post['slug']);
-pageStart('Plywood Guide & Articles','Practical reading on plywood types, product details and preparing a clear quote request.');
+pageStart('Plywood Guides & Buying Tips','Practical guides on choosing plywood, reading specifications, measuring sheet sizes and getting an accurate quote for your furniture or interior project.');
 ?>
 <div class="container utility-breadcrumb"><?php $crumbs=['Blog'=>''];include 'includes/breadcrumb.php';?></div>
 <section class="project-hero blog-hero"><div class="container project-hero-inner"><div><span class="eyebrow">SABOO PLYWOOD JOURNAL</span><h1>Useful notes<br>for your next build.</h1><p>Read about plywood selection, product details and preparing a clear enquiry.</p></div><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1000&q=85" alt="Workshop table and woodworking tools" width="1000" height="650" fetchpriority="high"></div></section>

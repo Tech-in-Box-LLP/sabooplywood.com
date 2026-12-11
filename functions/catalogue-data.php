@@ -13,6 +13,8 @@ function loadCatalogue(): array
         'name' => $r['name'],
         'slug' => $r['slug'],
         'description' => (string) $r['description'],
+        'long_description' => (string) ($r['long_description'] ?? ''),
+        'faqs' => is_array($f = json_decode((string) ($r['faqs'] ?? ''), true)) ? $f : [],
         'image' => mediaUrl($r['image']),
         'image_alt' => $r['image_alt'] ?: $r['name'],
         'icon' => $r['icon'] ?: 'layers',
@@ -53,6 +55,40 @@ function loadCatalogue(): array
         'meta_description' => (string) $r['meta_description'],
     ], dbAll('SELECT * FROM brands WHERE is_active = 1 ORDER BY sort_order, name'));
     $visibleBrandIds = array_column($brands, 'id');
+
+    // Which brand sells which category: many brands per category and many categories per brand.
+    $brandsByCategory = [];
+    $categoriesByBrand = [];
+    foreach (dbAll('SELECT brand_id, category_id FROM brand_categories ORDER BY sort_order, brand_id') as $link) {
+        $brandId = (int) $link['brand_id'];
+        $categoryId = (int) $link['category_id'];
+        if (in_array($brandId, $visibleBrandIds, true) && in_array($categoryId, $visibleCategoryIds, true)) {
+            $brandsByCategory[$categoryId][] = $brandId;
+            $categoriesByBrand[$brandId][] = $categoryId;
+        }
+    }
+    foreach ($brands as &$brand) {
+        $brand['category_ids'] = $categoriesByBrand[$brand['id']] ?? [];
+    }
+    unset($brand);
+    // A main category lists the brands of all its sub-categories as well.
+    $brandIdsOf = [];
+    foreach ($categoryGroups as &$group) {
+        $groupBrandIds = $brandsByCategory[$group['id']] ?? [];
+        foreach ($group['items'] as &$item) {
+            $item['brand_ids'] = $brandsByCategory[$item['id']] ?? [];
+            $brandIdsOf[$item['id']] = $item['brand_ids'];
+            $groupBrandIds = array_merge($groupBrandIds, $item['brand_ids']);
+        }
+        unset($item);
+        $group['brand_ids'] = array_values(array_unique($groupBrandIds));
+        $brandIdsOf[$group['id']] = $group['brand_ids'];
+    }
+    unset($group);
+    foreach ($categories as &$category) {
+        $category['brand_ids'] = $brandIdsOf[$category['id']] ?? [];
+    }
+    unset($category);
 
     $list = fn (?string $json): array => is_array($value = json_decode((string) $json, true)) ? $value : [];
     $products = [];

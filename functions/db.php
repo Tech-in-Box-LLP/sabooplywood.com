@@ -28,7 +28,7 @@ function mediaUrl(?string $value): string
     if ($value === '') {
         return 'assets/images/placeholder.svg';
     }
-    if (preg_match('#^https?://#i', $value)) {
+    if (preg_match('#^https?://#i', $value) || str_starts_with($value, 'assets/')) {
         return $value;
     }
     return 'admin/public/uploads/' . str_replace('%2F', '/', rawurlencode(ltrim($value, '/')));
