@@ -31,7 +31,7 @@ pageStart(
     '?slug='.rawurlencode($product['slug']),
     $product['image']
 );
-$crumbs=['Products'=>'products.php'];
+$crumbs=['Categories'=>'categories.php'];
 if($parent)$crumbs[$parent['name']]=categoryUrl($parent);
 $crumbs[$category['name']]=categoryUrl($category);
 if($product['name']!==$category['name'])$crumbs[$product['name']]='';else $crumbs[$category['name']]='';

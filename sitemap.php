@@ -2,7 +2,7 @@
 // Served as /sitemap.xml (see .htaccess). Built from the database, so new items appear by themselves.
 require 'functions/helpers.php';
 
-$paths = ['', ...($hasProducts ? ['products.php'] : []), 'categories.php', 'brands.php', 'projects.php', 'about.php', 'blog.php', 'contact.php', 'privacy-policy.php'];
+$paths = ['', 'categories.php', 'brands.php', 'projects.php', 'about.php', 'blog.php', 'contact.php', 'privacy-policy.php'];
 foreach ($categoryGroups as $group) {
     $paths[] = categoryUrl($group);
     foreach ($group['items'] as $item) {

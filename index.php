@@ -1,7 +1,7 @@
 <?php
 require 'functions/helpers.php';
 pageStart('Plywood, Doors, Laminates & Interior Boards','Saboo Plywood supplies marine and commercial plywood, block board, doors, laminates, veneers, HDHMR, MDF and kitchen hardware. Choose a category, see the brands and get a quote on WhatsApp.');
-jsonLd(['@type'=>'WebSite','@id'=>$site['url'].'/#website','url'=>$site['url'],'name'=>$site['name'],'potentialAction'=>['@type'=>'SearchAction','target'=>$site['url'].($hasProducts?'/products.php':'/search.php').'?q={search_term_string}','query-input'=>'required name=search_term_string']]);
+jsonLd(['@type'=>'WebSite','@id'=>$site['url'].'/#website','url'=>$site['url'],'name'=>$site['name'],'potentialAction'=>['@type'=>'SearchAction','target'=>$site['url'].'/search.php'.'?q={search_term_string}','query-input'=>'required name=search_term_string']]);
 // Everything below comes from the admin: "Show on homepage".
 $homeCategories=array_values(array_filter($categoryGroups,fn($c)=>$c['show_on_home']));
 $homeBrands=array_values(array_filter($brands,fn($b)=>$b['show_on_home']));

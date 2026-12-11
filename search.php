@@ -11,17 +11,31 @@ foreach($categoryGroups as $group){
     foreach($group['items'] as $item)if($matches($item,['name','description']))$foundCategories[$item['id']]=$item;
 }
 $foundBrands=array_values(array_filter($brands,fn($b)=>$matches($b,['name','description'])));
-$total=count($foundCategories)+count($foundBrands);
 
-pageStart($query!==''?'Search: '.$query:'Search','Search the brands and categories at Saboo Plywood.');
+// Products: every word typed has to appear in the name, code, brand or category, in any order.
+$brandNames=array_column($brands,'name','id');
+$categoryNames=array_column($categories,'name','id');
+$words=preg_split('/\s+/',$needle,-1,PREG_SPLIT_NO_EMPTY);
+$foundProducts=$words?array_values(array_filter($products,static function(array $p) use($words,$brandNames,$categoryNames):bool{
+    $text=mb_strtolower(implode(' ',[$p['name']??'',$p['sku']??'',$brandNames[$p['brand_id']??0]??'',$categoryNames[$p['category_id']??0]??'']));
+    foreach($words as $word)if(!str_contains($text,$word))return false;
+    return true;
+})):[];
+$total=count($foundCategories)+count($foundBrands)+count($foundProducts);
+$searchable=$hasProducts?'products, brands &amp; categories':'brands &amp; categories';
+
+pageStart($query!==''?'Search: '.$query:'Search','Search the products, brands and categories at Saboo Plywood.');
 ?>
 <section class="container section">
     <span class="eyebrow">SEARCH</span>
-    <h1><?=$query!==''?e(plural($total,'result')).' for “'.e($query).'”':'Search brands &amp; categories'?></h1>
+    <h1><?=$query!==''?e(plural($total,'result')).' for “'.e($query).'”':'Search '.$searchable?></h1>
     <form method="get" action="search.php" role="search">
-        <label class="directory-search"><?=icon('search')?><input name="q" type="search" value="<?=e($query)?>" placeholder="Try “marine”, “laminate” or a brand name…" aria-label="Search brands or categories" autocomplete="off" enterkeyhint="search"></label>
+        <label class="directory-search"><?=icon('search')?><input name="q" type="search" value="<?=e($query)?>" placeholder="Try “marine”, “laminate” or a brand name…" aria-label="Search <?=$searchable?>" autocomplete="off" enterkeyhint="search"></label>
     </form>
 </section>
+<?php if($foundProducts):?>
+<section class="container section"><?php sectionHead('PRODUCTS','Products that match');?><div class="product-grid"><?php renderProducts($foundProducts);?></div></section>
+<?php endif;?>
 <?php if($foundCategories):?>
 <section class="container section"><?php sectionHead('CATEGORIES','Categories that match');?><div class="material-category-grid"><?php foreach($foundCategories as $category)include 'includes/category-card.php';?></div></section>
 <?php endif;?>

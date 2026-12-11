@@ -25,7 +25,7 @@ if($hdGroups){
 }
 $hdNav=[ // key => [url, label, drawer icon, shown in desktop nav]
     'home'=>['index.php','Home','house',false],
-    'products'=>[$hdShop?'products.php':'categories.php',$hdShop?'Products':'Categories','store',true],
+    'products'=>['categories.php',$hdShop?'Products':'Categories','store',true],
     'categories'=>['categories.php','Categories','layout-grid',false],
     'brands'=>['brands.php','Brands','badge-check',true],
     'projects'=>['projects.php','Projects','hammer',true],
@@ -33,7 +33,6 @@ $hdNav=[ // key => [url, label, drawer icon, shown in desktop nav]
     'blog'=>['blog.php','Blog','book-open',true],
     'contact'=>['contact.php','Contact Us','phone',true],
 ];
-if(!$hdShop)unset($hdNav['categories']);
 $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'';
 ?>
 <header class="site-header hd">
@@ -45,7 +44,7 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
     <?php foreach($hdNav as $key=>[$url,$label,$ico,$inNav]):if(!$inNav)continue;?>
         <?php if($key==='products'):?>
         <li class="hd-has-mega">
-            <a class="hd-link hd-trigger" href="<?=$url?>" aria-haspopup="true" aria-expanded="false"<?=$hdCur($key)?>><?=$label?><?=icon('chevron-down')?></a>
+            <button type="button" class="hd-link hd-trigger" aria-haspopup="true" aria-expanded="false"<?=$hdCur($key)?>><?=$label?><?=icon('chevron-down')?></button>
             <div class="hd-mega"><div class="hd-mega-grid" style="--cols:<?=max(1,count($hdCols))?>">
                 <?php foreach($hdCols as $col):?>
                 <div class="hd-mega-col">
@@ -68,7 +67,7 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
     <?php endforeach;?>
     </ul></nav>
 
-    <form class="hd-search" action="<?=$hdShop?'products.php':'search.php'?>" method="get" role="search">
+    <form class="hd-search" action="search.php" method="get" role="search">
         <label class="sr-only" for="hd-q"><?=e($hdSearchLabel)?></label>
         <input id="hd-q" name="q" type="search" placeholder="<?=e($hdSearchLabel)?>…" autocomplete="off" enterkeyhint="search" value="<?=e($hdQuery)?>">
         <button type="submit" class="hd-search-go" aria-label="<?=e($hdSearchLabel)?>"><?=icon('search')?></button>
@@ -77,7 +76,7 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
         <div class="hd-suggest">
             <span class="hd-suggest-label">Popular categories</span>
             <div class="hd-suggest-chips"><?php foreach($hdPopular as $c):?><a href="category.php?slug=<?=e($c['slug'])?>"><?=e($c['name'])?></a><?php endforeach;?></div>
-            <a class="hd-suggest-all" href="<?=$hdShop?'products.php':'categories.php'?>">Browse all <?=$hdShop?'products':'categories'?> <?=icon('arrow-right')?></a>
+            <a class="hd-suggest-all" href="categories.php">Browse all categories <?=icon('arrow-right')?></a>
         </div>
         <?php endif;?>
     </form>
@@ -96,13 +95,13 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
         <button type="button" class="icon-button menu-close hd-menu-x" aria-label="Close navigation"><?=icon('x')?></button>
     </div>
     <div class="hd-d-body">
-        <form class="hd-d-search" action="<?=$hdShop?'products.php':'search.php'?>" method="get" role="search">
+        <form class="hd-d-search" action="search.php" method="get" role="search">
             <label class="sr-only" for="hd-dq"><?=e($hdSearchLabel)?></label>
             <?=icon('search')?><input id="hd-dq" name="q" type="search" placeholder="<?=e($hdSearchLabel)?>…" autocomplete="off" enterkeyhint="search">
         </form>
         <div class="hd-d-nav" role="navigation" aria-label="Mobile navigation"><ul>
-        <?php foreach($hdNav as $key=>[$url,$label,$ico]):?>
-            <li><a href="<?=$url?>"<?=$hdCur($key)?>><?=icon($ico)?><span><?=$label?></span></a></li>
+        <?php foreach($hdNav as $key=>[$url,$label,$ico]):if($key==='products')continue; // that entry only opens the desktop menu ?>
+            <li><a href="<?=$url?>"<?=$hdCur($key==='categories'?'products':$key)?>><?=icon($ico)?><span><?=$label?></span></a></li>
         <?php endforeach;?>
         </ul></div>
         <?php if($hdGroups):?>

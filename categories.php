@@ -39,5 +39,5 @@ $subCount=array_sum(array_map(fn($g)=>count($g['items']),$categoryGroups));
     <div id="categories-empty" class="empty-state" <?=$categoryGroups?'hidden':''?>><?=icon('search')?><h2>No matching categories</h2><p>Try another name, or browse all products.</p></div>
 </div>
 
-<section class="container category-note"><div><?=icon('info')?><p>Can’t find what you’re looking for? Tell us your requirement and we’ll help you choose.</p></div><a class="btn" href="<?=$hasProducts?'products.php':'contact.php'?>"><?=$hasProducts?'Browse all products':'Tell us what you need'?> <?=icon('arrow-right')?></a></section>
+<section class="container category-note"><div><?=icon('info')?><p>Can’t find what you’re looking for? Tell us your requirement and we’ll help you choose.</p></div><a class="btn" href="contact.php">Tell us what you need <?=icon('arrow-right')?></a></section>
 <?php pageEnd();?>

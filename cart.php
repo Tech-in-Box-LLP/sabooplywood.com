@@ -8,7 +8,7 @@ $lines=cartLines();
 <section class="container cart-page">
 <div class="cart-heading"><span class="eyebrow">YOUR CART</span><h1><?=$lines?'Review your order':'Your cart is empty'?></h1></div>
 <?php if(!$lines):?>
-<div class="cart-empty"><?=icon('shopping-bag')?><p>Add plywood, doors, laminates or hardware to build your quote request.</p><a class="btn" href="products.php">Browse products <?=icon('arrow-right')?></a></div>
+<div class="cart-empty"><?=icon('shopping-bag')?><p>Add plywood, doors, laminates or hardware to build your quote request.</p><a class="btn" href="categories.php">Browse categories <?=icon('arrow-right')?></a></div>
 <?php else:?>
 <div class="cart-layout">
 <div class="cart-items">
@@ -20,7 +20,7 @@ $lines=cartLines();
 <form method="post" action="cart-action.php"><input type="hidden" name="csrf" value="<?=e(csrfToken())?>"><input type="hidden" name="action" value="remove"><input type="hidden" name="key" value="<?=e($l['key'])?>"><button class="cart-remove" type="submit" aria-label="Remove <?=e($p['name'])?>"><?=icon('trash-2')?></button></form>
 </article>
 <?php endforeach;?>
-<div class="cart-footer-links"><a class="text-link" href="products.php"><?=icon('arrow-left')?> Continue shopping</a><form method="post" action="cart-action.php"><input type="hidden" name="csrf" value="<?=e(csrfToken())?>"><input type="hidden" name="action" value="clear"><button class="cart-clear" type="submit">Clear cart</button></form></div>
+<div class="cart-footer-links"><a class="text-link" href="categories.php"><?=icon('arrow-left')?> Continue shopping</a><form method="post" action="cart-action.php"><input type="hidden" name="csrf" value="<?=e(csrfToken())?>"><input type="hidden" name="action" value="clear"><button class="cart-clear" type="submit">Clear cart</button></form></div>
 </div>
 <aside class="cart-summary"><h2>Order summary</h2><dl><div><dt>Products</dt><dd><?=count($lines)?></dd></div><div><dt>Total quantity</dt><dd><?=cartCount()?></dd></div><div><dt>Pricing</dt><dd>Quoted on enquiry</dd></div></dl><p>We confirm pricing, availability and delivery with you before anything is final. No payment is taken online.</p><a class="btn" href="checkout.php">Request quote <?=icon('arrow-right')?></a></aside>
 </div>

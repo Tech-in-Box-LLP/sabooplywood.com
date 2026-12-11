@@ -23,7 +23,7 @@ const openS=()=>{hdr.classList.add('search-open');tog?.setAttribute('aria-expand
 const closeS=()=>{hdr.classList.remove('search-open');tog?.setAttribute('aria-expanded','false');};
 tog?.addEventListener('click',openS);hdr.querySelector('.hd-search-close')?.addEventListener('click',closeS);
 const mega=hdr.querySelector('.hd-has-mega'),trig=mega?.querySelector('.hd-trigger');
-if(mega&&trig){const set=v=>trig.setAttribute('aria-expanded',String(v));mega.addEventListener('mouseenter',()=>set(true));mega.addEventListener('mouseleave',()=>set(false));mega.addEventListener('focusin',()=>set(true));mega.addEventListener('focusout',e=>{if(!mega.contains(e.relatedTarget))set(false);});}
+if(mega&&trig){const set=v=>trig.setAttribute('aria-expanded',String(v));trig.addEventListener('click',()=>trig.focus()); /* a click or tap opens the menu */ mega.addEventListener('mouseenter',()=>set(true));mega.addEventListener('mouseleave',()=>set(false));mega.addEventListener('focusin',()=>set(true));mega.addEventListener('focusout',e=>{if(!mega.contains(e.relatedTarget))set(false);});}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;closeS();if(mega&&mega.contains(document.activeElement))document.activeElement.blur();});}
 const header=document.querySelector('.site-header');const onScroll=()=>header?.classList.toggle('is-scrolled',window.scrollY>12);window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 const revealTargets=document.querySelectorAll('.trust-strip,.home-category-tiles>a,.pc,.material-category-card,.home-blog-grid article,.gd-card,.home-brand-logo,.home-help-section,.home-project-promo,.faq-section,.hq-intro,.hq-list,.wire-section-heading,.plywood-collection-hero');

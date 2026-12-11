@@ -73,8 +73,37 @@ $wide=fn($src)=>str_starts_with($src,'https://images.unsplash.com/')?preg_replac
 
 <?php if($typeTotal):?>
 <section class="container cg-section" aria-labelledby="cg-types">
-  <div class="cg-head"><h2 id="cg-types">Browse <?=e($groupName)?> by type</h2></div>
-  <div class="cg-grid">
+  <div class="cg-head"><h2 id="cg-types"><?=$typeTotal===1?'What we offer in '.e($groupName):'Browse '.e($groupName).' by type'?></h2></div>
+  <?php if($typeTotal<=2): // One or two types: a lone card looks unfinished, so each gets a wide panel with its details. ?>
+  <div class="cg-spots cg-spots-<?=$typeTotal?>">
+  <?php foreach($group['items'] as $item):
+      $n=count($item['brand_ids']??[]);
+      // Highlights, uses and thicknesses come from the type's products; anything missing is simply left out.
+      $own=productsIn($item);
+      $points=array_slice(array_values(array_unique(array_merge(...array_map(fn($p)=>$p['features']??[],$own)))),0,4);
+      $uses=array_slice(array_values(array_unique(array_merge(...array_map(fn($p)=>$p['applications']??[],$own)))),0,4);
+      $thickness=thicknessOptions($own);?>
+    <article class="cg-spot">
+      <a class="cg-spot-img" href="<?=e(categoryUrl($item))?>" tabindex="-1" aria-hidden="true"><img src="<?=e($item['image'])?>" alt="" width="900" height="640" loading="lazy"></a>
+      <div class="cg-spot-body">
+        <h3><a href="<?=e(categoryUrl($item))?>"><?=e($item['name'])?></a></h3>
+        <?php if($item['description']):?><p><?=e($item['description'])?></p><?php endif;?>
+        <?php if($points):?><ul class="cg-spot-points"><?php foreach($points as $point):?><li><?=icon('check')?><span><?=e($point)?></span></li><?php endforeach;?></ul><?php endif;?>
+        <dl class="cg-spot-facts">
+          <div><dt>Brands</dt><dd><?=$n?e(plural($n,'brand')):'On request'?></dd></div>
+          <?php if($thickness):?><div><dt>Thickness</dt><dd><?=e(implode(', ',$thickness))?></dd></div><?php endif;?>
+          <?php if($uses):?><div class="cg-spot-uses"><dt>Used for</dt><dd><?=e(implode(' · ',$uses))?></dd></div><?php endif;?>
+        </dl>
+        <div class="cg-spot-actions">
+          <a class="btn" href="<?=e(categoryUrl($item))?>" aria-label="View details of <?=e($item['name'])?>">View details <?=icon('arrow-right')?></a>
+          <?php whatsappButton('Ask for price','Hello Saboo Plywood, please share the options and price for '.$item['name'].'.','btn btn-wa');?>
+        </div>
+      </div>
+    </article>
+  <?php endforeach;?>
+  </div>
+  <?php else:?>
+  <div class="cg-grid<?=$typeTotal===4?' cg-grid-4':''?>">
   <?php foreach($group['items'] as $item):$n=count($item['brand_ids']??[]);?>
     <a class="cg-card" href="<?=e(categoryUrl($item))?>">
       <span class="cg-card-img"><img src="<?=e($item['image'])?>" alt="<?=e($item['image_alt'])?>" width="800" height="500" loading="lazy"></span>
@@ -82,6 +111,7 @@ $wide=fn($src)=>str_starts_with($src,'https://images.unsplash.com/')?preg_replac
     </a>
   <?php endforeach;?>
   </div>
+  <?php endif;?>
 </section>
 <?php endif;?>
 

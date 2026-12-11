@@ -36,7 +36,7 @@ if(empty($hasProducts))unset($sfCompany['cart']);
             <nav class="sf-col sf-col-shop" aria-label="Shop by category">
                 <h3><?=empty($hasProducts)?'Categories':'Shop'?></h3>
                 <ul>
-                    <li><a href="<?=empty($hasProducts)?'categories.php':'products.php'?>"><?=empty($hasProducts)?'All categories':'All products'?></a></li>
+                    <li><a href="categories.php">All categories</a></li>
                     <?php foreach($categoryGroups as $sfGroup):?><li><a href="category-group.php?slug=<?=e($sfGroup['slug'])?>"><?=e($sfGroup['name'])?></a></li><?php endforeach;?>
                 </ul>
             </nav>
