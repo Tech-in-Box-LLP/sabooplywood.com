@@ -9,11 +9,12 @@ const price=document.querySelector('#cp-price');
 const unit=document.querySelector('#cp-unit');
 const summary=document.querySelector('#cp-summary');
 const wa=document.querySelector('#cp-wa');
-const view=document.querySelector('#cp-view');
+const productInput=document.querySelector('#cp-product');
+const add=form?.querySelector('.btn-add-cart');
 const groups=form?[...form.querySelectorAll('[data-option]')].map(g=>g.dataset.option).filter(k=>k!=='__brand'):[];
 const labelOf=key=>(d.labels&&d.labels[key])||key;
 
-const selected=()=>{const out={};groups.forEach(key=>{const on=form.querySelector(`input[name="${CSS.escape(key)}"]:checked`);if(on)out[key]=on.value;});return out;};
+const selected=()=>{const out={};groups.forEach(key=>{const on=form.querySelector(`input[name="options[${CSS.escape(key)}]"]:checked`);if(on)out[key]=on.value;});return out;};
 // The product whose options include everything picked; otherwise the first one matching the first choice.
 const match=sel=>{
   const keys=Object.keys(sel);
@@ -32,9 +33,12 @@ const update=()=>{
   const product=match(sel);
   if(price)price.textContent=(product&&product.price)||d.range||'Price on request';
   if(unit)unit.textContent=d.range||(product&&product.price)?d.perUnit:'';
-  if(summary)summary.textContent=[...(brand?[brandName||'Any brand']:[]),...Object.values(sel)].join(' · ')||'All options';
+  // Only a combination that is really listed can go in the cart.
+  const listed=d.products.some(p=>p.variants.some(v=>Object.keys(sel).every(k=>v[k]===sel[k])));
+  if(add)add.disabled=!listed;
+  if(summary)summary.textContent=([...(brand?[brandName||'Any brand']:[]),...Object.values(sel)].join(' · ')||'All options')+(add&&!listed?' (not listed, please ask us)':'');
   if(wa&&d.whatsapp)wa.href=`https://wa.me/${d.whatsapp}?text=${encodeURIComponent(message(brandName,sel))}`;
-  if(view&&product)view.href=`product.php?slug=${encodeURIComponent(product.slug)}`;
+  if(productInput&&product)productInput.value=product.id;
 };
 form?.addEventListener('change',update);
 update();

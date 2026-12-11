@@ -9,18 +9,6 @@ if(empty($hasProducts))unset($sfCompany['cart']);
 ?>
 <footer class="site-footer">
     <div class="container">
-        <section class="sf-cta" aria-label="Get a quote">
-            <div class="sf-cta-copy">
-                <span class="sf-eyebrow">Let’s build something good</span>
-                <h2>Planning a project? Let’s talk materials.</h2>
-                <p>Tell us what you’re building. We’ll help you choose the right board, size and finish, then send you a quote.</p>
-            </div>
-            <div class="sf-cta-actions">
-                <?php whatsappButton('Chat on WhatsApp','Hello Saboo Plywood, I would like a quote for my project.','sf-btn sf-btn-wa');?>
-                <?php if($sfPhone):?><a class="sf-btn sf-btn-ghost" href="tel:<?=e($sfPhone)?>"><?=icon('phone')?> Call <?=e($site['phone'])?></a><?php else:?><a class="sf-btn sf-btn-ghost" href="contact.php"><?=icon('mail')?> Contact us</a><?php endif;?>
-            </div>
-        </section>
-
         <div class="sf-grid">
             <div class="sf-brand">
                 <a class="logo" href="index.php" aria-label="<?=e($site['name'])?> home"><span class="logo-mark">S<span>／</span></span><span>SABOO<small>PLYWOOD</small></span></a>

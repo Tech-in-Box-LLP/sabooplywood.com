@@ -45,9 +45,20 @@ function cleanOptions(array $product, array $posted): array
     return array_map('strval', array_intersect_key($variants[0], array_flip($keys)));
 }
 
+/** The brand picked on a category page, kept only if that brand really covers the product's category. */
+function chosenBrand(array $product, array $posted): string
+{
+    global $categories;
+    $wanted = $posted['Brand'] ?? '';
+    $category = findBy($categories, 'id', $product['category_id']);
+    return is_string($wanted) && $category && in_array($wanted, array_column(brandsIn($category), 'name'), true) ? $wanted : '';
+}
+
 function cartAdd(array $product, array $options, int $qty): void
 {
+    $brand = chosenBrand($product, $options);
     $options = cleanOptions($product, $options);
+    if ($brand !== '') { $options = ['Brand' => $brand] + $options; }
     $key = cartKey((int) $product['id'], $options);
     $current = $_SESSION['cart'][$key]['qty'] ?? 0;
     $_SESSION['cart'][$key] = ['product_id' => (int) $product['id'], 'options' => $options, 'qty' => max(1, min(CART_MAX_QTY, $current + $qty))];

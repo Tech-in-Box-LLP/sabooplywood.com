@@ -71,6 +71,14 @@
 .pd-selection{margin:0;font-size:12.5px;color:var(--muted)}
 .pd-selection strong{color:var(--walnut);font-weight:600}
 .pd-note{margin:0;font-size:12.5px;color:var(--muted)}
+/* Category page: what is selected on the left, a compact Add to cart on the right */
+.pd-actions.cp-buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 20px;margin-top:18px;padding:16px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.cp-buy .pd-selection{flex:1 1 220px;min-width:0}
+.cp-buy .pd-selection span{display:block;margin-bottom:2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cp-buy .pd-selection strong{font-size:14px}
+.cp-buy .btn.pd-cta{width:auto;flex:none;gap:9px;min-height:42px;padding:0 24px;font-size:14px;box-shadow:none}
+.cp-buy .btn.pd-cta svg{width:16px;height:16px}
+@media (max-width:480px){.cp-buy .btn.pd-cta{width:100%}}
 
 .pd-trust{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pd-trust li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:#f6ecdb;font-size:12px;font-weight:600;line-height:1.3;color:var(--walnut)}
@@ -399,6 +407,14 @@ button.pc-wa:disabled{display:none}
 .cg-faq details[open] .cg-plus::after{transform:rotate(0)}
 .cg-faq details p{margin:0;padding:0 20px 20px;color:#5e4e40;font-size:15px;line-height:1.75}
 @media (prefers-reduced-motion:reduce){.cg-card,.cg-card-img img,.cg-brand,.cg-plus{transition:none}}
+/* Category page FAQs: two columns, each keeping its own height so an open answer does not stretch the other side */
+.cp-faq-cols{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:10px 14px}
+@media (min-width:800px){.cp-faq-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Brands page: one wide photo edge to edge, then the intro text left aligned across the page */
+.brand-banner{overflow:hidden;aspect-ratio:2.6/1;max-height:500px;margin-top:10px;border-radius:var(--r-lg);background:var(--sand)}
+.brand-banner img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:700px){.brand-banner{aspect-ratio:16/10;border-radius:var(--r-md)}}
 
 /* ───────────── Brand logos ───────────── */
 .brand-wordmark.has-logo{display:flex;align-items:center;justify-content:center}
@@ -408,12 +424,32 @@ button.pc-wa:disabled{display:none}
 /* Home: Our Brands (uses the brand logo slider below) */
 .hb-all{margin:22px 0 0;text-align:center}
 
-/* Brand directory cards */
-.collection-logo .brand-wordmark.has-logo{justify-content:flex-start}
-.collection-logo .brand-wordmark.has-logo img{max-width:200px;max-height:58px}
-.collection-heading h3 a{color:inherit;transition:color .2s}
-.collection-heading h3 a:hover{color:var(--brass)}
-.brand-collection-card .btn.btn-wa{justify-content:center;gap:10px;width:100%}
+.section.brand-library{padding-bottom:8px} /* the footer brings its own space */
+/* Brands page: three cards across, logo on a white plate, one quiet "View brand" line. The whole card opens the brand. */
+.bd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bd-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--paper);transition:border-color .25s,box-shadow .3s}
+.bd-card[hidden]{display:none}
+.bd-card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--brass);opacity:0;transition:opacity .25s}
+.bd-card:hover,.bd-card:focus-within{border-color:#d9bf98;box-shadow:0 18px 40px -26px rgba(42,26,16,.5)}
+.bd-card:hover::before,.bd-card:focus-within::before{opacity:1}
+.bd-logo{display:grid;place-items:center;height:128px;padding:20px 28px;border-bottom:1px solid var(--line);background:#fff}
+.bd-logo .brand-wordmark{height:auto;border:0;padding:0;background:none;color:var(--walnut);font:600 26px var(--serif)}
+.bd-logo .brand-wordmark.has-logo img{max-width:190px;max-height:62px}
+.bd-body{flex:1;display:flex;flex-direction:column;padding:18px 22px 0}
+.bd-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.bd-title h3{margin:0;color:var(--walnut);font:600 21px/1.25 var(--serif)}
+.bd-title h3 a{color:inherit}
+.bd-title h3 a::after{content:'';position:absolute;inset:0} /* makes the card clickable */
+.bd-title>span{flex:none;color:var(--brass);font:700 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bd-body>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:9px 0 14px;color:#6a594a;font-size:14px;line-height:1.65}
+.bd-cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.bd-cats a{position:relative;z-index:1;display:block;padding:5px 11px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--walnut);font-size:12.5px;line-height:1.4;transition:border-color .2s,color .2s}
+.bd-cats a:hover{border-color:var(--brass);color:var(--brass)}
+.bd-view{display:flex;align-items:center;justify-content:space-between;margin:auto -22px 0;padding:14px 22px;border-top:1px solid var(--line);color:var(--walnut);font:600 14px Inter,sans-serif;transition:background .25s,color .25s}
+.bd-view svg{width:17px;height:17px}
+.bd-card:hover .bd-view{background:var(--walnut);color:#fff}
+@media (max-width:1000px){.bd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.bd-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 
 /* Brand page without products yet: logo plate in the hero */
 .cg-hero-media.cg-brand-plate{display:grid;place-items:center;aspect-ratio:16/10;max-height:280px;padding:30px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh-md)}
@@ -539,9 +575,13 @@ button.pc-wa:disabled{display:none}
 
 /* ───────────── Brands per category / categories per brand ───────────── */
 /* Category page: brands that sell this category */
-.cp-brands .bc-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-bottom:16px}
-.cp-brands .bc-head h2{margin:0}
-.cp-brands .bc-head p{max-width:60ch;margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6}
+/* Title and brand count share a row; the description runs the full width under them */
+.cp-brands .bc-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 24px;margin-bottom:16px}
+.cp-brands .bc-head>div{display:contents}
+.cp-brands .bc-head h2{grid-area:1/1;margin:0}
+.cp-brands .bc-head p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.cp-brands .bc-count{grid-area:1/2}
+@media (max-width:600px){.cp-brands .bc-head{grid-template-columns:minmax(0,1fr)}.cp-brands .bc-count{grid-area:auto;justify-self:start}}
 .bc-count{padding:7px 16px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--paper);color:var(--muted);font:500 13px Inter,sans-serif}
 .bc-count strong{color:var(--walnut);font-weight:700}
 /* Brand logo slider */
@@ -900,10 +940,10 @@ a.gr-btn-write:hover{color:#1f1f1f;transform:translateY(-2px);box-shadow:0 14px 
 .wa-label{white-space:nowrap}
 
 /* Solid WhatsApp button: used for primary WhatsApp actions */
-.btn-wa,.sf-btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:var(--wa)!important;color:var(--wa-on)!important;font-weight:700;box-shadow:0 12px 24px -12px rgba(37,211,102,.75)}
-.btn-wa:hover:not(:disabled),.sf-btn-wa:hover{background:#2fe078!important;color:var(--wa-on)!important;transform:translateY(-2px);box-shadow:0 18px 30px -12px rgba(37,211,102,.8)}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:var(--wa)!important;color:var(--wa-on)!important;font-weight:700;box-shadow:0 12px 24px -12px rgba(37,211,102,.75)}
+.btn-wa:hover:not(:disabled){background:#2fe078!important;color:var(--wa-on)!important;transform:translateY(-2px);box-shadow:0 18px 30px -12px rgba(37,211,102,.8)}
 .btn-wa:disabled{opacity:.55;cursor:not-allowed}
-.btn-wa .wa-ico,.sf-btn-wa .wa-ico{width:20px;height:20px}
+.btn-wa .wa-ico{width:20px;height:20px}
 
 /* Product page: outlined WhatsApp button next to Add to cart */
 .pd-cta-alt{background:#fff!important;color:var(--wa-ink)!important;border:1.5px solid var(--wa)!important;box-shadow:none!important}
@@ -927,7 +967,6 @@ a.gr-btn-write:hover{color:#1f1f1f;transform:translateY(-2px);box-shadow:0 14px 
 .contact-symbol.is-wa .wa-ico{width:24px;height:24px}
 /* Footer */
 .sf-contact li.is-wa svg{color:var(--wa)}
-.sf-btn-wa{min-height:46px;padding:0 22px;border-radius:var(--r-pill);font-size:14.5px}
 
 /* Floating WhatsApp and Call: round glass buttons stacked bottom right, on every screen size */
 .float-actions{position:fixed;right:24px;bottom:24px;z-index:44;display:flex;flex-direction:column;gap:12px}
@@ -957,22 +996,6 @@ footer.site-footer .container{position:relative;z-index:1}
 footer.site-footer a{color:inherit}
 footer.site-footer p{color:inherit}
 
-.sf-cta{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:center;margin-top:48px;padding:40px 44px;border:1px solid rgba(217,168,106,.24);border-radius:24px;background:rgba(255,255,255,.05)}
-.sf-cta::before{content:'';position:absolute;left:0;top:28px;bottom:28px;width:3px;border-radius:0 3px 3px 0;background:var(--brass-soft)}
-.sf-cta .sf-btn-wa,.sf-cta .sf-btn-wa:hover{box-shadow:none} /* flat footer: no green glow under the button */
-.sf-eyebrow{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font:700 12px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-soft)}
-.sf-eyebrow::before{content:'';width:28px;height:1.5px;background:var(--brass-soft)}
-.sf-cta h2{margin:14px 0 12px;max-width:none;color:#fff;font-size:clamp(24px,2.6vw,34px);line-height:1.2;text-wrap:balance}
-.sf-cta p{margin:0;max-width:52ch;font-size:15px;line-height:1.65;color:rgba(255,255,255,.74)}
-.sf-cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-.sf-cta-actions .sf-btn{min-width:214px;min-height:50px;font-size:15px}
-.sf-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:var(--r-pill);font:600 14.5px Inter,sans-serif;white-space:nowrap;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s,border-color .25s}
-.sf-btn svg{width:19px;height:19px}
-.sf-btn-primary{background:linear-gradient(135deg,var(--brass-2),var(--brass));color:#fff!important;border:0;box-shadow:0 14px 30px -12px rgba(173,116,48,.7)}
-.sf-btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 34px -12px rgba(173,116,48,.85)}
-.sf-btn-ghost{border:1.5px solid rgba(255,255,255,.3);color:#fff!important}
-.sf-btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6);transform:translateY(-3px)}
-
 .sf-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);align-items:start;padding:56px 0 44px}
 .sf-brand .logo{color:#fff;display:inline-flex}
 .sf-brand .logo small{color:rgba(255,255,255,.7)}
@@ -992,14 +1015,8 @@ footer.site-footer p{color:inherit}
 .sf-top-link:hover{color:var(--brass-soft)!important}
 .sf-top-link svg{width:16px;height:16px}
 
-@media (max-width:1100px){
-  .sf-cta{grid-template-columns:1fr}
-  .sf-cta-actions{justify-content:flex-start}
-}
 @media (max-width:900px){
   footer.site-footer{margin-top:44px;border-radius:var(--r-md) var(--r-md) 0 0}
-  .sf-cta{grid-template-columns:1fr;gap:24px;margin-top:40px;padding:34px 30px}
-  .sf-cta-actions{justify-content:flex-start}
   .sf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;padding:36px 0 32px}
   .sf-brand{grid-column:1 / -1}
   .sf-brand>p{max-width:52ch}
@@ -1013,10 +1030,6 @@ footer.site-footer p{color:inherit}
   .sf-col h3{margin-bottom:16px}
 }
 @media (max-width:560px){
-  .sf-cta{margin-top:30px;padding:28px 22px;border-radius:20px}
-  .sf-cta::before{top:22px;bottom:22px}
-  .sf-cta-actions{flex-direction:column}
-  .sf-btn{width:100%}
   .sf-bottom{flex-direction:column;align-items:flex-start;padding:18px 64px 96px 0}
   .sf-bottom .sf-legal{text-align:left}
   .sf-top-link{display:none}

@@ -223,7 +223,9 @@ details>summary{cursor:pointer}
 .card-add{margin:0}
 .card-cart{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-pill);background:var(--walnut);color:#fff;border:0;cursor:pointer;transition:background .25s,transform .3s var(--ease)}
 .card-cart:hover{background:var(--brass);transform:translateY(-2px)}
-.btn-add-cart{width:100%;background:linear-gradient(135deg,var(--brass-2),var(--brass))}
+/* A solid colour, so hover fades between two colours. With a gradient here the button turned blank. */
+.btn-add-cart{width:100%;background:var(--brass)}
+.btn.btn-add-cart:hover:not(:disabled){background:var(--walnut);transform:none;box-shadow:none}
 .quote-box .product-wa{width:100%;margin-top:8px}
 .cart-page{padding-block:30px 80px}
 .cart-heading{margin-bottom:28px}
