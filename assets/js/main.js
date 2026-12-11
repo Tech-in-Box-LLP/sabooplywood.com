@@ -64,9 +64,13 @@ document.querySelectorAll('[data-hero-slider]').forEach(root=>{
       slide.setAttribute('aria-hidden',on?'false':'true');
       slide.inert=!on;
     });
+    // Long carousels show five dots that move along with the slide; an end dot shrinks when more lie beyond it.
+    const first=Math.max(0,Math.min(index-2,slides.length-5));
     root.querySelectorAll('.hs-dot').forEach(dot=>{
-      const on=Number(dot.dataset.hsDot)===index;
+      const n=Number(dot.dataset.hsDot),on=n===index,off=n<first||n>first+4;
       dot.classList.toggle('is-active',on);
+      dot.classList.toggle('is-off',off);
+      dot.classList.toggle('is-edge',!on&&((n===first&&first>0)||(n===first+4&&first+5<slides.length)));
       if(on)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');
     });
     if(byUser)pausedUntil=Date.now()+10000;

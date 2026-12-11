@@ -2,8 +2,7 @@
 require 'functions/helpers.php';
 pageStart('Plywood, Doors, Laminates & Interior Boards','Saboo Plywood supplies marine and commercial plywood, block board, doors, laminates, veneers, HDHMR, MDF and kitchen hardware. Choose a category, see the brands and get a quote on WhatsApp.');
 jsonLd(['@type'=>'WebSite','@id'=>$site['url'].'/#website','url'=>$site['url'],'name'=>$site['name'],'potentialAction'=>['@type'=>'SearchAction','target'=>$site['url'].($hasProducts?'/products.php':'/search.php').'?q={search_term_string}','query-input'=>'required name=search_term_string']]);
-// Everything below comes from the admin: "Feature on homepage" and "Show on homepage".
-$featured=array_slice(array_values(array_filter($products,fn($p)=>$p['is_featured'])),0,8) ?: array_slice($products,0,4);
+// Everything below comes from the admin: "Show on homepage".
 $homeCategories=array_values(array_filter($categoryGroups,fn($c)=>$c['show_on_home']));
 $homeBrands=array_values(array_filter($brands,fn($b)=>$b['show_on_home']));
 $homeBlogs=latestPosts(3);
@@ -42,7 +41,6 @@ $heroCtrl=function() use($heroTotal){ ?><div class="hs-ctrl"><button type="butto
     <button type="button" class="bs-btn bs-next" aria-label="Next categories"><?=icon('chevron-right')?></button>
 </div>
 </section><?php endif;?>
-<?php if($featured):?><section class="container section home-products"><div class="wire-section-heading"><span></span><h2>Featured Products</h2><span></span></div><div class="product-grid"><?php renderProducts($featured);?></div><div class="home-section-action"><a class="btn btn-outline" href="products.php">View all products <?=icon('arrow-right')?></a></div></section><?php endif;?>
 <?php if($homeBrands):?><div class="band-white"><section class="container section home-brands"><div class="wire-section-heading"><span></span><h2>Our Brands</h2><span></span></div>
 <div class="bs" data-slider data-autoplay>
     <button type="button" class="bs-btn bs-prev" aria-label="Previous brands" disabled><?=icon('chevron-left')?></button>

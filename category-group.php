@@ -35,27 +35,41 @@ jsonLd(faqSchema($faqs));
 jsonLd(['@type'=>'CollectionPage','name'=>$groupName,'description'=>$intro,'url'=>$GLOBALS['canonical'],
     'mainEntity'=>['@type'=>'ItemList','itemListElement'=>array_map(fn($item,$i)=>['@type'=>'ListItem','position'=>$i+1,'name'=>$item['name'],'url'=>absoluteUrl(categoryUrl($item))],$group['items'],array_keys($group['items']))]]);
 ?>
-<section class="cg-hero">
-  <div class="container">
-    <div class="cg-crumb"><?php $crumbs=['Categories'=>'categories.php',$groupName=>''];include 'includes/breadcrumb.php';?></div>
-    <div class="cg-hero-grid">
-      <figure class="cg-hero-media"><img src="<?=e($group['image'])?>" alt="<?=e($group['image_alt'])?>" width="840" height="630" fetchpriority="high"></figure>
-      <div class="cg-hero-copy">
-        <span class="eyebrow">PRODUCT CATEGORY</span>
-        <h1><?=e($groupName)?></h1>
-        <p><?=e($intro)?></p>
-        <ul class="cg-stats">
-          <?php if($typeTotal):?><li><strong><?=$typeTotal?></strong> <?=$typeTotal===1?'type':'types'?></li><?php endif;?>
-          <?php if($groupBrands):?><li><strong><?=count($groupBrands)?></strong> <?=count($groupBrands)===1?'brand':'brands'?></li><?php endif;?>
-        </ul>
-        <div class="cg-actions">
-          <?php whatsappButton('Get a quote on WhatsApp','Hello Saboo Plywood, I would like a quote for '.$groupName.'. '.$GLOBALS['canonical'],'btn-wa cg-btn');?>
-          <?php if($groupBrands):?><a class="cg-ghost" href="#cg-brands">See brands <?=icon('arrow-down')?></a><?php endif;?>
-        </div>
+<?php
+// Banner slides: the category itself, then every one of its types, so new types appear on their own.
+$slides=array_merge([$group],$group['items']);
+$slideTotal=count($slides);
+// Stock photos are requested wider here, because the banner spans the whole page.
+$wide=fn($src)=>str_starts_with($src,'https://images.unsplash.com/')?preg_replace('/([?&])w=\d+/','${1}w=1800',$src):$src;
+?>
+<div class="container cg-top">
+  <div class="cg-crumb"><?php $crumbs=['Categories'=>'categories.php',$groupName=>''];include 'includes/breadcrumb.php';?></div>
+
+  <div class="cg-banner" data-hero-slider data-autoplay role="region" aria-roledescription="carousel" aria-label="<?=e($groupName)?> photos">
+    <div class="hs-track">
+    <?php foreach($slides as $n=>$slide):$brandCount=count($slide['brand_ids']??[]);?>
+      <div class="cg-slide hs-slide<?=$n?'':' is-active'?>" role="group" aria-roledescription="slide" aria-label="<?=$n+1?> of <?=$slideTotal?>"<?=$n?' aria-hidden="true"':''?>>
+        <img src="<?=e($wide($slide['image']))?>" alt="<?=e($slide['image_alt'])?>" width="1800" height="640" <?=$n?'loading="lazy"':'fetchpriority="high"'?>>
+        <span class="sheet-tag"><?=icon($group['icon'])?><strong><?=e($slide['name'])?><small><?=$brandCount?e(plural($brandCount,'brand')):'Ask for brands'?></small></strong></span>
       </div>
+    <?php endforeach;?>
     </div>
+    <?php if($slideTotal>1):?>
+    <div class="hs-ctrl"><button type="button" class="hs-arrow" data-hs-prev aria-label="Previous slide"><?=icon('chevron-left')?></button><span class="hs-dots"><?php for($n=0;$n<$slideTotal;$n++):?><button type="button" class="hs-dot<?=$n?'':' is-active'?>" data-hs-dot="<?=$n?>" aria-label="Go to slide <?=$n+1?>"></button><?php endfor;?></span><button type="button" class="hs-arrow" data-hs-next aria-label="Next slide"><?=icon('chevron-right')?></button></div>
+    <?php endif;?>
   </div>
-</section>
+
+  <header class="cg-intro">
+    <div class="cg-intro-head">
+      <div><span class="eyebrow">PRODUCT CATEGORY</span><h1><?=e($groupName)?></h1></div>
+      <ul class="cg-stats">
+        <?php if($typeTotal):?><li><strong><?=$typeTotal?></strong> <?=$typeTotal===1?'type':'types'?></li><?php endif;?>
+        <?php if($groupBrands):?><li><strong><?=count($groupBrands)?></strong> <?=count($groupBrands)===1?'brand':'brands'?></li><?php endif;?>
+      </ul>
+    </div>
+    <p><?=e($intro)?></p>
+  </header>
+</div>
 
 <?php if($typeTotal):?>
 <section class="container cg-section" aria-labelledby="cg-types">
@@ -71,31 +85,35 @@ jsonLd(['@type'=>'CollectionPage','name'=>$groupName,'description'=>$intro,'url'
 </section>
 <?php endif;?>
 
-<?php if($groupBrands):?>
-<section class="container cg-section" aria-labelledby="cg-brands">
-  <div class="cg-head"><h2 id="cg-brands">Brands for <?=e($groupName)?></h2><a class="cg-more" href="brands.php?group=<?=e($group['slug'])?>">All brands <?=icon('arrow-right')?></a></div>
-  <div class="cg-brands"><?php foreach($groupBrands as $brand):?><a class="cg-brand" href="brand.php?slug=<?=e($brand['slug'])?>" aria-label="<?=e($brand['name'])?> brand page"><?=brandMark($brand)?></a><?php endforeach;?></div>
-</section>
+<?php if($groupBrands): // Same logo ribbon as the homepage. ?>
+<div class="band-white cg-ribbon">
+  <section class="container section home-brands" aria-labelledby="cg-brands">
+    <div class="wire-section-heading"><span></span><h2 id="cg-brands">Brands for <?=e($groupName)?></h2><span></span></div>
+    <div class="bs" data-slider data-autoplay>
+      <button type="button" class="bs-btn bs-prev" aria-label="Previous brands" disabled><?=icon('chevron-left')?></button>
+      <div class="bs-track"><?php foreach($groupBrands as $brand):?><a class="bs-item" href="brand.php?slug=<?=e($brand['slug'])?>" title="<?=e($brand['name'])?>" aria-label="<?=e($brand['name'])?> – view brand"><?=brandMark($brand)?></a><?php endforeach;?></div>
+      <button type="button" class="bs-btn bs-next" aria-label="Next brands"><?=icon('chevron-right')?></button>
+    </div>
+    <p class="hb-all"><a class="cg-more" href="brands.php?group=<?=e($group['slug'])?>">All brands <?=icon('arrow-right')?></a></p>
+  </section>
+</div>
 <?php endif;?>
 
-<section class="container cg-section" aria-labelledby="cg-about">
-  <div class="cg-about">
-    <div class="cg-prose"><h2 id="cg-about">About <?=e($groupName)?></h2><?php foreach($about as $para):?><p><?=e($para)?></p><?php endforeach;?></div>
-    <aside class="cg-help">
-      <span class="cg-help-ico"><?=waIcon()?></span>
-      <strong>Need help choosing?</strong>
-      <p>Tell us where you will use it and we will suggest the right option.</p>
-      <?php whatsappButton('Chat on WhatsApp','Hello Saboo Plywood, I need help choosing '.$groupName.'.','btn-wa cg-btn');?>
-    </aside>
-  </div>
-</section>
-
-<section class="container cg-section cg-last" aria-labelledby="cg-faq">
-  <div class="cg-head"><h2 id="cg-faq">FAQs</h2></div>
-  <div class="cg-faq">
-  <?php foreach($faqs as $question=>$answer):?>
-    <details><summary><span><?=e($question)?></span><i class="cg-plus" aria-hidden="true"></i></summary><p><?=e($answer)?></p></details>
-  <?php endforeach;?>
-  </div>
-</section>
+<?php // About beside FAQs: a longer text gets a wider column, so both sides come out about the same height.
+$aboutLength=array_sum(array_map('mb_strlen',$about));
+$splitSize=$aboutLength>1000?' cg-split-long':($aboutLength<600?' cg-split-short':'');?>
+<div class="container cg-section cg-last cg-split<?=$splitSize?>">
+  <section class="cg-prose" aria-labelledby="cg-about">
+    <div class="cg-head"><h2 id="cg-about">About <?=e($groupName)?></h2></div>
+    <div class="cg-prose-card"><?php foreach($about as $para):?><p><?=e($para)?></p><?php endforeach;?></div>
+  </section>
+  <section class="cg-split-faq" aria-labelledby="cg-faq">
+    <div class="cg-head"><h2 id="cg-faq">FAQs</h2></div>
+    <div class="cg-faq">
+    <?php $faqOpen=true;foreach($faqs as $question=>$answer):?>
+      <details name="cg-faq"<?=$faqOpen?' open':''?>><summary><span><?=e($question)?></span><i class="cg-plus" aria-hidden="true"></i></summary><p><?=e($answer)?></p></details>
+    <?php $faqOpen=false;endforeach;?>
+    </div>
+  </section>
+</div>
 <?php pageEnd();?>

@@ -3,7 +3,6 @@
 $hdGroups=$categoryGroups??[];
 $hdPage=basename($_SERVER['SCRIPT_NAME'],'.php');
 $hdActive=['index'=>'home','products'=>'products','product'=>'products','category'=>'products','category-group'=>'products','categories'=>'products','brands'=>'brands','brand'=>'brands','projects'=>'projects','about'=>'about','blog'=>'blog','blog-post'=>'blog','contact'=>'contact'][$hdPage]??'';
-$hdPhone=!empty($site['phone'])?preg_replace('/[^+0-9]/','',$site['phone']):'';
 $hdQuery=is_string($_GET['q']??null)?$_GET['q']:'';
 $hdCartCount=cartCount();
 $hdShop=!empty($hasProducts); // products listed: show cart and product search
@@ -127,9 +126,5 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
         <?php endforeach;?>
         </div>
         <?php endif;?>
-    </div>
-    <div class="hd-d-foot">
-        <?php whatsappButton('WhatsApp us','Hello Saboo Plywood, I would like a quote.','btn-wa');?>
-        <?php if($hdPhone):?><a class="hd-d-call" href="tel:<?=e($hdPhone)?>"><?=icon('phone')?>Call</a><?php else:?><a class="hd-d-call" href="contact.php"><?=icon('send')?>Enquire</a><?php endif;?>
     </div>
 </dialog>

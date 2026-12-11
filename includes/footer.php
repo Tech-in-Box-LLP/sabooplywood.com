@@ -56,5 +56,8 @@ if(empty($hasProducts))unset($sfCompany['cart']);
         </div>
     </div>
 </footer>
-<?php if(whatsappReady()):?><a class="wa-fab" href="<?=e(whatsappUrl('Hello Saboo Plywood, I have a question about: '.($GLOBALS['pageTitle']??'your website').' '.($GLOBALS['canonical']??'')))?>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><?=waIcon()?><span class="wa-label">Chat with us</span></a><?php endif;?>
-<button class="back-top icon-button" aria-label="Back to top" hidden><?=icon('arrow-up')?></button><div class="mobile-enquiry"><?php whatsappButton('WhatsApp enquiry',null,'btn btn-wa');?></div><?=renderJsonLd()?></body></html>
+<div class="float-actions">
+    <?php if(whatsappReady()):?><a class="float-btn float-wa" href="<?=e(whatsappUrl('Hello Saboo Plywood, I have a question about: '.($GLOBALS['pageTitle']??'your website').' '.($GLOBALS['canonical']??'')))?>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="WhatsApp us"><?=waIcon()?></a><?php endif;?>
+    <?php if($sfPhone):?><a class="float-btn float-call" href="tel:<?=e($sfPhone)?>" aria-label="Call us" title="Call <?=e($site['phone'])?>"><?=icon('phone')?></a><?php else:?><a class="float-btn float-call" href="contact.php" aria-label="Send an enquiry" title="Send an enquiry"><?=icon('send')?></a><?php endif;?>
+</div>
+<button class="back-top icon-button" aria-label="Back to top" hidden><?=icon('arrow-up')?></button><div class="mobile-enquiry"></div><?=renderJsonLd()?></body></html>
