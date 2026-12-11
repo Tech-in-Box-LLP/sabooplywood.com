@@ -4,7 +4,7 @@ $sfPhone=$site['phone']?preg_replace('/[^+0-9]/','',$site['phone']):'';
 $sfPopular=leafCategories();
 usort($sfPopular,fn($a,$b)=>[count($b['brand_ids']??[]),count(productsIn($b))]<=>[count($a['brand_ids']??[]),count(productsIn($a))]);
 $sfPopular=array_slice($sfPopular,0,7);
-$sfCompany=['about'=>'About us','brands'=>'Brands','projects'=>'Ideas &amp; projects','blog'=>'Guides &amp; blog','contact'=>'Contact us','cart'=>'Your cart','privacy-policy'=>'Privacy policy'];
+$sfCompany=['about'=>'About us','brands'=>'Brands','projects'=>'Our projects','blog'=>'Guides &amp; blog','contact'=>'Contact us','cart'=>'Your cart','privacy-policy'=>'Privacy policy'];
 if(empty($hasProducts))unset($sfCompany['cart']);
 ?>
 <footer class="site-footer">

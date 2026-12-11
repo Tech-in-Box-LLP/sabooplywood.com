@@ -63,30 +63,21 @@ if($director['message']):$dtPhoto=$director['photo']!==''&&is_file(__DIR__.'/'.$
     </div>
 </div></section>
 <?php endif;?>
-<?php $homeIdeas=projectIdeas();?>
+<?php // Completed client projects, typed into config/projects.php.
+$workList=array_slice(completedProjects(),0,3);
+if($workList):?>
 <section class="container section pj" aria-labelledby="pj-title">
     <div class="pj-head">
         <div>
-            <span class="eyebrow">PROJECT INSPIRATION</span>
-            <h2 id="pj-title">Ideas for every space you’re building</h2>
-            <p>See where plywood, laminates and fittings go, from wardrobes and kitchens to bathrooms and wall details. Pick an idea and compare the right materials.</p>
+            <span class="eyebrow">OUR WORK</span>
+            <h2 id="pj-title">Projects we’ve completed</h2>
+            <p>Where we have worked and who we worked for: the client, the location and the materials supplied on each project.</p>
         </div>
-        <a class="gd-all" href="projects.php">All project ideas <?=icon('arrow-right')?></a>
+        <a class="gd-all" href="projects.php">All projects <?=icon('arrow-right')?></a>
     </div>
-    <div class="pj-grid">
-    <?php foreach($homeIdeas as $idea):?>
-        <a class="pj-card" href="<?=e($idea['link'])?>">
-            <img src="<?=e($idea['image'])?>" alt="<?=e($idea['alt'])?>" width="1000" height="760" loading="lazy">
-            <div class="pj-body">
-                <ul class="pj-mats"><?php foreach($idea['materials'] as $m):?><li><?=e($m)?></li><?php endforeach;?></ul>
-                <h3><?=e($idea['title'])?></h3>
-                <p><?=e($idea['text'])?></p>
-                <span class="pj-go">Explore materials <?=icon('arrow-right')?></span>
-            </div>
-        </a>
-    <?php endforeach;?>
-    </div>
+    <?php include 'includes/project-features.php';?>
 </section>
+<?php endif;?>
 <?php if($homeBlogs):?><section class="container section gd" aria-labelledby="gd-title">
     <div class="gd-head">
         <div><span class="eyebrow">GUIDES &amp; ADVICE</span><h2 id="gd-title">Plywood buying guides</h2></div>

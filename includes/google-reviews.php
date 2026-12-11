@@ -5,7 +5,7 @@
  * the live site shows only the "Write a review" panel, and nothing at all if that link is empty too.
  */
 $rv=loadReviews();
-$rvPreview=!$rv['reviews']&&reviewPreviewAllowed();
+$rvPreview=!$rv['reviews']&&localPreviewAllowed();
 $rvHasCards=$rv['reviews']||$rvPreview;
 if(!$rvHasCards&&!$rv['write_url'])return;
 $rvCards=$rv['reviews']?:array_fill(0,4,['name'=>'Customer name','text'=>'The customer’s Google review will appear here, in their own words, with their name, star rating and date.','rating'=>5,'date'=>null,'source'=>'google']);

@@ -60,13 +60,6 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
                     <?php endforeach;?>
                 </div>
                 <?php endforeach;?>
-                <aside class="hd-mega-promo">
-                    <strong>Not sure what to pick?</strong>
-                    <p>Tell us where you’ll use it and we’ll suggest the right board, thickness and size.</p>
-                    <?php whatsappButton('Ask on WhatsApp','Hello Saboo Plywood, I need help choosing the right material.','btn-wa hd-promo-btn');?>
-                    <?php if($hdShop):?><a class="hd-mega-all" href="products.php">Browse all products <?=icon('arrow-right')?></a><?php endif;?>
-                    <a class="hd-mega-all" href="categories.php">All categories <?=icon('arrow-right')?></a>
-                </aside>
             </div></div>
         </li>
         <?php else:?>

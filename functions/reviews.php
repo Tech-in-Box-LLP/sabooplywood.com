@@ -55,8 +55,8 @@ function loadReviews(): array
     ];
 }
 
-/** Placeholder cards are only for seeing the design on this computer; visitors to a live site never get them. */
-function reviewPreviewAllowed(): bool
+/** Placeholder cards (reviews, projects) are only for seeing the design on this computer; a live site never gets them. */
+function localPreviewAllowed(): bool
 {
     $host = strtolower((string) preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
     return in_array($host, ['localhost', '127.0.0.1', '[::1]'], true)
