@@ -1042,3 +1042,70 @@ footer.site-footer p{color:inherit}
   .bp-body h3{margin-bottom:8px;font-size:16.5px}
   .bp-body .bc-view{margin-top:0}
 }
+
+/* ───────────── About page: one-column intro and the three-step panel ───────────── */
+.about-purpose{display:block}
+.about-category-section{padding-bottom:8px} /* the footer brings its own space */
+.about-purpose h2{margin:0 0 16px}
+.about-purpose p{max-width:none;margin:0 0 14px}
+.about-purpose .text-link{margin-top:6px}
+.af{padding:clamp(24px,4vw,52px);border-radius:var(--r-lg);background:var(--walnut);color:#fff}
+.af-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.12)}
+.af-head .eyebrow{color:var(--brass-soft)}
+.af-head h2{margin:8px 0 10px;color:#fff;font:600 clamp(25px,3vw,34px)/1.2 var(--serif)}
+.af-head p{margin:0;color:rgba(255,255,255,.72);font-size:15.5px}
+.af .btn.af-btn{background:#fff;color:var(--walnut);box-shadow:none}
+.af .btn.af-btn:hover{background:var(--brass-soft);color:var(--walnut);transform:none;box-shadow:none}
+.af-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:32px 0 0;padding:0;list-style:none}
+.af-steps li{position:relative}
+.af-mark{display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border:1px solid var(--brass-soft);border-radius:50%;color:var(--brass-soft)}
+.af-mark svg{width:23px;height:23px}
+.af-steps li:not(:last-child)::after{content:'';position:absolute;top:28px;left:70px;right:-18px;height:1px;background:linear-gradient(90deg,rgba(217,168,106,.65),rgba(217,168,106,.2))} /* joins one step to the next */
+.af-no{display:block;color:var(--brass-soft);font:700 11px Inter,sans-serif;letter-spacing:.16em}
+.af-steps h3{margin:8px 0;color:#fff;font:600 20px/1.3 var(--serif)}
+.af-steps p{max-width:34ch;margin:0;color:rgba(255,255,255,.72);font-size:15px;line-height:1.7}
+@media (max-width:760px){
+  .af-head .btn.af-btn{width:100%;justify-content:center}
+  .af-steps{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:26px}
+  .af-steps li{display:flex;gap:16px}
+  .af-mark{flex:none;width:46px;height:46px;margin:0}
+  .af-steps li:not(:last-child)::after{top:54px;bottom:-16px;left:23px;right:auto;width:1px;height:auto;background:rgba(217,168,106,.35)}
+}
+
+/* Blog banner: the label carries an article title and opens it. */
+.blog-banner .sheet-tag{max-width:min(460px,calc(100% - 28px));color:var(--walnut);text-align:left}
+.blog-banner .sheet-tag strong{display:block;line-height:1.35}
+.blog-banner .sheet-tag small{display:block;margin-top:3px}
+.blog-banner .sheet-tag:hover strong{color:var(--brass)}
+.cg-top+.blog-controls{margin-top:16px}
+@media (max-width:640px){.blog-banner .sheet-tag strong{font-size:13px}}
+
+.contact-hero+.contact-workspace{margin-top:40px}
+@media (max-width:640px){.contact-hero.about-story-hero figure{height:220px;min-height:220px}} /* keeps the form close on a phone */
+.contact-enquiry-card{scroll-margin-top:110px} /* the banner button lands below the sticky header */
+
+/* Contact page map: fills the rest of the left column, level with the enquiry form. */
+.contact-workspace>.contact-information{display:flex;flex-direction:column;align-self:stretch}
+.contact-information>.text-link{align-self:flex-start}
+.contact-address{display:flex;gap:13px;margin-top:22px;padding:20px;border-radius:var(--r-md);background:#f2e6d5}
+.contact-address>svg{flex:none;width:22px;height:22px;margin-top:3px;color:var(--brass)}
+.contact-address h3{margin:0 0 4px;color:var(--walnut);font:600 18px/1.4 var(--serif)}
+.contact-address p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.contact-address .text-link{margin-top:10px;font-size:14px}
+.contact-address+.contact-map{margin-top:14px}
+.contact-map{display:flex;flex:1;min-height:240px;margin:22px 0 18px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sand)}
+.contact-map iframe{width:100%;min-height:240px;border:0}
+.contact-map.is-empty{flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px;border:1px dashed #d9bf98;color:var(--walnut);text-align:center}
+.contact-map.is-empty svg{width:30px;height:30px;color:var(--brass)}
+.contact-map.is-empty p{margin:0;color:var(--muted);font-size:14px}
+
+/* Floating cart: sits on top of the WhatsApp and Call buttons while the cart has items. */
+.float-cart{position:relative;background:rgba(154,104,42,.92);color:#fff}
+.float-cart:hover{background:var(--brass);color:#fff}
+.float-cart[hidden]{display:none}
+.float-cart .hd-badge{top:-4px;right:-4px;min-width:22px;height:22px;border:2px solid #fff;background:var(--walnut);color:#fff;font-size:12px}
+body:has(.float-cart:not([hidden])) .back-top{bottom:222px}
+@media (max-width:600px){
+  body:has(.float-cart:not([hidden])) .back-top{bottom:calc(208px + env(safe-area-inset-bottom))}
+  body:has(.product-mobile-bar):has(.float-cart:not([hidden])) .back-top{bottom:110px}
+}

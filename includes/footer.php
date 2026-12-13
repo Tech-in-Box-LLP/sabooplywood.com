@@ -45,6 +45,8 @@ if(empty($hasProducts))unset($sfCompany['cart']);
     </div>
 </footer>
 <div class="float-actions">
+    <?php // Cart: hidden while empty (main.js reveals it on "Add to cart"); not needed on the cart and checkout pages.
+    if(!empty($hasProducts)&&!in_array(basename($_SERVER['SCRIPT_NAME']),['cart.php','checkout.php'],true)):$fcCount=cartCount();?><a class="float-btn float-cart" data-cart-float href="cart.php" aria-label="View cart, <?=$fcCount?> items" title="View cart"<?=$fcCount?'':' hidden'?>><?=icon('shopping-bag')?><span class="hd-badge" data-cart-count<?=$fcCount?'':' hidden'?>><?=$fcCount?></span></a><?php endif;?>
     <?php if(whatsappReady()):?><a class="float-btn float-wa" href="<?=e(whatsappUrl('Hello Saboo Plywood, I have a question about: '.($GLOBALS['pageTitle']??'your website').' '.($GLOBALS['canonical']??'')))?>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="WhatsApp us"><?=waIcon()?></a><?php endif;?>
     <?php if($sfPhone):?><a class="float-btn float-call" href="tel:<?=e($sfPhone)?>" aria-label="Call us" title="Call <?=e($site['phone'])?>"><?=icon('phone')?></a><?php else:?><a class="float-btn float-call" href="contact.php" aria-label="Send an enquiry" title="Send an enquiry"><?=icon('send')?></a><?php endif;?>
 </div>

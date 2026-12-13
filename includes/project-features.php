@@ -6,7 +6,6 @@
 $wkCount=count($workList);
 $wkCols=$wkCount<3?$wkCount:($wkCount===4?2:3);
 ?>
-<?php if(!empty($workList[0]['sample'])):?><p class="cp-note"><strong>Preview.</strong> Stock photos and blank details, visible only on this computer. Your own photos and clients go in config/projects.php.</p><?php endif;?>
 <div class="wk wk-c<?=$wkCols?>">
 <?php foreach($workList as $index=>$project):
     $sample=!empty($project['sample']);

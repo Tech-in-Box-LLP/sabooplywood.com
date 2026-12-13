@@ -8,10 +8,37 @@ $posts=$list['posts'];
 // The newest article leads the first page when nothing is being filtered.
 $lead=($query===''&&$topic===''&&$list['page']===1&&$posts)?array_shift($posts):null;
 $link=fn(array $post)=>'blog-post.php?slug='.rawurlencode($post['slug']);
+// Banner slides: recent articles. The newest one leads the list below, so the slides start at the next.
+$recent=latestPosts(5);
+if(count($recent)>1)$recent[]=array_shift($recent);
+$slides=array_map(fn(array $post)=>['image'=>preg_replace('/([?&])w=\d+/','${1}w=1800',$post['image']),'alt'=>$post['image_alt'],'post'=>$post],$recent)
+    ?:[['image'=>'https://images.unsplash.com/photo-1681752972950-6229ca099fbc?auto=format&fit=crop&w=1800&q=80','alt'=>'Stacks of sawn timber and boards','post'=>null]];
+$slideTotal=count($slides);
 pageStart('Plywood Guides & Buying Tips','Practical guides on choosing plywood, reading specifications, measuring sheet sizes and getting an accurate quote for your furniture or interior project.');
 ?>
-<div class="container utility-breadcrumb"><?php $crumbs=['Blog'=>''];include 'includes/breadcrumb.php';?></div>
-<section class="project-hero blog-hero"><div class="container project-hero-inner"><div><span class="eyebrow">SABOO PLYWOOD JOURNAL</span><h1>Useful notes<br>for your next build.</h1><p>Read about plywood selection, product details and preparing a clear enquiry.</p></div><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1000&q=85" alt="Workshop table and woodworking tools" width="1000" height="650" fetchpriority="high"></div></section>
+<div class="container cg-top">
+  <div class="cg-crumb"><?php $crumbs=['Blog'=>''];include 'includes/breadcrumb.php';?></div>
+
+  <div class="cg-banner blog-banner" data-hero-slider data-autoplay role="region" aria-roledescription="carousel" aria-label="Recent articles">
+    <div class="hs-track">
+    <?php foreach($slides as $n=>$slide):?>
+      <div class="cg-slide hs-slide<?=$n?'':' is-active'?>" role="group" aria-roledescription="slide" aria-label="<?=$n+1?> of <?=$slideTotal?>"<?=$n?' aria-hidden="true"':''?>>
+        <img src="<?=e($slide['image'])?>" alt="<?=e($slide['alt'])?>" width="1800" height="640" <?=$n?'loading="lazy"':'fetchpriority="high"'?>>
+        <?php if($post=$slide['post']):?><a class="sheet-tag" href="<?=e($link($post))?>"><?=icon('book-open')?><strong><?=e($post['title'])?><small><?=e($post['topic']!==''?$post['topic']:'Read article')?></small></strong></a><?php endif;?>
+      </div>
+    <?php endforeach;?>
+    </div>
+    <?php if($slideTotal>1):?>
+    <div class="hs-ctrl"><button type="button" class="hs-arrow" data-hs-prev aria-label="Previous slide"><?=icon('chevron-left')?></button><span class="hs-dots"><?php for($n=0;$n<$slideTotal;$n++):?><button type="button" class="hs-dot<?=$n?'':' is-active'?>" data-hs-dot="<?=$n?>" aria-label="Go to slide <?=$n+1?>"></button><?php endfor;?></span><button type="button" class="hs-arrow" data-hs-next aria-label="Next slide"><?=icon('chevron-right')?></button></div>
+    <?php endif;?>
+  </div>
+
+  <header class="cg-intro">
+    <span class="eyebrow">SABOO PLYWOOD JOURNAL</span>
+    <h1>Useful notes for your next build.</h1>
+    <p>Read about plywood selection, product details and preparing a clear enquiry.</p>
+  </header>
+</div>
 <section class="container blog-controls">
     <nav aria-label="Filter articles"><a class="<?=$topic===''?'selected':''?>" href="blog.php">All</a><?php foreach($topics as $slug=>$label):?><a class="<?=$topic===$slug?'selected':''?>" href="blog.php?<?=e(http_build_query(['topic'=>$slug]))?>"><?=e($label)?></a><?php endforeach;?></nav>
     <form action="blog.php" role="search"><label class="sr-only" for="blog-search">Search articles</label><input id="blog-search" name="q" type="search" value="<?=e($query)?>" placeholder="Search articles"><button aria-label="Search articles"><?=icon('search')?></button></form>
