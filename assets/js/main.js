@@ -195,3 +195,26 @@ document.querySelectorAll('[data-slider]').forEach(slider=>{
   state();
 });
 });
+
+// Cart page: a quantity saves as soon as it is changed (or on "Update"), without reloading.
+let cartSaving=Promise.resolve();
+document.querySelectorAll('.cart-qty').forEach(f=>{const input=f.querySelector('[name=qty]'),btn=f.querySelector('.cart-update');
+  const save=()=>{if(!input.checkValidity()){input.reportValidity();return;}btn.disabled=true;btn.textContent='Saving…';
+    cartSaving=cartSaving.then(async()=>{try{const r=await fetch(f.getAttribute('action'),{method:'POST',body:new URLSearchParams(new FormData(f)),headers:{Accept:'application/json'}});const d=await r.json();if(!d.ok)throw 0;
+      updateCartCount(d.count);document.querySelectorAll('[data-cart-total]').forEach(el=>el.textContent=d.count);btn.textContent='Updated ✓';setTimeout(()=>btn.textContent='Update',2000);}catch(_){f.submit();}finally{btn.disabled=false;}});};
+  f.addEventListener('submit',e=>{e.preventDefault();save();});input.addEventListener('change',save);});
+// "Request quote" waits for a quantity that is still saving.
+document.querySelector('.cart-summary a[href="checkout.php"]')?.addEventListener('click',e=>{e.preventDefault();const to=e.currentTarget.href;cartSaving.then(()=>location.assign(to));});
+// Checkout: WhatsApp opens in a new tab, and this tab moves on to "Request received".
+const orderForm=document.querySelector('.checkout-form[data-wa]');
+orderForm?.addEventListener('submit',async e=>{
+  orderForm.querySelectorAll('input,textarea').forEach(i=>i.value=i.value.trim());
+  if(!orderForm.checkValidity())return; // a normal submit, so the page shows what is missing
+  e.preventDefault();
+  const tab=window.open('','_blank'); // has to open during the click, or the browser blocks it
+  if(tab){tab.opener=null;tab.document.title=tab.document.body.textContent='Opening WhatsApp…';}
+  const btn=orderForm.querySelector('[type=submit]');btn.disabled=true;
+  try{const r=await fetch(orderForm.getAttribute('action'),{method:'POST',body:new URLSearchParams(new FormData(orderForm)),headers:{Accept:'application/json'}});const d=await r.json();if(!d.ok)throw 0;
+    tab?.location.replace(d.whatsapp);location.assign('order-success.php'+(tab?'?opened=1':''));
+  }catch(_){tab?.close();btn.disabled=false;orderForm.submit();}
+});

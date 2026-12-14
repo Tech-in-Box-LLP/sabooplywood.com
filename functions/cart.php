@@ -99,11 +99,19 @@ function createOrder(array $customer, array $lines): string
 
 function orderWhatsappMessage(string $ref, array $customer, array $lines): string
 {
-    $text = "Hello Saboo Plywood,\n\nI have placed quote request {$ref}.\n\n";
+    $text = "Hello Saboo Plywood, I would like a quote.\n\n*Quote request:* {$ref}\n\n*Items*\n";
     foreach ($lines as $i => $l) {
-        $text .= ($i + 1).'. '.$l['product']['name'].($l['options'] ? ' ('.optionsText($l['options']).')' : '').' × '.$l['qty'].' '.strtolower($l['product']['unit'])."\n";
+        $options = $l['options'];
+        if (isset($options['Brand'])) { $options['Brand'] = 'Brand: '.$options['Brand']; }
+        $unit = strtolower($l['product']['unit']);
+        if ((int) $l['qty'] === 1) { $unit = preg_replace('/s$/', '', $unit); }
+        $text .= ($i + 1).'. '.$l['product']['name']."\n";
+        if ($options) { $text .= '   '.optionsText($options)."\n"; }
+        $text .= "   Quantity: {$l['qty']} {$unit}\n";
     }
-    $text .= "\nName: {$customer['name']}\nPhone: {$customer['phone']}\nDelivery: {$customer['address']}, {$customer['city']} {$customer['pincode']}";
+    $text .= "\n*My details*\nName: {$customer['name']}\nPhone: {$customer['phone']}\n";
+    if ($customer['email']) { $text .= "Email: {$customer['email']}\n"; }
+    $text .= "Address: {$customer['address']}\nCity: {$customer['city']}\nPincode: {$customer['pincode']}";
     if ($customer['notes']) { $text .= "\nNotes: {$customer['notes']}"; }
     return $text."\n\nPlease share pricing and availability. Thank you.";
 }
