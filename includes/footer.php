@@ -11,13 +11,12 @@ if(empty($hasProducts))unset($sfCompany['cart']);
     <div class="container">
         <div class="sf-grid">
             <div class="sf-brand">
-                <a class="logo" href="index.php" aria-label="<?=e($site['name'])?> home"><span class="logo-mark">S<span>／</span></span><span>SABOO<small>PLYWOOD</small></span></a>
+                <a class="brand-logo sf-logo" href="index.php" aria-label="<?=e($site['name'])?> home"><?=siteLogo(true,true)?></a>
                 <p>Plywood, block board, doors, laminates, veneers and hardware from Gandhibagh, Nagpur, since 1997.</p>
                 <ul class="sf-contact">
                     <?php if($sfPhone):?><li><?=icon('phone')?><a href="tel:<?=e($sfPhone)?>"><?=e($site['phone'])?></a></li><?php endif;?>
                     <?php if($site['email']):?><li><?=icon('mail')?><a href="mailto:<?=e($site['email'])?>"><?=e($site['email'])?></a></li><?php endif;?>
                     <?php if($site['address']):?><li><?=icon('map-pin')?><span><?=e($site['address'])?></span></li><?php endif;?>
-                    <?php if($site['hours']):?><li><?=icon('clock-3')?><span><?=e($site['hours'])?></span></li><?php endif;?>
                     <?php if(whatsappReady()):?><li class="is-wa"><?=waIcon()?><a href="<?=e(whatsappUrl())?>" target="_blank" rel="noopener">WhatsApp enquiries</a></li><?php endif;?>
                 </ul>
             </div>

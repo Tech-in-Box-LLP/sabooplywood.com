@@ -47,6 +47,8 @@ function brandMark(array $brand,string $class='brand-wordmark'): string { return
 
 /** Adds the file's change time so browsers fetch a new copy after an update. */
 function asset(string $path): string { return $path.'?v='.@filemtime(__DIR__.'/../'.$path); }
+// The logo: stacked-sheets mark and name. $dark is the version for walnut backgrounds.
+function siteLogo(bool $dark=false,bool $since=false): string { global $site; return '<img src="'.asset('assets/images/logo-mark'.($dark?'-light':'').'.svg').'" alt="" width="92" height="96"><span class="brand-name"><b>SABOO</b><i>plywood</i>'.($since?'<small>SINCE '.e($site['established']).'</small>':'').'</span>'; }
 function absoluteUrl(string $path): string { global $site; return preg_match('#^https?://#i',$path) ? $path : $site['url'].'/'.ltrim($path,'/'); }
 function pageStart($title,$description,$query='',$image=''): void {
     global $site,$brands,$categories,$categoryGroups,$products,$hasProducts;

@@ -30,12 +30,11 @@ function faqSchema(array $faqs): ?array
 function organizationSchema(): array
 {
     global $site;
-    $org = ['@type' => 'HardwareStore', '@id' => $site['url'].'/#organization', 'name' => $site['name'], 'url' => $site['url'],
+    $org = ['@type' => 'HardwareStore', '@id' => $site['url'].'/#organization', 'name' => $site['name'], 'url' => $site['url'], 'logo' => $site['url'].'/assets/images/apple-touch-icon.png',
         'description' => 'Plywood, block board, doors, laminates, veneers, HDHMR, MDF and kitchen hardware dealer in Gandhibagh, Nagpur.',
         'image' => 'https://images.pexels.com/photos/7479035/pexels-photo-7479035.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1000&fit=crop',
         'founder' => ['@type' => 'Person', 'name' => $site['owner']], 'foundingDate' => $site['established'], 'areaServed' => $site['city'],
-        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $site['latitude'], 'longitude' => $site['longitude']],
-        'openingHoursSpecification' => [['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => $site['open_days'], 'opens' => $site['opens'], 'closes' => $site['closes']]]];
+        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $site['latitude'], 'longitude' => $site['longitude']]];
     if ($site['phone']) { $org['telephone'] = $site['phone']; $org['contactPoint'] = [['@type' => 'ContactPoint', 'telephone' => $site['phone'], 'contactType' => 'sales', 'availableLanguage' => ['English', 'Hindi']]]; }
     if ($site['email']) { $org['email'] = $site['email']; }
     if ($site['address']) { $org['address'] = ['@type' => 'PostalAddress', 'streetAddress' => 'Paliwal Bhawan, Gandhibagh, near Kali Mata Mandir', 'addressLocality' => $site['city'], 'addressRegion' => $site['region'], 'postalCode' => $site['postal_code'], 'addressCountry' => 'IN']; }

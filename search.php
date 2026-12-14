@@ -30,7 +30,7 @@ pageStart($query!==''?'Search: '.$query:'Search','Search the products, brands an
     <span class="eyebrow">SEARCH</span>
     <h1><?=$query!==''?e(plural($total,'result')).' for “'.e($query).'”':'Search '.$searchable?></h1>
     <form method="get" action="search.php" role="search">
-        <label class="directory-search"><?=icon('search')?><input name="q" type="search" value="<?=e($query)?>" placeholder="Try “marine”, “laminate” or a brand name…" aria-label="Search <?=$searchable?>" autocomplete="off" enterkeyhint="search"></label>
+        <label class="directory-search"><?=icon('search')?><input name="q" type="search" value="<?=e($query)?>" placeholder="Try “marine” or a brand name" aria-label="Search <?=$searchable?>" autocomplete="off" enterkeyhint="search"></label>
     </form>
 </section>
 <?php if($foundProducts):?>

@@ -152,17 +152,18 @@
 .mobile-enquiry.product-mobile-bar{transform:translateY(115%);transition:transform .4s var(--ease);background:rgba(255,253,249,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -14px rgba(42,26,16,.25)}
 .mobile-enquiry.product-mobile-bar.is-visible{transform:none}
 .mobile-enquiry.product-mobile-bar strong{font:600 18px var(--serif);color:var(--walnut)}
-.mobile-enquiry.product-mobile-bar .mobile-product-summary{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobile-enquiry.product-mobile-bar .mobile-product-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:12px;line-height:1.35;color:var(--muted);overflow:hidden}
 .mobile-enquiry.product-mobile-bar .btn{min-height:46px;padding-inline:22px;background:linear-gradient(135deg,var(--brass-2),var(--brass));color:#fff;max-width:none}
 
 @media (max-width:1199px){
   .pd-field{grid-template-columns:1fr;gap:6px}
 }
 @media (max-width:900px){
-  .pd-hero{grid-template-columns:1fr;gap:20px;padding-bottom:20px}
-  .pd-gallery{position:static;grid-template-columns:1fr}
+  .pd-hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:20px}
+  .pd-gallery{position:static;grid-template-columns:minmax(0,1fr)}
   .pd-stage{aspect-ratio:4/3;max-height:none}
-  .pd-thumbs{order:2;flex-direction:row}
+  .pd-thumbs{order:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,68px);gap:8px}
+  .pd-thumb{width:100%;height:auto;aspect-ratio:1}
   .pd-details{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -763,10 +764,13 @@ a.gr-btn-write:hover{color:#1f1f1f;transform:translateY(-2px);box-shadow:0 14px 
 .hd-bar{position:relative;display:flex;align-items:center;gap:12px;height:62px;padding-block:0!important}
 
 /* Logo */
-.hd-logo{display:inline-flex;align-items:center;gap:10px;flex:none;min-width:0!important;margin:0;font-family:var(--serif);color:var(--walnut)}
-.hd-logo .logo-mark{width:36px;height:38px;font-size:30px;border-radius:12px;flex:none}
-.hd-wordmark{display:block;font:600 19px/1 var(--serif);letter-spacing:.05em;color:var(--walnut)}
-.hd-logo small{display:block;margin-top:4px;font:600 9.5px/1 Inter,sans-serif;letter-spacing:.34em;color:var(--muted)}
+.brand-logo{display:inline-flex;align-items:center;gap:10px;flex:none;margin:0;text-decoration:none}
+.brand-logo img{width:40px;height:42px;flex:none}
+.brand-name{display:block;line-height:1;text-align:left}
+.brand-name b{display:block;font:700 18px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--walnut)}
+.brand-name i{display:block;margin-top:2px;font:italic 400 17px/1 var(--serif);color:var(--brass)}
+.brand-name small{display:block;margin-top:7px;font:600 9px/1 Inter,sans-serif;letter-spacing:.3em;color:var(--muted)}
+.hd-logo{min-width:0!important}
 
 /* Round buttons (menu, search toggle, cart) */
 .hd .hd-menu,.hd .hd-icon{position:relative;display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--walnut);cursor:pointer;transition:background .2s,border-color .2s,transform .3s var(--ease)}
@@ -804,9 +808,9 @@ a.gr-btn-write:hover{color:#1f1f1f;transform:translateY(-2px);box-shadow:0 14px 
 /* Tablet and up: menu button + logo + search + cart */
 @media (min-width:761px){
   .hd-bar{gap:16px;height:68px}
-  .hd-logo .logo-mark{width:40px;height:42px;font-size:33px}
-  .hd-wordmark{font-size:21px}
-  .hd-logo small{font-size:10px}
+  .hd-logo img{width:44px;height:46px}
+  .hd-logo .brand-name b{font-size:20px}
+  .hd-logo .brand-name i{font-size:19px}
 }
 @media (min-width:980px){.hd-quote{display:inline-flex}}
 
@@ -955,8 +959,11 @@ footer.site-footer a{color:inherit}
 footer.site-footer p{color:inherit}
 
 .sf-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,64px);align-items:start;padding:56px 0 44px}
-.sf-brand .logo{color:#fff;display:inline-flex}
-.sf-brand .logo small{color:rgba(255,255,255,.7)}
+.sf-logo{gap:14px}
+.sf-logo img{width:56px;height:58px}
+.sf-logo .brand-name b{font-size:23px;color:var(--cream)}
+.sf-logo .brand-name i{font-size:22px;color:var(--brass-soft)}
+.sf-logo .brand-name small{color:rgba(255,255,255,.65)}
 .sf-brand>p{margin:18px 0 20px;max-width:34ch;line-height:1.65;font-size:14px}
 .sf-contact{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .sf-contact li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
@@ -1082,11 +1089,28 @@ footer.site-footer p{color:inherit}
 
 .contact-hero+.contact-workspace{margin-top:40px}
 @media (max-width:640px){.contact-hero.about-story-hero figure{height:220px;min-height:220px}} /* keeps the form close on a phone */
-.contact-enquiry-card{scroll-margin-top:110px} /* the banner button lands below the sticky header */
+.contact-enquiry-card{scroll-margin-top:110px;container-type:inline-size}
+@container (max-width:400px){.enquiry-form-grid{grid-template-columns:minmax(0,1fr)}}
+/* Narrow phones: keep banner slide controls inside the picture. */
+@media (max-width:380px){.cg-banner .hs-ctrl{transform:scale(.84);transform-origin:top right;right:8px}} /* the banner button lands below the sticky header */
 
 /* Contact page map: fills the rest of the left column, level with the enquiry form. */
 .contact-workspace>.contact-information{display:flex;flex-direction:column;align-self:stretch}
 .contact-information>.text-link{align-self:flex-start}
+/* Phone and email share one line at every width; narrow columns stack each icon over its text. */
+.contact-information{container-type:inline-size}
+.business-contact-list{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px}
+.business-contact-list a{white-space:nowrap}
+@container (max-width:499px){
+  .business-contact-list{gap:0 14px}
+  .business-contact-list>article{flex-direction:column;gap:10px}
+  .business-contact-list h3{font-size:16px;margin-bottom:2px}
+  .business-contact-list a{font-size:13.5px}
+}
+@container (max-width:310px){
+  .business-contact-list{gap:0 10px}
+  .business-contact-list a{font-size:12px}
+}
 .contact-address{display:flex;gap:13px;margin-top:22px;padding:20px;border-radius:var(--r-md);background:#f2e6d5}
 .contact-address>svg{flex:none;width:22px;height:22px;margin-top:3px;color:var(--brass)}
 .contact-address h3{margin:0 0 4px;color:var(--walnut);font:600 18px/1.4 var(--serif)}
@@ -1116,3 +1140,5 @@ body:has(.float-cart:not([hidden])) .back-top{bottom:222px}
 /* Image credits page */
 .credits ul{margin:16px 0 0;padding-left:20px;display:grid;gap:10px}
 .credits a{text-decoration:underline}
+/* Phones: headings wrap to the screen instead of at the desktop line breaks. */
+@media (max-width:560px){h1{text-wrap:balance}h1 br{display:none}}

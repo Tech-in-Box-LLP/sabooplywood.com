@@ -38,7 +38,7 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
 <header class="site-header hd">
 <div class="hd-main"><div class="container hd-bar">
     <button type="button" class="icon-button menu-open hd-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="site-drawer"><?=icon('menu')?></button>
-    <a href="index.php" class="logo hd-logo" aria-label="Saboo Plywood home"><span class="logo-mark">S<span>／</span></span><span class="hd-wordmark">SABOO<small>PLYWOOD</small></span></a>
+    <a href="index.php" class="brand-logo hd-logo" aria-label="Saboo Plywood home"><?=siteLogo()?></a>
 
     <nav class="hd-nav" aria-label="Main navigation"><ul>
     <?php foreach($hdNav as $key=>[$url,$label,$ico,$inNav]):if(!$inNav)continue;?>
@@ -91,7 +91,7 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
 
 <dialog class="mobile-drawer hd-drawer" id="site-drawer" aria-label="Navigation">
     <div class="hd-d-head">
-        <a href="index.php" class="logo hd-logo" aria-label="Saboo Plywood home"><span class="logo-mark">S<span>／</span></span><span class="hd-wordmark">SABOO<small>PLYWOOD</small></span></a>
+        <a href="index.php" class="brand-logo hd-logo" aria-label="Saboo Plywood home"><?=siteLogo()?></a>
         <button type="button" class="icon-button menu-close hd-menu-x" aria-label="Close navigation"><?=icon('x')?></button>
     </div>
     <div class="hd-d-body">
