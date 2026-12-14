@@ -14,7 +14,8 @@ foreach($offered as $o)foreach($o['items'] as $c){
 $slides=array_values($slides)?:[['image'=>'https://images.unsplash.com/photo-1681752972950-6229ca099fbc?auto=format&fit=crop&w=1800&q=80','alt'=>'Stacks of sawn timber and boards','name'=>$entry['name'],'note'=>'Ask for availability','icon'=>'layers']];
 $slideTotal=count($slides);
 // Stock photos are requested wider here, because the banner spans the whole page.
-$wide=fn($src)=>str_starts_with($src,'https://images.unsplash.com/')?preg_replace('/([?&])w=\d+/','${1}w=1800',$src):$src;
+$wide=fn($src)=>str_contains($src,'fit=fill')?preg_replace(['/([?&])w=\d+&h=\d+/','/([?&])pad=\d+/'],['${1}w=1800&h=625','${1}pad=50'],$src) // cut-out doors: keep the whole door in the frame
+    :(str_starts_with($src,'https://images.unsplash.com/')?preg_replace('/([?&])w=\d+/','${1}w=1800',$src):$src);
 
 // Card widths on a 12-column grid, so every row is full whatever the count (filters.js does the same after filtering).
 $rowSpans=function(int $count,int $perRow): array {

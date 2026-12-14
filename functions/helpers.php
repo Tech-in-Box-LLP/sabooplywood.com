@@ -52,8 +52,9 @@ function pageStart($title,$description,$query='',$image=''): void {
     global $site,$brands,$categories,$categoryGroups,$products,$hasProducts;
     $GLOBALS['pageTitle']=$title;
     $GLOBALS['pageDescription']=$description;
-    $GLOBALS['canonical']=$site['url'].'/'.basename($_SERVER['SCRIPT_NAME']).$query;
-    $GLOBALS['pageImage']=absoluteUrl($image ?: 'https://images.unsplash.com/photo-1690768162439-7ca7a1813038?auto=format&fit=crop&w=1200');
+    $file=basename($_SERVER['SCRIPT_NAME']);
+    $GLOBALS['canonical']=$site['url'].'/'.($file==='index.php'?'':$file).$query; // the home page is the bare domain
+    $GLOBALS['pageImage']=absoluteUrl($image ?: 'https://images.pexels.com/photos/7479035/pexels-photo-7479035.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1000&fit=crop');
     jsonLd(organizationSchema());
     include __DIR__.'/../includes/header.php';
 }

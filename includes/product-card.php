@@ -20,7 +20,7 @@ $productHref='product.php?slug='.rawurlencode($product['slug']);
 <?php whatsappButton('Get a quote','Hello Saboo Plywood, please share pricing and availability for '.$product['name'].'. '.$site['url'].'/'.$productHref,'pc-wa','Get a quote for '.$product['name'].' on WhatsApp');?>
 </div>
 <div class="pc-body">
-<p class="pc-brand"><?=e($pb['name']??'Saboo Plywood')?></p>
+<p class="pc-brand"><?=e($pb['name']??'Brand on request')?></p>
 <h3 class="pc-title"><a href="<?=e($productHref)?>"><?=e($product['name'])?></a></h3>
 <form class="pc-form" method="post" action="cart-action.php" data-quick-add>
 <input type="hidden" name="csrf" value="<?=e(csrfToken())?>"><input type="hidden" name="action" value="add"><input type="hidden" name="go" value="back"><input type="hidden" name="product_id" value="<?=(int)$product['id']?>"><input type="hidden" name="qty" value="1">

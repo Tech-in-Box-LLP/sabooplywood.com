@@ -45,6 +45,7 @@ if($product['name']!==$category['name'])$crumbs[$product['name']]='';else $crumb
             <button type="button" class="pd-main" aria-label="Zoom product image"><img id="main-product-image" src="<?=e($product['image'])?>" alt="<?=e($product['image_alt'])?>" width="1200" height="1000" fetchpriority="high"><span class="pd-zoom"><?=icon('expand')?> Zoom</span></button>
             <button type="button" class="pd-wish" data-wish="<?=(int)$product['id']?>" aria-pressed="false" aria-label="Save <?=e($product['name'])?> to wishlist"><?=icon('heart')?></button>
         </div>
+        <p class="pd-photo-note">Representative photograph. Actual shade, grain and design may differ.</p>
     </div>
 
     <div class="pd-buy">
@@ -100,7 +101,7 @@ if($product['name']!==$category['name'])$crumbs[$product['name']]='';else $crumb
     <aside class="pd-specs" id="product-specifications">
         <h2>Specifications</h2>
         <dl class="pd-spec-table">
-            <div><dt>Brand</dt><dd><?=e($brand['name']??$site['name'])?></dd></div>
+            <div><dt>Brand</dt><dd><?=e($brand['name']??'Ask us for available brands')?></dd></div>
             <div><dt>Category</dt><dd><?=e($category['name'])?></dd></div>
             <?php if($product['sku']!==''):?><div><dt>Code</dt><dd><?=e($product['sku'])?></dd></div><?php endif;?>
             <?php foreach($specs as $key=>$value):?><div><dt><?=e($key)?></dt><dd><?=e($value)?></dd></div><?php endforeach;?>
@@ -131,7 +132,7 @@ $faqs=[
 ];
 $__pb=$priceBounds;
 $__offer=$__pb?['@type'=>'AggregateOffer','priceCurrency'=>'INR','lowPrice'=>$__pb[0],'highPrice'=>$__pb[1],'offerCount'=>max(1,count($variants)),'url'=>$GLOBALS['canonical']]:null;
-jsonLd(array_filter(['@type'=>'Product','name'=>$product['name'],'description'=>$product['short_description']?:$summary,'image'=>array_map('absoluteUrl',$product['images']?:[$product['image']]),'brand'=>['@type'=>'Brand','name'=>$brand['name']??$site['name']],'category'=>$category['name'],'sku'=>$product['sku']?:null,'offers'=>$__offer]));
+jsonLd(array_filter(['@type'=>'Product','name'=>$product['name'],'description'=>$product['short_description']?:$summary,'image'=>array_map('absoluteUrl',$product['images']?:[$product['image']]),'brand'=>$brand?['@type'=>'Brand','name'=>$brand['name']]:null,'category'=>$category['name'],'sku'=>$product['sku']?:null,'offers'=>$__offer]));
 jsonLd(faqSchema($faqs));
 ?>
 <section class="container pd-section pd-faq" id="product-faq">
@@ -141,6 +142,6 @@ jsonLd(faqSchema($faqs));
 
 <?php if($related):?><section id="related-products" class="container pd-related"><?php sectionHead('KEEP EXPLORING','More '.$group['name'].' products','categories.php','All categories');?><div class="product-grid"><?php renderProducts(array_slice($related,0,4));?></div></section><?php endif;?>
 <dialog class="zoom-dialog" aria-label="Enlarged product image"><button class="icon-button zoom-close" aria-label="Close image zoom"><?=icon('x')?></button><img src="<?=e($product['image'])?>" alt="Enlarged image of <?=e($product['name'])?>"></dialog>
-<script id="product-data" type="application/json"><?=json_encode(['id'=>$product['id'],'csrf'=>csrfToken(),'name'=>$product['name'],'brand'=>$brand['name']??'Saboo Plywood','category'=>$category['name'],'variants'=>$variants,'unit'=>$unit,'price'=>$price,'priceMin'=>$priceBounds[0]??null,'priceMax'=>$priceBounds[1]??null,'url'=>$GLOBALS['canonical'],'whatsapp'=>$site['whatsapp']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?></script>
+<script id="product-data" type="application/json"><?=json_encode(['id'=>$product['id'],'csrf'=>csrfToken(),'name'=>$product['name'],'brand'=>$brand['name']??'Any brand','category'=>$category['name'],'variants'=>$variants,'unit'=>$unit,'price'=>$price,'priceMin'=>$priceBounds[0]??null,'priceMax'=>$priceBounds[1]??null,'url'=>$GLOBALS['canonical'],'whatsapp'=>$site['whatsapp']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?></script>
 <script src="<?=e(asset('assets/js/product.js'))?>" defer></script>
 <?php pageEnd();?>

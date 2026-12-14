@@ -242,7 +242,6 @@ details>summary{cursor:pointer}
 .cart-qty{display:flex;align-items:center;gap:8px;margin:0}
 .cart-qty input{width:72px;padding:9px 10px;text-align:center}
 .cart-qty span{font-size:13px;color:var(--muted)}
-.cart-update{background:none;border:0;color:var(--brass);font-weight:600;font-size:13px;cursor:pointer;padding:6px}
 .cart-remove{display:grid;place-items:center;width:38px;height:38px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--cream);color:#9a3b2c;cursor:pointer;transition:background .2s}
 .cart-remove:hover{background:#f7dfd9}
 .cart-footer-links{display:flex;justify-content:space-between;align-items:center;margin-top:6px}

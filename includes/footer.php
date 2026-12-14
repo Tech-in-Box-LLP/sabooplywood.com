@@ -4,7 +4,7 @@ $sfPhone=$site['phone']?preg_replace('/[^+0-9]/','',$site['phone']):'';
 $sfPopular=leafCategories();
 usort($sfPopular,fn($a,$b)=>[count($b['brand_ids']??[]),count(productsIn($b))]<=>[count($a['brand_ids']??[]),count(productsIn($a))]);
 $sfPopular=array_slice($sfPopular,0,7);
-$sfCompany=['about'=>'About us','brands'=>'Brands','projects'=>'Our projects','blog'=>'Guides &amp; blog','contact'=>'Contact us','cart'=>'Your cart','privacy-policy'=>'Privacy policy'];
+$sfCompany=['about'=>'About us','brands'=>'Brands','projects'=>'Our projects','blog'=>'Guides &amp; blog','contact'=>'Contact us','cart'=>'Your cart','privacy-policy'=>'Privacy policy','image-credits'=>'Image credits'];
 if(empty($hasProducts))unset($sfCompany['cart']);
 ?>
 <footer class="site-footer">
@@ -12,7 +12,7 @@ if(empty($hasProducts))unset($sfCompany['cart']);
         <div class="sf-grid">
             <div class="sf-brand">
                 <a class="logo" href="index.php" aria-label="<?=e($site['name'])?> home"><span class="logo-mark">S<span>／</span></span><span>SABOO<small>PLYWOOD</small></span></a>
-                <p>Plywood, block board, doors, laminates, veneers and hardware, all in one place for better interiors.</p>
+                <p>Plywood, block board, doors, laminates, veneers and hardware from Gandhibagh, Nagpur, since 1997.</p>
                 <ul class="sf-contact">
                     <?php if($sfPhone):?><li><?=icon('phone')?><a href="tel:<?=e($sfPhone)?>"><?=e($site['phone'])?></a></li><?php endif;?>
                     <?php if($site['email']):?><li><?=icon('mail')?><a href="mailto:<?=e($site['email'])?>"><?=e($site['email'])?></a></li><?php endif;?>

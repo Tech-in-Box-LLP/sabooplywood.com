@@ -37,10 +37,12 @@ jsonLd(['@type'=>'CollectionPage','name'=>$groupName,'description'=>$intro,'url'
 ?>
 <?php
 // Banner slides: the category itself, then every one of its types, so new types appear on their own.
-$slides=array_merge([$group],$group['items']);
+$slides=[];foreach(array_merge([$group],$group['items']) as $slide)$slides+=[$slide['image']=>$slide];$slides=array_values($slides); // one slide per photograph
 $slideTotal=count($slides);
 // Stock photos are requested wider here, because the banner spans the whole page.
-$wide=fn($src)=>str_starts_with($src,'https://images.unsplash.com/')?preg_replace('/([?&])w=\d+/','${1}w=1800',$src):$src;
+$wide=fn($src)=>str_contains($src,'fit=fill')?preg_replace(['/([?&])w=\d+&h=\d+/','/([?&])pad=\d+/'],['${1}w=1800&h=625','${1}pad=50'],$src) // cut-out doors: keep the whole door in the frame
+    :(str_starts_with($src,'https://images.unsplash.com/')?preg_replace('/([?&])w=\d+/','${1}w=1800',$src)
+    :(str_starts_with($src,'https://images.pexels.com/')?preg_replace('/([?&])w=\d+&h=\d+/','${1}w=1800&h=900',$src):$src));
 ?>
 <div class="container cg-top">
   <div class="cg-crumb"><?php $crumbs=['Categories'=>'categories.php',$groupName=>''];include 'includes/breadcrumb.php';?></div>

@@ -1,4 +1,4 @@
-<?php require 'functions/helpers.php';pageStart('Brands We Offer – Plywood, Laminates & Hardware','Browse the plywood, laminate, MDF and hardware brands available at Saboo Plywood, including CenturyPly, Greenply, Kitply, Greenlam and Hettich. Ask for a quote on WhatsApp.'); ?>
+<?php require 'functions/helpers.php';pageStart('Plywood & Laminate Brands in Nagpur','Plywood, laminate, MDF and hardware brands at Saboo Plywood, Nagpur, including CenturyPly, Greenply, Kitply, Greenlam and Hettich.'); ?>
 <div class="container utility-breadcrumb"><?php $crumbs=['Brands'=>''];include 'includes/breadcrumb.php';?></div>
 <?php // Banner photo (Unsplash). To use your own, put a wide picture here, about 2200 × 850.
 $bannerImage='https://images.unsplash.com/photo-1681752972950-6229ca099fbc?auto=format&fit=crop&w=2200&h=850&q=80';?>

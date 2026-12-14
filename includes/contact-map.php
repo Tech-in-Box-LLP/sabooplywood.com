@@ -6,11 +6,11 @@
  */
 $mapSrc='';
 if(preg_match('~https://www\.google\.com/maps/embed\?[^"\'\s<>]+~',(string)($site['map_embed']??''),$found))$mapSrc=html_entity_decode($found[0]);
-elseif(trim($site['address'])!=='')$mapSrc='https://www.google.com/maps?output=embed&q='.rawurlencode($site['address']);
+elseif(trim($site['address'])!=='')$mapSrc='https://www.google.com/maps?output=embed&q='.rawurlencode($site['name'].', '.$site['address']); // the name makes Google pin the shop
 ?>
 <?php $shopAddress=trim($site['address']);if($shopAddress!==''||localPreviewAllowed()):?>
 <div class="contact-address"><?=icon('map-pin')?><div><h3>Our address</h3>
-<?php if($shopAddress!==''):?><p><?=nl2br(e($shopAddress))?></p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=<?=rawurlencode($shopAddress)?>">Get directions <?=icon('arrow-up-right')?></a>
+<?php if($shopAddress!==''):?><p><?=nl2br(e($shopAddress))?></p><a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=<?=rawurlencode($site['name'].', '.$shopAddress)?>">Get directions <?=icon('arrow-up-right')?></a>
 <?php else: // No address yet: this computer shows where it will go.?><p>Your shop address goes here.</p><?php endif;?></div></div>
 <?php endif;?>
 <?php if($mapSrc!==''):?>

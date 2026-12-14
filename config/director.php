@@ -5,8 +5,8 @@
  * Leave 'message' as an empty list to hide the section.
  */
 return [
-    'name'        => '', // Director's name, shown under the message
-    'designation' => 'Director, Saboo Plywood',
+    'name'        => 'Parag Saboo', // shown under the message
+    'designation' => 'Owner, Saboo Plywood',
     'photo'       => '', // e.g. 'assets/images/director.jpg' (portrait, about 800 x 1000)
     'heading'     => 'The right material comes first.',
     'message'     => [

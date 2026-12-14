@@ -1,6 +1,6 @@
 <?php
 require 'functions/helpers.php';
-pageStart('Product Categories – Plywood, Doors, Laminates','Browse every category at Saboo Plywood: marine, commercial and decorative plywood, doors, laminates, veneers, cement board, HDHMR, MDF and kitchen hardware.');
+pageStart('Plywood, Doors & Laminates in Nagpur','Browse every category at Saboo Plywood: marine, commercial and decorative plywood, doors, laminates, veneers, cement board, HDHMR, MDF and kitchen hardware.');
 $subCount=array_sum(array_map(fn($g)=>count($g['items']),$categoryGroups));
 ?>
 <div class="container utility-breadcrumb"><?php $crumbs=['Categories'=>''];include 'includes/breadcrumb.php';?></div>

@@ -1109,3 +1109,10 @@ body:has(.float-cart:not([hidden])) .back-top{bottom:222px}
   body:has(.float-cart:not([hidden])) .back-top{bottom:calc(208px + env(safe-area-inset-bottom))}
   body:has(.product-mobile-bar):has(.float-cart:not([hidden])) .back-top{bottom:110px}
 }
+
+/* Note under the product photographs */
+.pd-photo-note{grid-column:1/-1;margin:0;font-size:12px;color:#6b6b6b}
+
+/* Image credits page */
+.credits ul{margin:16px 0 0;padding-left:20px;display:grid;gap:10px}
+.credits a{text-decoration:underline}
