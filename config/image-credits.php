@@ -10,6 +10,7 @@ return [
     $row('Block board', 'Tischlerplatte_2009.jpg', 'Elke Wetzig (elya)', 'CC BY-SA 3.0'),
     $row('Block board', 'Ahorn_Stabsperrholz_2009.jpg', 'Elke Wetzig (elya)', 'CC BY-SA 3.0'),
     $row('MDF board', 'MDF_Sample.jpg', 'Vaderluck (English Wikipedia)', 'CC BY-SA 3.0'),
+    $row('Particle board', 'Particleboard.jpg', 'Rotor DB (English Wikipedia)', 'CC BY-SA 3.0'),
     $row('Laminate', 'HPL-Platten_in_verschiedenen_Uni_Dekoren.jpg', 'Bauzuschnitt.de', 'CC BY-SA 4.0'),
     $row('Veneer sheets', 'Feuilles_de_placage.jpg', 'Neri.jp', 'CC BY-SA 3.0'),
     $row('Finger joint', 'Keilzinkenprofile_2.jpg', 'Dirk Bartens', 'CC BY 3.0'),

@@ -44,7 +44,7 @@ $doneCount=count(array_filter($workList,fn($p)=>empty($p['sample'])));
 </div>
 
 <section class="container section pj pj-all" aria-label="Completed projects">
-    <?php if($workList):include 'includes/project-features.php';else:?><p class="cp-note">Details of our completed projects are being added. <a href="contact.php">Contact us</a> to ask about work like yours.</p><?php endif;?>
+    <?php if($workList):$wkH='h2';include 'includes/project-features.php';else:?><p class="cp-note">Details of our completed projects are being added. <a href="contact.php">Contact us</a> to ask about work like yours.</p><?php endif;?>
 </section>
 <?php if($brands): // Same moving logo ribbon as the other pages. ?>
 <div class="band-white">

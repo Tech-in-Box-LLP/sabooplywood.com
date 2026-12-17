@@ -1,5 +1,6 @@
 <?php
 require 'functions/helpers.php';
+require_once 'functions/leads.php';
 if(!$hasProducts){header('Location: contact.php',true,302);exit;}
 $lines=cartLines();
 if(!$lines){header('Location: cart.php');exit;}
@@ -20,6 +21,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
     if(!$errors){
         try{
             $ref=createOrder($old,$lines);
+            try{leadSave($old,$lines,$ref);}catch(Throwable $err){error_log('Lead update failed: '.$err->getMessage());} // never blocks the order
             $_SESSION['last_order']=['ref'=>$ref,'message'=>orderWhatsappMessage($ref,$old,$lines),'name'=>$old['name']];
             cartClear();
             if($wantsJson)$json(['ok'=>true,'whatsapp'=>whatsappUrl($_SESSION['last_order']['message'])]);
@@ -47,6 +49,7 @@ $GLOBALS['noindex']=true;pageStart('Checkout','Send your quote request to Saboo 
 <label>Pincode *<input name="pincode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="postal-code" required value="<?=e($old['pincode'])?>"><?=$field('pincode')?></label>
 <label class="wide">Notes (optional)<textarea name="notes" rows="2" placeholder="Required grade, finish, delivery date…"><?=e($old['notes'])?></textarea></label>
 </div>
+<p class="privacy-note checkout-privacy"><strong>How we use your details.</strong> Saboo Plywood uses what you send here only to prepare your quote and to contact you about it by phone or WhatsApp. We do not sell or share it, and we delete requests after <?=LEAD_SUBMITTED_DAYS/365?> year, or sooner if you ask. <a href="privacy-policy.php#quote-requests">Privacy policy</a></p>
 <button class="btn" type="submit"><?=whatsappReady()?waIcon().' Submit quote on WhatsApp':'Submit quote request'?> <?=icon('arrow-right')?></button>
 </form>
 <aside class="cart-summary"><h2>Your items</h2><ul class="summary-lines"><?php foreach($lines as $l):?><li><span><?=e($l['product']['name'])?><small><?=e(optionsText($l['options']))?></small></span><strong>× <?=$l['qty']?></strong></li><?php endforeach;?></ul><a class="text-link" href="cart.php">Edit quote list</a><p>No online payment. We’ll confirm pricing and availability on WhatsApp or phone.</p></aside>

@@ -1,12 +1,14 @@
 Options -Indexes
 DirectoryIndex index.php
-<FilesMatch "^(package(-lock)?\.json|tailwind\.config\.js|README\.md|\.gitignore|\.env)$">
+<FilesMatch "^(package(-lock)?\.json|dev-router\.php|start-server\.bat|tailwind\.config\.js|README\.md|\.gitignore|\.env)$">
 Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
 RewriteEngine On
 # Never serve the git history.
 RewriteRule (^|/)\.git(/|$) - [F,L]
+# Internal PHP folders are only for the site's own code, never opened directly in a browser.
+RewriteRule ^(includes|functions|config|database|scripts|resources)/ - [F,L]
 # The sitemap is generated from the database.
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 </IfModule>
@@ -14,9 +16,21 @@ RewriteRule ^sitemap\.xml$ sitemap.php [L]
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+# Smaller downloads: compress text files.
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/json application/ld+json application/xml image/svg+xml
+</IfModule>
+
+# Browser caching. CSS and JS links carry a ?v= version that changes when the file changes.
 <IfModule mod_expires.c>
 ExpiresActive On
-ExpiresByType text/css "access plus 7 days"
-ExpiresByType application/javascript "access plus 7 days"
-ExpiresByType image/webp "access plus 30 days"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

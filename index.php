@@ -33,7 +33,7 @@ $heroCtrl=function() use($heroTotal){ ?><div class="hs-ctrl"><button type="butto
     </div>
     </div>
 </section>
-<div class="trust-strip" aria-label="Catalogue at a glance"><div><?=icon('layers')?><p><strong><?=count($categoryGroups)?></strong><span>Material categories</span></p></div><?php if($hasProducts):?><div><?=icon('package')?><p><strong><?=count($products)?></strong><span>Products listed</span></p></div><?php else:?><div><?=icon('layout-grid')?><p><strong><?=count(leafCategories())?></strong><span>Types to choose from</span></p></div><?php endif;?><div><?=icon('badge-check')?><p><strong><?=count($brands)?></strong><span>Brands available</span></p></div><div><?=icon('calendar-check')?><p><strong><?=max(1,(int)date('Y')-(int)$site['established'])?> years</strong><span>in Gandhibagh</span></p></div></div>
+<div class="trust-strip" aria-label="Catalogue at a glance"><div><?=icon('layers')?><p><strong><?=count($categoryGroups)?></strong><span>Material categories</span></p></div><?php if($hasProducts):?><div><?=icon('package')?><p><strong><?=count($products)?></strong><span>Products listed</span></p></div><?php else:?><div><?=icon('layout-grid')?><p><strong><?=count(leafCategories())?></strong><span>Types to choose from</span></p></div><?php endif;?><?php if($brands):?><div><?=icon('badge-check')?><p><strong><?=count($brands)?></strong><span>Brands available</span></p></div><?php endif;?><div><?=icon('calendar-check')?><p><strong><?=max(1,(int)date('Y')-(int)$site['established'])?> years</strong><span>in Gandhibagh</span></p></div></div>
 <?php if($homeCategories):?><section class="container section home-category-icons"><div class="wire-section-heading"><span></span><h2>Shop by Category</h2><span></span></div>
 <div class="bs cs" data-slider data-autoplay>
     <button type="button" class="bs-btn bs-prev" aria-label="Previous categories" disabled><?=icon('chevron-left')?></button>
@@ -62,6 +62,31 @@ if($director['message']):$dtPhoto=$director['photo']!==''&&is_file(__DIR__.'/'.$
         <p class="dt-sign"><?php if($director['name']!==''):?><strong><?=e($director['name'])?></strong><?php endif;?><span><?=e($director['designation'])?></span></p>
     </div>
 </div></section>
+<?php endif;?>
+<?php // Featured products: everything marked "Featured" in the admin (e.g. doors made to a customer's requirement). Products only, no categories.
+require_once __DIR__.'/functions/featured.php';
+$hpItems=featuredProducts($products);$hpText=featuredSettings();$hpSlide=count($hpItems)>4; // 5 or more: a slowly sliding carousel on every screen; on phones it always slides, one card at a time
+if($hpItems):
+    jsonLd(['@type'=>'ItemList','@id'=>$site['url'].'/#featured-products','name'=>'Featured materials at Saboo Plywood, Nagpur','itemListElement'=>array_map(fn($hp,$i)=>['@type'=>'ListItem','position'=>$i+1,'name'=>$hp['name'],'url'=>absoluteUrl('product.php?slug='.rawurlencode($hp['slug'])),'image'=>absoluteUrl($hp['image'])],$hpItems,array_keys($hpItems))]);
+?>
+<section class="container section hp" aria-labelledby="hp-title">
+    <div class="pj-head hp-head">
+        <div>
+            <span class="eyebrow"><?=e($hpText['eyebrow'])?></span>
+            <h2 id="hp-title"><?=e($hpText['heading'])?></h2>
+            <?php if(trim($hpText['intro'])!==''):?><p><?=e($hpText['intro'])?></p><?php endif;?>
+        </div>
+        <a class="gd-all" href="products.php">View all materials <?=icon('arrow-right')?></a>
+    </div>
+    <div class="hp-slider hp-n<?=min(count($hpItems),4)?><?=$hpSlide?' hp-many':''?>" data-hp-slider data-speed="<?=(int)$hpText['speed']?>" role="region" aria-roledescription="carousel" aria-label="<?=e($hpText['heading'])?>">
+        <ul class="product-grid hp-grid hp-track">
+            <?php $hideWish=true;foreach($hpItems as $product):?>
+            <li class="hp-item"><span class="hp-flag"><?=icon('sparkles')?> Featured</span><?php include 'includes/product-card.php';?></li>
+            <?php endforeach;unset($hideWish);?>
+        </ul>
+        <div class="hp-dots" role="group" aria-label="Choose which materials to show"></div>
+    </div>
+</section>
 <?php endif;?>
 <?php // Completed client projects, typed into config/projects.php.
 $workList=array_slice(completedProjects(),0,3);

@@ -23,7 +23,7 @@ pageStart('Plywood Guides & Buying Tips','Practical guides on choosing plywood, 
     <div class="hs-track">
     <?php foreach($slides as $n=>$slide):?>
       <div class="cg-slide hs-slide<?=$n?'':' is-active'?>" role="group" aria-roledescription="slide" aria-label="<?=$n+1?> of <?=$slideTotal?>"<?=$n?' aria-hidden="true"':''?>>
-        <img src="<?=e($slide['image'])?>" alt="<?=e($slide['alt'])?>" width="1800" height="640" <?=$n?'loading="lazy"':'fetchpriority="high"'?>>
+        <img src="<?=e($slide['image'])?>" alt="<?=e($slide['alt'])?>" width="1800" height="640" <?=$n?'loading="lazy" fetchpriority="low" decoding="async"':'fetchpriority="high"'?>>
         <?php if($post=$slide['post']):?><a class="sheet-tag" href="<?=e($link($post))?>"><?=icon('book-open')?><strong><?=e($post['title'])?><small><?=e($post['topic']!==''?$post['topic']:'Read article')?></small></strong></a><?php endif;?>
       </div>
     <?php endforeach;?>
@@ -45,7 +45,7 @@ pageStart('Plywood Guides & Buying Tips','Practical guides on choosing plywood, 
 </section>
 <?php if($lead):?>
 <article class="container blog-featured">
-    <a href="<?=e($link($lead))?>"><img src="<?=e($lead['image'])?>" alt="<?=e($lead['image_alt'])?>" width="900" height="600"></a>
+    <a href="<?=e($link($lead))?>"><img src="<?=e($lead['image'])?>" alt="<?=e($lead['image_alt'])?>" width="900" height="600" loading="lazy" decoding="async"></a>
     <div><span class="eyebrow">LATEST<?=$lead['topic']!==''?' · '.e(mb_strtoupper($lead['topic'])):''?></span><h2><a href="<?=e($link($lead))?>"><?=e($lead['title'])?></a></h2><p><?=e($lead['excerpt'])?></p><div class="blog-meta"><span><?=e($lead['date'])?> · <?=e($lead['reading'])?></span><a href="<?=e($link($lead))?>">Read article <?=icon('arrow-right')?></a></div></div>
 </article>
 <?php endif;?>

@@ -28,6 +28,8 @@ $rowSpans=function(int $count,int $perRow): array {
 };
 
 $waSubject=$entry['name'];
+// Structured data: the brand, with its logo, so search engines can connect it to this page.
+jsonLd(['@type'=>'Brand','@id'=>$site['url'].'/brand.php?slug='.rawurlencode($entry['slug']).'#brand','name'=>$entry['name'],'url'=>$site['url'].'/brand.php?slug='.rawurlencode($entry['slug']),'description'=>$entry['meta_description']?:$entry['description'],'logo'=>$entry['logo']?absoluteUrl(strtok($entry['logo'],'?')):null]);
 pageStart($entry['meta_title']?:$entry['name'].' – Categories & Range',$entry['meta_description']?:'See which categories we offer from '.$entry['name'].' at Saboo Plywood and ask for a quote.','?slug='.rawurlencode($entry['slug']),$offered[0]['items'][0]['image']??'');
 ?>
 <div class="container cg-top">
@@ -37,7 +39,7 @@ pageStart($entry['meta_title']?:$entry['name'].' – Categories & Range',$entry[
     <div class="hs-track">
     <?php foreach($slides as $n=>$slide):?>
       <div class="cg-slide hs-slide<?=$n?'':' is-active'?>" role="group" aria-roledescription="slide" aria-label="<?=$n+1?> of <?=$slideTotal?>"<?=$n?' aria-hidden="true"':''?>>
-        <img src="<?=e($wide($slide['image']))?>" alt="<?=e($slide['alt'])?>" width="1800" height="640" <?=$n?'loading="lazy"':'fetchpriority="high"'?>>
+        <img src="<?=e($wide($slide['image']))?>" alt="<?=e($slide['alt'])?>" width="1800" height="640" <?=$n?'loading="lazy" fetchpriority="low" decoding="async"':'fetchpriority="high"'?>>
         <span class="sheet-tag"><?=icon($slide['icon'])?><strong><?=e($slide['name'])?><small><?=e($slide['note'])?></small></strong></span>
       </div>
     <?php endforeach;?>

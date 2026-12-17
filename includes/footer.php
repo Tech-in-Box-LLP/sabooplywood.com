@@ -21,18 +21,18 @@ if(empty($hasProducts))unset($sfCompany['cart']);
                 </ul>
             </div>
             <nav class="sf-col sf-col-shop" aria-label="Shop by category">
-                <h3><?=empty($hasProducts)?'Categories':'Shop'?></h3>
+                <h2 class="sf-title"><?=empty($hasProducts)?'Categories':'Shop'?></h2>
                 <ul>
                     <li><a href="categories.php">All categories</a></li>
                     <?php foreach($categoryGroups as $sfGroup):?><li><a href="category-group.php?slug=<?=e($sfGroup['slug'])?>"><?=e($sfGroup['name'])?></a></li><?php endforeach;?>
                 </ul>
             </nav>
             <nav class="sf-col sf-col-popular" aria-label="Popular categories">
-                <h3>Popular</h3>
+                <h2 class="sf-title">Popular</h2>
                 <ul><?php foreach($sfPopular as $sfCat):?><li><a href="<?=e(categoryUrl($sfCat))?>"><?=e($sfCat['name'])?></a></li><?php endforeach;?></ul>
             </nav>
             <nav class="sf-col sf-col-company" aria-label="Company">
-                <h3>Company</h3>
+                <h2 class="sf-title">Company</h2>
                 <ul><?php foreach($sfCompany as $route=>$label):?><li><a href="<?=$route?>.php"><?=$label?></a></li><?php endforeach;?></ul>
             </nav>
         </div>

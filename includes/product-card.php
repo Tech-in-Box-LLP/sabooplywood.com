@@ -15,7 +15,7 @@ $productHref='product.php?slug='.rawurlencode($product['slug']);
 ?><article class="pc">
 <div class="pc-media">
 <a class="pc-img" href="<?=e($productHref)?>" tabindex="-1" aria-hidden="true"><img src="<?=e($product['image'])?>" alt="<?=e($product['image_alt'])?>" width="600" height="400" loading="lazy"></a>
-<button type="button" class="pc-wish" data-wish="<?=(int)$product['id']?>" aria-pressed="false" aria-label="Save <?=e($product['name'])?> to wishlist"><?=icon('heart')?></button>
+<?php if(empty($hideWish)):?><button type="button" class="pc-wish" data-wish="<?=(int)$product['id']?>" aria-pressed="false" aria-label="Save <?=e($product['name'])?> to wishlist"><?=icon('heart')?></button><?php endif;?>
 <?php if($optionValue!==''):?><span class="pc-chip"><?=e($optionValue)?></span><?php endif;?>
 <?php whatsappButton('Get a quote','Hello Saboo Plywood, please share pricing and availability for '.$product['name'].'.','pc-wa','Get a quote for '.$product['name'].' on WhatsApp');?>
 </div>

@@ -211,13 +211,71 @@ orderForm?.addEventListener('submit',async e=>{
   orderForm.querySelectorAll('input,textarea').forEach(i=>i.value=i.value.trim());
   if(!orderForm.checkValidity())return; // a normal submit, so the page shows what is missing
   e.preventDefault();
-  const tab=window.open('','_blank'); // has to open during the click, or the browser blocks it
-  if(tab){tab.opener=null;tab.document.title=tab.document.body.textContent='Opening WhatsApp…';}
   const btn=orderForm.querySelector('[type=submit]');btn.disabled=true;
   try{const r=await fetch(orderForm.getAttribute('action'),{method:'POST',body:new URLSearchParams(new FormData(orderForm)),headers:{Accept:'application/json'}});const d=await r.json();if(!d.ok)throw 0;
-    tab?.location.replace(d.whatsapp);location.assign('order-success.php'+(tab?'?opened=1':''));
-  }catch(_){tab?.close();btn.disabled=false;orderForm.submit();}
+    location.assign('order-success.php?send=1'); // the thank-you page then opens WhatsApp in this same tab
+  }catch(_){btn.disabled=false;orderForm.submit();}
 });
 
 /* Phone: hide the floating WhatsApp/Call buttons while a slider is on screen, so they never cover its arrows or dots. */
 (()=>{const box=document.querySelector('.float-actions'),sliders=document.querySelectorAll('.hs,.cg-banner,.brand-banner');if(!box||!sliders.length||!('IntersectionObserver'in window))return;const seen=new Set(),sync=()=>box.classList.toggle('is-over-slider',seen.size>0);const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));sync();},{threshold:.15});sliders.forEach(s=>io.observe(s));})();
+
+/* Featured materials carousel: slowly advances one card every few seconds, with dots to jump. Pauses while the pointer is over it, on keyboard focus, after a swipe, off screen or in a hidden tab. */
+document.querySelectorAll('[data-hp-slider]').forEach(box=>{
+  const track=box.querySelector('.hp-track'),dotsBox=box.querySelector('.hp-dots'),items=[...track.children];
+  if(items.length<2)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phone=matchMedia('(max-width:600px)');
+  const active=()=>box.classList.contains('hp-many')||phone.matches; // 5+ items everywhere; on phones always
+  const delay=Math.max(3,Number(box.dataset.speed)||5)*1000;
+  const step=()=>items[1].getBoundingClientRect().left-items[0].getBoundingClientRect().left;
+  const maxLeft=()=>track.scrollWidth-track.clientWidth;
+  const positions=()=>Math.max(1,Math.min(items.length,Math.round(maxLeft()/step())+1));
+  const current=()=>Math.min(positions()-1,Math.round(track.scrollLeft/step()));
+  // Own easing animation (native smooth scrolling is unreliable inside scroll-snap containers); snapping is paused while it runs.
+  let anim=0;
+  const slideTo=left=>{
+    clearInterval(anim);
+    const from=track.scrollLeft,dist=left-from,ms=reduce?0:900,t0=Date.now();
+    if(!ms||Math.abs(dist)<1){track.scrollLeft=left;return;}
+    track.style.scrollSnapType='none';
+    anim=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;track.scrollLeft=from+dist*e;if(p>=1){clearInterval(anim);track.style.scrollSnapType='';}},16);
+  };
+  ['touchstart','wheel','pointerdown'].forEach(ev=>track.addEventListener(ev,()=>{clearInterval(anim);track.style.scrollSnapType='';},{passive:true}));
+  const goTo=i=>slideTo(Math.min(i*step(),maxLeft()));
+  const advance=()=>{const i=current();goTo(track.scrollLeft>=maxLeft()-4?0:i+1);};
+
+  let dots=[];
+  const build=()=>{
+    const n=positions();
+    if(dots.length===n)return;
+    dotsBox.innerHTML='';
+    dots=Array.from({length:n},(_,i)=>{const d=document.createElement('button');d.type='button';d.className='hp-dot';d.setAttribute('aria-label','Show materials from '+(i+1)+' of '+n);d.addEventListener('click',()=>{goTo(i);restart();});dotsBox.appendChild(d);return d;});
+    dotsBox.hidden=n<2;
+  };
+  const mark=()=>{const c=track.scrollLeft>=maxLeft()-4?dots.length-1:current();dots.forEach((d,i)=>{d.classList.toggle('is-active',i===c);d.setAttribute('aria-current',i===c?'true':'false');});};
+  track.addEventListener('scroll',mark,{passive:true});
+  addEventListener('resize',()=>{build();mark();});
+  build();mark();
+
+  let timer=null,hover=false,focus=false,touch=false,visible=true;
+  const stop=()=>{clearInterval(timer);timer=null;};
+  const run=()=>{stop();if(active()&&!hover&&!focus&&!touch&&visible&&!document.hidden)timer=setInterval(advance,delay);};
+  function restart(){run();}
+  box.addEventListener('mouseenter',()=>{hover=true;run();});box.addEventListener('mouseleave',()=>{hover=false;run();});
+  box.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');run();});box.addEventListener('focusout',()=>{focus=false;run();});
+  let touchTimer=0;box.addEventListener('touchstart',()=>{touch=true;clearTimeout(touchTimer);run();},{passive:true});box.addEventListener('touchend',()=>{clearTimeout(touchTimer);touchTimer=setTimeout(()=>{touch=false;run();},4000);},{passive:true});
+  document.addEventListener('visibilitychange',run);
+  phone.addEventListener?.('change',run);
+  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;run();},{threshold:.2}).observe(box);
+  run();
+});
+
+/* Phones: the floating WhatsApp/Call buttons tuck away while scrolling down (so they never cover text being read) and come back on scrolling up, near the top or at the bottom of the page. */
+(()=>{const box=document.querySelector('.float-actions');if(!box)return;const top=document.querySelector('.back-top');const away=on=>{box.classList.toggle('is-away',on);top?.classList.toggle('is-away',on);};const phone=matchMedia('(max-width:600px)');let last=scrollY,ticking=false;
+const update=()=>{ticking=false;const y=scrollY,down=y>last+6,up=y<last-6;
+  if(!phone.matches||y<200||innerHeight+y>=document.documentElement.scrollHeight-160)away(false);
+  else if(down)away(true);else if(up)away(false);
+  if(Math.abs(y-last)>6)last=y;};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;setTimeout(update,30);}},{passive:true});
+phone.addEventListener?.('change',()=>away(false));})();

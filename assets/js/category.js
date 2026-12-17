@@ -26,8 +26,35 @@ const message=(brandName,sel)=>{
   const lines=Object.keys(sel).map(k=>`${labelOf(k)}: ${sel[k]}\n`).join('');
   return `Hello Saboo Plywood,\n\nI would like a quote for ${brandName?brandName+' ':''}${d.name}.\n\n${lines}${lines?'\n':''}Category link: ${d.url}\n\nPlease share pricing and availability.\n\nThank you.`;
 };
-const update=()=>{
+const allVariants=d.products.flatMap(p=>p.variants);
+const fits=fixed=>allVariants.some(v=>Object.keys(fixed).every(k=>v[k]===fixed[k]));
+const radiosOf=key=>[...form.querySelectorAll(`input[name="options[${CSS.escape(key)}]"]`)];
+// Keep the choices consistent: the option just clicked wins, the others move to the nearest listed value,
+// and a value that no listed combination offers is hidden (e.g. 6 mm is hidden while Medium density is chosen).
+const sync=changedKey=>{
+  const fixed={};
+  const cur=selected();
+  if(changedKey&&cur[changedKey]!==undefined)fixed[changedKey]=cur[changedKey];
+  groups.forEach(key=>{
+    if(key===changedKey)return;
+    const radios=radiosOf(key);
+    const want=cur[key];
+    const pick=(radios.find(r=>r.value===want&&fits({...fixed,[key]:r.value}))||radios.find(r=>fits({...fixed,[key]:r.value})));
+    if(pick){pick.checked=true;fixed[key]=pick.value;}
+  });
+  groups.forEach(key=>{
+    const others={...fixed};delete others[key];
+    radiosOf(key).forEach(r=>{
+      const ok=fits({...others,[key]:r.value});
+      const label=r.closest('label');
+      if(label)label.style.display=ok?'':'none';
+      r.disabled=!ok;
+    });
+  });
+};
+const update=changedKey=>{
   if(!form)return;
+  sync(changedKey);
   const sel=selected();
   const brandName=brand?.value||'';
   const product=match(sel);
@@ -40,15 +67,19 @@ const update=()=>{
   if(wa&&d.whatsapp)wa.href=`https://wa.me/${d.whatsapp}?text=${encodeURIComponent(message(brandName,sel))}`;
   if(productInput&&product)productInput.value=product.id;
 };
-form?.addEventListener('change',update);
+form?.addEventListener('change',e=>{
+  const m=/^options\[(.*)\]$/.exec(e.target?.name||'');
+  update(m&&groups.includes(m[1])?m[1]:undefined);
+});
 update();
 
 // Gallery and zoom
+const setPic=(img,url)=>{if(!img)return;img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=url;}; // a responsive srcset would otherwise keep showing the old photo
 const main=document.querySelector('#cp-main-image');
 const zoom=document.querySelector('.zoom-dialog');
 document.querySelectorAll('.pd-thumb').forEach(button=>button.addEventListener('click',()=>{
-  main.src=button.dataset.image;
-  zoom.querySelector('img').src=button.dataset.image;
+  setPic(main,button.dataset.image);
+  setPic(zoom.querySelector('img'),button.dataset.image);
   document.querySelectorAll('.pd-thumb').forEach(other=>{other.classList.toggle('active',other===button);other.setAttribute('aria-pressed',String(other===button));});
 }));
 document.querySelector('.pd-main')?.addEventListener('click',()=>zoom.showModal());

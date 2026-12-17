@@ -52,7 +52,7 @@ $wide=fn($src)=>str_contains($src,'fit=fill')?preg_replace(['/([?&])w=\d+&h=\d+/
     <div class="hs-track">
     <?php foreach($slides as $n=>$slide):$brandCount=count($slide['brand_ids']??[]);?>
       <div class="cg-slide hs-slide<?=$n?'':' is-active'?>" role="group" aria-roledescription="slide" aria-label="<?=$n+1?> of <?=$slideTotal?>"<?=$n?' aria-hidden="true"':''?>>
-        <img src="<?=e($wide($slide['image']))?>" alt="<?=e($slide['image_alt'])?>" width="1800" height="640" <?=$n?'loading="lazy"':'fetchpriority="high"'?>>
+        <img src="<?=e($wide($slide['image']))?>" alt="<?=e($slide['image_alt'])?>" width="1800" height="640" <?=$n?'loading="lazy" fetchpriority="low" decoding="async"':'fetchpriority="high"'?>>
         <span class="sheet-tag"><?=icon($group['icon'])?><strong><?=e($slide['name'])?><small><?=$brandCount?e(plural($brandCount,'brand')):'Ask for brands'?></small></strong></span>
       </div>
     <?php endforeach;?>

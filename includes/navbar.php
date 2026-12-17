@@ -6,7 +6,7 @@ $hdActive=['index'=>'home','products'=>'products','product'=>'products','categor
 $hdQuery=is_string($_GET['q']??null)?$_GET['q']:'';
 $hdCartCount=cartCount();
 $hdShop=!empty($hasProducts); // products listed: show cart and product search
-$hdSearchLabel=$hdShop?'Search products':'Search brands or categories';
+$hdSearchLabel=$hdShop?'Search materials':'Search brands or categories';
 $hdPopular=array_slice(leafCategories(),0,6);
 // Mega menu: pack the groups, in order, into at most 4 columns of similar height.
 $hdCols=[];
@@ -25,7 +25,7 @@ if($hdGroups){
 }
 $hdNav=[ // key => [url, label, drawer icon, shown in desktop nav]
     'home'=>['index.php','Home','house',false],
-    'products'=>['categories.php',$hdShop?'Products':'Categories','store',true],
+    'products'=>['categories.php',$hdShop?'Materials':'Categories','store',true],
     'categories'=>['categories.php','Categories','layout-grid',false],
     'brands'=>['brands.php','Brands','badge-check',true],
     'projects'=>['projects.php','Projects','hammer',true],

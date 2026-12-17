@@ -22,7 +22,7 @@ $wkCols=$wkCount<3?$wkCount:($wkCount===4?2:3);
         <figure class="wk-photo"><?php if($photo):?><img src="<?=e($photo)?>" alt="<?=e($sample?'Sample interior photo':$title)?>" width="800" height="520" loading="lazy"><?php else:?><?=icon('image')?><?php endif;?></figure>
         <div class="wk-info">
             <p class="wk-kicker"><span><?=e(($project['type']??'')?:'Project')?></span><span>No. <?=str_pad((string)($index+1),2,'0',STR_PAD_LEFT)?></span></p>
-            <h3><?=e($title)?></h3>
+            <<?=$wkH??'h3'?>><?=e($title)?></<?=$wkH??'h3'?>>
             <dl class="wk-facts">
             <?php foreach($cells as [$label,$value,$hint]):?>
                 <div><dt><?=$label?></dt><dd><?=e($value!==''?$value:($sample?$hint:'—'))?></dd></div>
