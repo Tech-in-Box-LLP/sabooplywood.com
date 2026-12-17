@@ -83,7 +83,7 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
 
     <div class="hd-actions">
         <button type="button" class="hd-icon hd-search-toggle" aria-label="<?=e($hdSearchLabel)?>" aria-expanded="false"><?=icon('search')?></button>
-        <?php if($hdShop):?><a class="hd-icon hd-cart" href="cart.php" aria-label="Cart, <?=$hdCartCount?> items"><?=icon('shopping-bag')?><span class="hd-badge" data-cart-count<?=$hdCartCount?'':' hidden'?>><?=$hdCartCount?></span></a><?php endif;?>
+        <?php if($hdShop):?><a class="hd-icon hd-cart" href="cart.php" aria-label="Quote list, <?=$hdCartCount?> items"><?=icon('shopping-bag')?><span class="hd-badge" data-cart-count<?=$hdCartCount?'':' hidden'?>><?=$hdCartCount?></span></a><?php endif;?>
         <a class="hd-quote" href="contact.php">Get a quote</a>
     </div>
 </div></div>

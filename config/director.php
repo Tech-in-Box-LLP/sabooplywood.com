@@ -6,7 +6,7 @@
  */
 return [
     'name'        => 'Parag Saboo', // shown under the message
-    'designation' => 'Owner, Saboo Plywood',
+    'designation' => 'Director, Saboo Plywood',
     'photo'       => '', // e.g. 'assets/images/director.jpg' (portrait, about 800 x 1000)
     'heading'     => 'The right material comes first.',
     'message'     => [

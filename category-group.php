@@ -25,6 +25,7 @@ if(!$faqs){$faqs=[
     'How do I get a price?'=>'Tell us the brand, thickness, size and quantity you need, and we will confirm the price in your quote.',
 ];}
 
+$waSubject=$groupName;
 pageStart(
     $group['meta_title']?:$groupName.' Products',
     $group['meta_description']?:'Browse '.$groupName.' types, brands and product details at Saboo Plywood.',

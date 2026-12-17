@@ -74,7 +74,7 @@ $faqs=[
         :'Tell us what you need and we will confirm which brands we can supply for '.$name.'.',
 ];
 if($optionText)$faqs['Which options are listed for '.$name.'?']='Listed options – '.implode('; ',$optionText).'. Availability changes, so we confirm it with your quote.';
-$faqs['How can I get a quote?']=($items?'Pick a brand'.($optionGroups?' and your options':'').' above, add it to your cart and send the quote request, or message us your requirement.':'Message us your requirement on WhatsApp.').' We will confirm current pricing and availability.';
+$faqs['How can I get a quote?']=($items?'Pick a brand'.($optionGroups?' and your options':'').' above, add it to your quote list and send the quote request, or message us your requirement.':'Message us your requirement on WhatsApp.').' We will confirm current pricing and availability.';
 $faqs[$low!==null?'Is the price shown final?':'Why are prices not listed?']=$low!==null
     ?'The price shown is an approximate range. The final price depends on brand, grade, quantity and delivery location, and is confirmed in your quote.'
     :'Prices change with the brand, grade, thickness, quantity and delivery location, so we confirm them in your quote.';
@@ -89,6 +89,7 @@ $quoteMessage=function(string $brand,array $selected,string $url)use($name,$opti
     return "Hello Saboo Plywood,\n\nI would like a quote for ".($brand!==''?$brand.' ':'').$name.".\n\n".$lines.($lines?"\n":'')."Category link: ".$url."\n\nPlease share pricing and availability.\n\nThank you.";
 };
 
+$waSubject=$name;
 pageStart($entry['meta_title']?:$name.' Products',$entry['meta_description']?:($entry['description']?:'Browse '.$name.' at Saboo Plywood.'),'?slug='.rawurlencode($entry['slug']),$entry['image']);
 jsonLd(faqSchema($faqs));
 jsonLd(['@type'=>'CollectionPage','name'=>$name,'description'=>$entry['description']?:$name,'url'=>$GLOBALS['canonical']]);
@@ -132,7 +133,7 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
             <div class="pd-actions cp-buy">
                 <?php if($catBrands||$optionGroups):?><p class="pd-selection"><span>Your selection</span><strong id="cp-summary" aria-live="polite"><?=e(implode(' · ',array_merge($catBrands?['Any brand']:[],array_values($selected))?:['All options']))?></strong></p><?php endif;?>
                 <?php if($current):?>
-                <button type="submit" class="btn btn-add-cart pd-cta"><?=icon('shopping-cart')?> Add to cart</button>
+                <button type="submit" class="btn btn-add-cart pd-cta"><?=icon('shopping-cart')?> Add to quote list</button>
                 <?php // Nothing listed to add yet: the quote goes by WhatsApp instead.
                 elseif(whatsappReady()):?><a class="btn btn-wa pd-cta" id="cp-wa" target="_blank" rel="noopener" href="<?=e($waHref)?>"><?=waIcon()?><span class="wa-label">Ask for a quote</span></a>
                 <?php else:?><p class="pd-note">WhatsApp enquiries are unavailable until the business number is configured.</p><?php endif;?>

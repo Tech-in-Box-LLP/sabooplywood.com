@@ -27,6 +27,7 @@ $rowSpans=function(int $count,int $perRow): array {
     return $spans;
 };
 
+$waSubject=$entry['name'];
 pageStart($entry['meta_title']?:$entry['name'].' – Categories & Range',$entry['meta_description']?:'See which categories we offer from '.$entry['name'].' at Saboo Plywood and ask for a quote.','?slug='.rawurlencode($entry['slug']),$offered[0]['items'][0]['image']??'');
 ?>
 <div class="container cg-top">

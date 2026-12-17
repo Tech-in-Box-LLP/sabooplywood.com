@@ -31,7 +31,7 @@ if($wantsJson&&$_SERVER['REQUEST_METHOD']==='POST')$json(['ok'=>false]);
 $field=fn($k)=>isset($errors[$k])?'<small class="field-error">'.e($errors[$k]).'</small>':'';
 $GLOBALS['noindex']=true;pageStart('Checkout','Send your quote request to Saboo Plywood.');
 ?>
-<div class="container utility-breadcrumb"><?php $crumbs=['Cart'=>'cart.php','Checkout'=>''];include 'includes/breadcrumb.php';?></div>
+<div class="container utility-breadcrumb"><?php $crumbs=['Quote List'=>'cart.php','Checkout'=>''];include 'includes/breadcrumb.php';?></div>
 <section class="container cart-page">
 <div class="cart-heading"><span class="eyebrow">CHECKOUT</span><h1>Delivery details</h1></div>
 <div class="cart-layout">
@@ -49,7 +49,7 @@ $GLOBALS['noindex']=true;pageStart('Checkout','Send your quote request to Saboo 
 </div>
 <button class="btn" type="submit"><?=whatsappReady()?waIcon().' Submit quote on WhatsApp':'Submit quote request'?> <?=icon('arrow-right')?></button>
 </form>
-<aside class="cart-summary"><h2>Your items</h2><ul class="summary-lines"><?php foreach($lines as $l):?><li><span><?=e($l['product']['name'])?><small><?=e(optionsText($l['options']))?></small></span><strong>× <?=$l['qty']?></strong></li><?php endforeach;?></ul><a class="text-link" href="cart.php">Edit cart</a><p>No online payment. We’ll confirm pricing and availability on WhatsApp or phone.</p></aside>
+<aside class="cart-summary"><h2>Your items</h2><ul class="summary-lines"><?php foreach($lines as $l):?><li><span><?=e($l['product']['name'])?><small><?=e(optionsText($l['options']))?></small></span><strong>× <?=$l['qty']?></strong></li><?php endforeach;?></ul><a class="text-link" href="cart.php">Edit quote list</a><p>No online payment. We’ll confirm pricing and availability on WhatsApp or phone.</p></aside>
 </div>
 </section>
 <?php pageEnd();?>

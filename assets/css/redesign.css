@@ -1142,3 +1142,16 @@ body:has(.float-cart:not([hidden])) .back-top{bottom:222px}
 .credits a{text-decoration:underline}
 /* Phones: headings wrap to the screen instead of at the desktop line breaks. */
 @media (max-width:560px){h1{text-wrap:balance}h1 br{display:none}}
+
+/* Phone: touch targets of at least 44px, and the floating WhatsApp/Call buttons step aside while a slider is on screen */
+@media (max-width:600px){
+  .hs-arrow{width:44px;height:44px}
+  .hs-ctrl,.cg-banner .hs-ctrl{gap:4px;transform:none}
+  .hs-dot::before{inset:-18px -7px}
+  .hd-icon,.icon-button,.hd-menu{min-width:44px;min-height:44px}
+  .back-top,body:has(.product-purchase) .back-top{width:44px;height:44px}
+  .sf-col a,.sf-contact li a{display:inline-flex;align-items:center;min-height:44px}
+  .sf-col ul{gap:0}
+  .float-actions{transition:opacity .25s,transform .25s var(--ease)}
+  .float-actions.is-over-slider{opacity:0;transform:translateY(12px);pointer-events:none}
+}

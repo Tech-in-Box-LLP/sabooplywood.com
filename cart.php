@@ -1,12 +1,12 @@
 <?php
 require 'functions/helpers.php';
 if(!$hasProducts){header('Location: contact.php',true,302);exit;}
-$GLOBALS['noindex']=true;pageStart('Your Cart','Review the products in your cart and send a quote request to Saboo Plywood.');
+$GLOBALS['noindex']=true;pageStart('Your Quote List','Review the products in your quote list and send a quote request to Saboo Plywood.');
 $lines=cartLines();
 ?>
-<div class="container utility-breadcrumb"><?php $crumbs=['Cart'=>''];include 'includes/breadcrumb.php';?></div>
+<div class="container utility-breadcrumb"><?php $crumbs=['Quote List'=>''];include 'includes/breadcrumb.php';?></div>
 <section class="container cart-page">
-<div class="cart-heading"><span class="eyebrow">YOUR CART</span><h1><?=$lines?'Review your order':'Your cart is empty'?></h1></div>
+<div class="cart-heading"><span class="eyebrow">YOUR QUOTE LIST</span><h1><?=$lines?'Review your order':'Your quote list is empty'?></h1></div>
 <?php if(!$lines):?>
 <div class="cart-empty"><?=icon('shopping-bag')?><p>Add plywood, doors, laminates or hardware to build your quote request.</p><a class="btn" href="categories.php">Browse categories <?=icon('arrow-right')?></a></div>
 <?php else:?>

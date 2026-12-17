@@ -15,7 +15,7 @@ $isPlywood=str_contains($group['slug'],'plywood');
 $related=array_values(array_filter(productsIn($group),fn($p)=>$p['id']!==$product['id']));
 // Same sub-category first.
 usort($related,fn($a,$b)=>(int)($b['category_id']===$category['id'])<=>(int)($a['category_id']===$category['id']));
-$summary=$product['short_description']?:'Choose your size and quantity below, add it to your cart and send a quote request. We will confirm pricing and availability with you.';
+$summary=$product['short_description']?:'Choose your size and quantity below, add it to your quote list and send a quote request. We will confirm pricing and availability with you.';
 $specs=$product['specifications'];
 $priceBounds=priceBounds($product['price_text']);
 $sqft=function(string $v):string{return preg_match('/^(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*ft$/iu',$v,$m)?rtrim(rtrim(number_format($m[1]*$m[2],1),'0'),'.').' sq ft':'';};
@@ -25,6 +25,7 @@ $thicknessOf=fn($p)=>$p['variants'][0]['Thickness']??($p['specifications']['Thic
 $tabs=['product-overview'=>'Overview','product-specifications'=>'Specifications'];
 if(count($siblings)>1)$tabs['compare-options']='Compare options';
 $tabs['product-faq']='FAQs';
+$waSubject=$product['name'];
 pageStart(
     $product['meta_title']?:$product['name'],
     $product['meta_description']?:($product['short_description']?:'Explore '.$product['name'].' details, options, applications and specifications. Request current availability and pricing from Saboo Plywood.'),
@@ -72,7 +73,7 @@ if($product['name']!==$category['name'])$crumbs[$product['name']]='';else $crumb
                     <?php if($priceBounds):?><span class="pd-est">Est. total <b id="est-total"><?=e('₹'.number_format($priceBounds[0]).' – ₹'.number_format($priceBounds[1]))?></b></span><?php endif;?>
                 </div>
                 <div class="pd-btns">
-                    <button type="button" class="btn btn-add-cart pd-cta"><?=icon('shopping-cart')?> Add to cart</button>
+                    <button type="button" class="btn btn-add-cart pd-cta"><?=icon('shopping-cart')?> Add to quote list</button>
                     <button type="submit" class="btn btn-outline pd-cta-alt" <?=!whatsappReady()?'disabled aria-describedby="enquiry-status"':''?>><?=waIcon()?><span class="wa-label">WhatsApp<span class="pd-hide-sm"> quote</span></span></button>
                 </div>
                 <p class="pd-selection">Selected: <strong id="selection-summary" aria-live="polite"><?=e(implode(' · ',array_merge(array_values($firstVariant),['1 '.$unit])))?></strong></p>
@@ -127,7 +128,7 @@ if($product['name']!==$category['name'])$crumbs[$product['name']]='';else $crumb
 $faqs=[
     'What should I check before ordering '.$product['name'].'?'=>'Check the thickness, sheet size and finish you need, then ask us for the brand, grade and current availability. We are happy to help you choose the right option.',
     'Are the product photos exact?'=>'Photos are for reference. Finish, colour and grain can vary slightly between batches, so contact us if you need a specific look.',
-    'How can I get a quote?'=>'Select your options, enter the quantity and add the product to your cart, or request a quote on WhatsApp. We will confirm current pricing and availability.',
+    'How can I get a quote?'=>'Select your options, enter the quantity and add the product to your quote list, or request a quote on WhatsApp. We will confirm current pricing and availability.',
     'Is the price shown final?'=>'The price shown is an approximate range. The final price depends on brand, grade, quantity and delivery location, and is confirmed in your quote.',
 ];
 $__pb=$priceBounds;

@@ -17,7 +17,7 @@ $productHref='product.php?slug='.rawurlencode($product['slug']);
 <a class="pc-img" href="<?=e($productHref)?>" tabindex="-1" aria-hidden="true"><img src="<?=e($product['image'])?>" alt="<?=e($product['image_alt'])?>" width="600" height="400" loading="lazy"></a>
 <button type="button" class="pc-wish" data-wish="<?=(int)$product['id']?>" aria-pressed="false" aria-label="Save <?=e($product['name'])?> to wishlist"><?=icon('heart')?></button>
 <?php if($optionValue!==''):?><span class="pc-chip"><?=e($optionValue)?></span><?php endif;?>
-<?php whatsappButton('Get a quote','Hello Saboo Plywood, please share pricing and availability for '.$product['name'].'. '.$site['url'].'/'.$productHref,'pc-wa','Get a quote for '.$product['name'].' on WhatsApp');?>
+<?php whatsappButton('Get a quote','Hello Saboo Plywood, please share pricing and availability for '.$product['name'].'.','pc-wa','Get a quote for '.$product['name'].' on WhatsApp');?>
 </div>
 <div class="pc-body">
 <p class="pc-brand"><?=e($pb['name']??'Brand on request')?></p>
@@ -28,7 +28,7 @@ $productHref='product.php?slug='.rawurlencode($product['slug']);
 <?php if($chipsShown):?><div class="pc-opts" role="radiogroup" aria-label="<?=e($chipKey)?>"><?php foreach($chipsShown as $i=>$cv):?><label class="pc-opt"><input type="radio" name="options[<?=e($chipKey)?>]" value="<?=e($cv)?>" <?=$i===0?'checked':''?>><span><?=e($cv)?></span></label><?php endforeach;?><?php if($chipsMore):?><a class="pc-more" href="<?=e($productHref)?>">+<?=$chipsMore?> more</a><?php endif;?></div><?php endif;?>
 <div class="pc-foot">
 <div class="pc-price"><?php if($product['price_text']):?><strong><?=e($product['price_text'])?></strong><small>per <?=e($unitLabel)?> · approx.</small><?php else:?><strong>Price on request</strong><small>per <?=e($unitLabel)?></small><?php endif;?></div>
-<button class="pc-add" type="submit" aria-label="Add <?=e($product['name'])?> to cart"><?=icon('shopping-cart')?><span>Add</span></button>
+<button class="pc-add" type="submit" aria-label="Add <?=e($product['name'])?> to quote list"><?=icon('shopping-cart')?><span>Add</span></button>
 </div>
 </form>
 </div></article>
