@@ -1,6 +1,6 @@
 <?php
 /* Photographs that must be credited (Wikimedia Commons, Creative Commons licences). Shown on image-credits.php. */
-$by = ['CC BY 3.0' => 'https://creativecommons.org/licenses/by/3.0/', 'CC BY-SA 3.0' => 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 4.0' => 'https://creativecommons.org/licenses/by-sa/4.0/'];
+$by = ['CC BY 3.0' => 'https://creativecommons.org/licenses/by/3.0/', 'CC BY-SA 3.0' => 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 4.0' => 'https://creativecommons.org/licenses/by-sa/4.0/', 'CC0' => 'https://creativecommons.org/publicdomain/zero/1.0/', 'Public domain' => 'https://creativecommons.org/publicdomain/mark/1.0/'];
 $row = fn ($subject, $file, $author, $licence) => ['subject' => $subject, 'title' => str_replace('_', ' ', $file), 'author' => $author,
     'licence' => $licence, 'licence_url' => $by[$licence], 'source' => 'https://commons.wikimedia.org/wiki/File:'.rawurlencode($file)];
 return [
@@ -17,4 +17,10 @@ return [
     $row('Cabinet hinge', 'Topfscharnier_03_(fcm).jpg', 'Frank C. Müller', 'CC BY-SA 4.0'),
     $row('Joint board', 'Finger_joint_20180321.jpg', 'Santeri Viinamäki', 'CC BY-SA 4.0'),
     $row('Joint board', 'Mikrowczep_04.jpg', 'Jckowal', 'CC BY-SA 3.0'),
+    $row('Fibre cement planks', 'Fiber_cement_siding.jpg', 'Wikideas1', 'CC0'),
+    $row('Skirting', 'Cokolik_01.jpg', 'Filarek02', 'CC0'),
+    $row('False ceiling', 'False_ceiling.jpg', 'Suhail sartaj ahmed shaikh', 'CC0'),
+    $row('Wall finish', 'Dry_wall.jpg', 'MrBeastRapper', 'CC BY-SA 4.0'),
+    $row('Drywall', 'Drywall_and_tools.jpg', 'Timothyjosephwood', 'CC BY-SA 4.0'),
+    $row('Wall framing', 'Metal_Wall_Framing_(8938258).jpg', 'U.S. Navy NMCB-3, Petty Officer 3rd Class Matthew Noles', 'Public domain'),
 ];

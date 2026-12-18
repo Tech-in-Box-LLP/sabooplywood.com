@@ -24,3 +24,7 @@ Austin Plywood, Ebco and Virgo are white-on-transparent on their own sites, so t
 ## Project idea photos
 
 The six photos used for the project ideas on the home page and the Projects page (`functions/projects.php`) are free Unsplash images, hotlinked from images.unsplash.com. They illustrate applications such as kitchens, wardrobes and bathrooms and are not photographs of Saboo Plywood work. Before production publication, verify each photographer's credit on its Unsplash page, or replace them with your own project photos.
+
+## Shera product photos
+
+The photos for the Shera categories and products (`assets/images/products/shera-*.webp`) are free images used as illustrations, not photographs of the Shera products. Fibre cement siding, skirting, false ceiling, drywall, smooth wall and wall framing photos are from Wikimedia Commons (CC0, CC BY-SA 4.0 or public domain) and are listed on the image credits page. The rest are free Unsplash photographs (bathroom wall, white interior wall, wood-grain textures, stacked timber planks, slatted door); verify each photographer's credit on its Unsplash page before production publication.

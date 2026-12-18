@@ -61,7 +61,7 @@ const update=changedKey=>{
   if(price)price.textContent=(product&&product.price)||d.range||'Price on request';
   if(unit)unit.textContent=d.range||(product&&product.price)?d.perUnit:'';
   // Only a combination that is really listed can go in the quote list.
-  const listed=d.products.some(p=>p.variants.some(v=>Object.keys(sel).every(k=>v[k]===sel[k])));
+  const listed=!Object.keys(sel).length||d.products.some(p=>p.variants.some(v=>Object.keys(sel).every(k=>v[k]===sel[k])));
   if(add)add.disabled=!listed;
   if(summary)summary.textContent=([...(brand?[brandName||'Any brand']:[]),...Object.values(sel)].join(' · ')||'All options')+(add&&!listed?' (not listed, please ask us)':'');
   if(wa&&d.whatsapp)wa.href=`https://wa.me/${d.whatsapp}?text=${encodeURIComponent(message(brandName,sel))}`;
