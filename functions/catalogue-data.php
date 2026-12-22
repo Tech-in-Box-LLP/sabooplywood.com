@@ -67,6 +67,16 @@ function loadCatalogue(): array
             $categoriesByBrand[$brandId][] = $categoryId;
         }
     }
+    // A published product also ties its brand to its category, so adding a product in the admin is enough.
+    foreach (dbAll("SELECT DISTINCT brand_id, category_id FROM products WHERE status = 'published' AND brand_id IS NOT NULL") as $link) {
+        $brandId = (int) $link['brand_id'];
+        $categoryId = (int) $link['category_id'];
+        if (in_array($brandId, $visibleBrandIds, true) && in_array($categoryId, $visibleCategoryIds, true)
+            && !in_array($brandId, $brandsByCategory[$categoryId] ?? [], true)) {
+            $brandsByCategory[$categoryId][] = $brandId;
+            $categoriesByBrand[$brandId][] = $categoryId;
+        }
+    }
     foreach ($brands as &$brand) {
         $brand['category_ids'] = $categoriesByBrand[$brand['id']] ?? [];
     }

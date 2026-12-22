@@ -7,6 +7,8 @@ if(!$entry['parent_id']){header('Location: '.categoryUrl($entry),true,302);exit;
 $parent=mainCategoryOf($entry);
 $items=productsIn($entry);
 usort($items,fn($a,$b)=>(int)preg_replace('/\D/','',$a['name'])<=>(int)preg_replace('/\D/','',$b['name']));
+// Several products in one category: the customer picks the product first, then its own options.
+if(count($items)>1){foreach($items as &$item){$item['variants']=array_map(fn($v)=>['Product'=>$item['name']]+$v,$item['variants']?:[[]]);}unset($item);}
 $catBrands=brandsIn($entry);
 $isPlywood=str_contains($parent['slug'],'plywood');
 $name=$entry['name'];
@@ -203,6 +205,6 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
 </section>
 
 <dialog class="zoom-dialog" aria-label="Enlarged image"><button class="icon-button zoom-close" aria-label="Close image zoom"><?=icon('x')?></button><img src="<?=e($gallery[0]['src'])?>" alt="Enlarged image of <?=e($name)?>"></dialog>
-<script id="category-data" type="application/json"><?=json_encode(['name'=>$name,'url'=>$GLOBALS['canonical'],'whatsapp'=>whatsappReady()?$site['whatsapp']:'','range'=>$range,'perUnit'=>$perUnit,'labels'=>array_combine(array_keys($optionGroups)?:[],array_map($optionLabel,array_keys($optionGroups))?:[]),'products'=>array_map(fn($p)=>['id'=>$p['id'],'price'=>$p['price_text'],'variants'=>$p['variants']],$items)],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?></script>
+<script id="category-data" type="application/json"><?=json_encode(['name'=>$name,'url'=>$GLOBALS['canonical'],'whatsapp'=>whatsappReady()?$site['whatsapp']:'','range'=>$range,'perUnit'=>$perUnit,'labels'=>array_combine(array_keys($optionGroups)?:[],array_map($optionLabel,array_keys($optionGroups))?:[]),'products'=>array_map(fn($p)=>['id'=>$p['id'],'price'=>$p['price_text'],'image'=>$p['image'],'variants'=>$p['variants']],$items)],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?></script>
 <script src="<?=e(asset('assets/js/category.js'))?>" defer></script>
 <?php pageEnd();?>

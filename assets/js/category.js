@@ -66,6 +66,7 @@ const update=changedKey=>{
   if(summary)summary.textContent=([...(brand?[brandName||'Any brand']:[]),...Object.values(sel)].join(' · ')||'All options')+(add&&!listed?' (not listed, please ask us)':'');
   if(wa&&d.whatsapp)wa.href=`https://wa.me/${d.whatsapp}?text=${encodeURIComponent(message(brandName,sel))}`;
   if(productInput&&product)productInput.value=product.id;
+  if(changedKey==='Product'&&product&&product.image){const m=document.querySelector('#cp-main-image');if(m&&!m.src.endsWith(product.image))setPic(m,product.image);}
 };
 form?.addEventListener('change',e=>{
   const m=/^options\[(.*)\]$/.exec(e.target?.name||'');
