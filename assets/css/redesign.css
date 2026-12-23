@@ -1058,6 +1058,25 @@ footer.site-footer p{color:inherit}
   .bp-body .bc-view{margin-top:0}
 }
 
+/* Brand page with a single category: its products, listed directly. */
+.bp-range .bp-head{display:block}
+.bp-range .bp-head p{max-width:70ch;margin:8px 0 0;color:var(--muted);font-size:15px;line-height:1.65}
+
+/* Category page: the product list as an even grid, three rows until "Show more". */
+.pd-field[data-option="Product"]{align-items:start}
+.pd-field[data-option="Product"]>.pd-legend{padding-top:13px}
+.pd-field[data-option="Product"] .pd-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.pd-field[data-option="Product"] .pd-choice>span{height:100%;align-items:center;padding:11px 14px}
+.pd-field[data-option="Product"] .pd-choice b{font-size:13px;line-height:1.35}
+.cp-more{grid-column:2;justify-self:start;padding:9px 20px;border:1.5px solid var(--brass);border-radius:99px;background:transparent;color:var(--brass);font:700 13px Inter,'Inter Fallback',sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.cp-more:hover{background:var(--brass);color:#fff}
+.cp-more[hidden]{display:none}
+@media (max-width:560px){
+  .pd-field[data-option="Product"]>.pd-legend{padding-top:0}
+  .pd-field[data-option="Product"] .pd-choices{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .cp-more{grid-column:1;justify-self:stretch}
+}
+
 /* ───────────── About page: one-column intro and the three-step panel ───────────── */
 .about-purpose{display:block}
 .about-category-section{padding-bottom:8px} /* the footer brings its own space */

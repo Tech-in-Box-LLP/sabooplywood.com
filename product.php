@@ -19,11 +19,7 @@ $summary=$product['short_description']?:'Choose your size and quantity below, ad
 $specs=$product['specifications'];
 $priceBounds=priceBounds($product['price_text']);
 $sqft=function(string $v):string{return preg_match('/^(\d+(?:\.\d+)?)\s*[×x]\s*(\d+(?:\.\d+)?)\s*ft$/iu',$v,$m)?rtrim(rtrim(number_format($m[1]*$m[2],1),'0'),'.').' sq ft':'';};
-$siblings=array_values(array_filter($products,fn($p)=>$p['category_id']===$product['category_id']));
-usort($siblings,fn($a,$b)=>(int)preg_replace('/\D/','',$a['name'])<=>(int)preg_replace('/\D/','',$b['name']));
-$thicknessOf=fn($p)=>$p['variants'][0]['Thickness']??($p['specifications']['Thickness']??$p['name']);
 $tabs=['product-overview'=>'Overview','product-specifications'=>'Specifications'];
-if(count($siblings)>1)$tabs['compare-options']='Compare options';
 $tabs['product-faq']='FAQs';
 $waSubject=$product['name'];
 pageStart(
@@ -112,17 +108,6 @@ if($product['name']!==$category['name'])$crumbs[$product['name']]='';else $crumb
         <div class="pd-ask"><span>Not sure which one fits?</span><?php whatsappButton('Ask us','Hello Saboo Plywood, I need help choosing '.$product['name'].'.','pd-ask-btn');?></div>
     </aside>
 </section>
-
-<?php if(count($siblings)>1):?>
-<section class="container pd-section pd-compare-wrap" id="compare-options">
-    <h2>Other <?=e(strtolower($category['name']))?> options</h2>
-    <ul class="pd-compare">
-        <?php foreach($siblings as $s):$cur=$s['id']===$product['id'];?>
-        <li class="<?=$cur?'is-current':''?>"><div class="pd-compare-name"><strong><?=e($thicknessOf($s))?></strong><span><?=e($s['name'])?></span></div><div class="pd-compare-price"><span>Approx. price</span><strong><?=e($s['price_text']?:'On request')?></strong></div><?php if($cur):?><span class="pd-viewing"><?=icon('check')?> Viewing</span><?php else:?><a class="pd-link" href="product.php?slug=<?=e($s['slug'])?>">View <?=icon('arrow-right')?></a><?php endif;?></li>
-        <?php endforeach;?>
-    </ul>
-</section>
-<?php endif;?>
 
 <?php
 $faqs=[

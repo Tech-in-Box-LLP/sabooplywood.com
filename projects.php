@@ -39,7 +39,7 @@ $doneCount=count(array_filter($workList,fn($p)=>empty($p['sample'])));
       <div><span class="eyebrow">OUR WORK</span><h1>Projects we’ve completed.</h1></div>
       <?php if($doneCount):?><ul class="cg-stats"><li><strong><?=$doneCount?></strong> <?=$doneCount===1?'project':'projects'?></li></ul><?php endif;?>
     </div>
-    <p>See where we have worked and who we worked for, then compare materials for your own project.</p>
+    <p>See where we have worked and who we worked for, then choose materials for your own project.</p>
   </header>
 </div>
 

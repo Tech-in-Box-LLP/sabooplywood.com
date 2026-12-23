@@ -1,8 +1,10 @@
 <?php
-/* Photographs that must be credited (Wikimedia Commons, Creative Commons licences). Shown on image-credits.php. */
+/* Photograph credits shown on image-credits.php. Creative Commons photographs must stay listed; Unsplash ones are a courtesy. */
 $by = ['CC BY 3.0' => 'https://creativecommons.org/licenses/by/3.0/', 'CC BY-SA 3.0' => 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 4.0' => 'https://creativecommons.org/licenses/by-sa/4.0/', 'CC0' => 'https://creativecommons.org/publicdomain/zero/1.0/', 'Public domain' => 'https://creativecommons.org/publicdomain/mark/1.0/'];
 $row = fn ($subject, $file, $author, $licence) => ['subject' => $subject, 'title' => str_replace('_', ' ', $file), 'author' => $author,
     'licence' => $licence, 'licence_url' => $by[$licence], 'source' => 'https://commons.wikimedia.org/wiki/File:'.rawurlencode($file)];
+$unsplash = fn ($subject, $title, $author, $slug) => ['subject' => $subject, 'title' => $title, 'author' => $author,
+    'licence' => 'Unsplash License', 'licence_url' => 'https://unsplash.com/license', 'source' => 'https://unsplash.com/photos/'.$slug];
 return [
     $row('Plywood', 'Birch_plywood.jpg', 'Bystander', 'CC BY-SA 3.0'),
     $row('Plywood', 'Spruce_plywood.JPG', 'Bystander', 'CC BY-SA 3.0'),
@@ -23,4 +25,19 @@ return [
     $row('Wall finish', 'Dry_wall.jpg', 'MrBeastRapper', 'CC BY-SA 4.0'),
     $row('Drywall', 'Drywall_and_tools.jpg', 'Timothyjosephwood', 'CC BY-SA 4.0'),
     $row('Wall framing', 'Metal_Wall_Framing_(8938258).jpg', 'U.S. Navy NMCB-3, Petty Officer 3rd Class Matthew Noles', 'Public domain'),
+    $row('Plain ceiling tiles', '3000K_LED_T-Bar_Ceiling_Light.JPG', 'Rintojiang', 'CC BY 3.0'),
+    $row('Textured ceiling tiles', 'Suspended-ceiling-0a.jpg', 'Adamantios', 'CC BY-SA 3.0'),
+    $row('Fibre cement boards', 'Cement_Board.jpg', 'Michael Holley (Swtpc6800)', 'Public domain'),
+    $row('Fibre boards', 'MDF-Melaninharz_2009.jpg', 'Elke Wetzig (elya)', 'CC BY-SA 3.0'),
+    $row('Particle board', 'Spanplatte_2009.jpg', 'Elke Wetzig (elya)', 'CC BY-SA 3.0'),
+    $unsplash('External cladding', 'White concrete building during daytime', 'Martin Woortman', 'white-concrete-building-during-daytime-NzW5ytrqi34'),
+    $unsplash('Cladding planks', 'White wooden wall during daytime', 'Jon Moore', 'white-wooden-wall-during-daytime-Zjq1UTyT2kE'),
+    $unsplash('Stone cladding', 'Stone wall with beige blocks', 'Pawel Czerwinski', 'stone-wall-with-beige-blocks-Hixk9_ArhBY'),
+    $unsplash('Flexible plywood', 'A stack of wooden boards stacked on top of each other', 'Tim Meyer', 'a-stack-of-wooden-boards-stacked-on-top-of-each-other-NDQIHPA9Iv0'),
+    $unsplash('Veneer sheets', 'Stack of rectangular wood laminate boards', 'Adam Winger', 'brown-wooden-frame-on-green-grass-wSBL_x4R-Io'),
+    $unsplash('Timex doors', 'Interior hallway with wooden doors and decorative accents', 'Samuel Wibisono', 'interior-hallway-with-wooden-doors-and-decorative-accents-FK2uswdmJHQ'),
+    $unsplash('Film faced plywood', 'Stack of dark sheets', 'Shahabudin Ibragimov', 'stack-of-dark-blue-and-metallic-sheets-KdWRJ6BslWY'),
+    $unsplash('Shuttering boards', 'Stack of wooden boards', 'Yurii Hetsko', 'a-stack-of-wooden-boards-stacked-on-top-of-each-other--1SFWuFyxYw'),
+    $unsplash('Plywood', 'Curved plywood', 'Den Trushtin', 'white-textile-on-brown-wooden-table-ApsLq7FAbiE'),
+    $unsplash('Cement board surface', 'Grey concrete texture', 'Hydra 4x', 'grey-concrete-wall-with-texture-OL2tYVcApI4'),
 ];

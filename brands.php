@@ -34,7 +34,7 @@ $shownCount=count(array_filter($brandRows,fn($r)=>$r['shown']));
     <div class="bd-body">
         <div class="bd-title"><h3><a href="<?=e($href)?>"><?=e($brand['name'])?></a></h3><span><?=$leafs?plural(count($leafs),'category','categories'):'On request'?></span></div>
         <p><?=e($about)?></p>
-        <?php if($chips):?><ul class="bd-cats"><?php foreach($chips as $c):?><li><a href="category.php?slug=<?=e($c['slug'])?>#brands"><?=e($c['name'])?></a></li><?php endforeach;?><?php if(count($leafs)>count($chips)):?><li><a href="<?=e($href)?>#offers">+<?=count($leafs)-count($chips)?> more</a></li><?php endif;?></ul><?php endif;?>
+        <?php if($chips):?><ul class="bd-cats"><?php foreach($chips as $c):?><li><a href="category.php?slug=<?=e($c['slug'])?>&amp;brand=<?=e($brand['slug'])?>"><?=e($c['name'])?></a></li><?php endforeach;?><?php if(count($leafs)>count($chips)):?><li><a href="<?=e($href)?>">+<?=count($leafs)-count($chips)?> more</a></li><?php endif;?></ul><?php endif;?>
         <span class="bd-view" aria-hidden="true">View brand <?=icon('arrow-right')?></span>
     </div>
 </article>

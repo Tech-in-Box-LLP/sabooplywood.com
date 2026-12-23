@@ -7,9 +7,13 @@ if(!$entry['parent_id']){header('Location: '.categoryUrl($entry),true,302);exit;
 $parent=mainCategoryOf($entry);
 $items=productsIn($entry);
 usort($items,fn($a,$b)=>(int)preg_replace('/\D/','',$a['name'])<=>(int)preg_replace('/\D/','',$b['name']));
+// Reached from a brand's page (?brand=slug): that brand alone is shown, with no other brands beside it.
+$only=is_string($_GET['brand']??null)?findBy($brands,'slug',$_GET['brand']):null;
+if($only&&!in_array($only['id'],array_column(brandsIn($entry),'id'),true))$only=null;
+if($only)$items=array_values(array_filter($items,fn($p)=>$p['brand_id']==$only['id']));
 // Several products in one category: the customer picks the product first, then its own options.
 if(count($items)>1){foreach($items as &$item){$item['variants']=array_map(fn($v)=>['Product'=>$item['name']]+$v,$item['variants']?:[[]]);}unset($item);}
-$catBrands=brandsIn($entry);
+$catBrands=$only?[$only]:brandsIn($entry);
 $isPlywood=str_contains($parent['slug'],'plywood');
 $name=$entry['name'];
 
@@ -18,6 +22,11 @@ $optionGroups=[];
 foreach($items as $p)foreach($p['variants'] as $variant)foreach($variant as $key=>$value)$optionGroups[$key][]=$value;
 foreach($optionGroups as $key=>$values){
     $optionGroups[$key]=array_values(array_unique($values)); // keeps the products' own order (thickness ascending, 8 × 4 ft first)
+}
+// Product choices are grouped by brand, so a long list is easy to scan.
+if(isset($optionGroups['Product'])){
+    $rank=[];foreach($items as $p)$rank[$p['name']]=[findBy($brands,'id',$p['brand_id'])['name']??'',(int)preg_replace('/\D/','',$p['name'])?:PHP_INT_MAX];
+    usort($optionGroups['Product'],fn($a,$b)=>$rank[$a]<=>$rank[$b]);
 }
 $optionLabel=fn(string $key):string=>($key==='Size'&&$isPlywood)?'Sheet size':$key;
 $matchProduct=function(array $selected)use($items):?array{
@@ -75,15 +84,16 @@ $faqs=[
         ?'We can arrange '.$name.' from '.(count($brandNames)>1?implode(', ',array_slice($brandNames,0,-1)).' and '.end($brandNames):$brandNames[0]).'. Open a brand to see everything it covers, or message us and we will confirm current availability.'
         :'Tell us what you need and we will confirm which brands we can supply for '.$name.'.',
 ];
+if($only)array_shift($faqs); // no "which brands" question on a single brand's page
 if($optionText)$faqs['Which options are listed for '.$name.'?']='Listed options – '.implode('; ',$optionText).'. Availability changes, so we confirm it with your quote.';
-$faqs['How can I get a quote?']=($items?'Pick a brand'.($optionGroups?' and your options':'').' above, add it to your quote list and send the quote request, or message us your requirement.':'Message us your requirement on WhatsApp.').' We will confirm current pricing and availability.';
+$faqs['How can I get a quote?']=($items?($only?($optionGroups?'Pick your options above, add it':'Add it'):'Pick a brand'.($optionGroups?' and your options':'').' above, add it').' to your quote list and send the quote request, or message us your requirement.':'Message us your requirement on WhatsApp.').' We will confirm current pricing and availability.';
 $faqs[$low!==null?'Is the price shown final?':'Why are prices not listed?']=$low!==null
     ?'The price shown is an approximate range. The final price depends on brand, grade, quantity and delivery location, and is confirmed in your quote.'
     :'Prices change with the brand, grade, thickness, quantity and delivery location, so we confirm them in your quote.';
 
 $tabs=['category-overview'=>'Overview'];
 if($showFacts)$tabs['category-facts']='Quick facts';
-$tabs['brands']='Brands';
+if(!$only)$tabs['brands']='Brands';
 $tabs['category-faq']='FAQs';
 
 $quoteMessage=function(string $brand,array $selected,string $url)use($name,$optionLabel):string{
@@ -95,9 +105,9 @@ $waSubject=$name;
 pageStart($entry['meta_title']?:$name.' Products',$entry['meta_description']?:($entry['description']?:'Browse '.$name.' at Saboo Plywood.'),'?slug='.rawurlencode($entry['slug']),$entry['image']);
 jsonLd(faqSchema($faqs));
 jsonLd(['@type'=>'CollectionPage','name'=>$name,'description'=>$entry['description']?:$name,'url'=>$GLOBALS['canonical']]);
-$waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonical'])):'';
+$waHref=whatsappReady()?whatsappUrl($quoteMessage($only['name']??'',$selected,$GLOBALS['canonical'])):'';
 ?>
-<div class="container pd-crumbs"><?php $crumbs=['Categories'=>'categories.php',$parent['name']=>categoryUrl($parent),$name=>''];include 'includes/breadcrumb.php';?></div>
+<div class="container pd-crumbs"><?php $crumbs=$only?['Brands'=>'brands.php',$only['name']=>'brand.php?slug='.rawurlencode($only['slug']),$name=>'']:['Categories'=>'categories.php',$parent['name']=>categoryUrl($parent),$name=>''];include 'includes/breadcrumb.php';?></div>
 
 <section class="container pd-hero" aria-label="<?=e($name)?> selection">
     <div class="pd-gallery">
@@ -108,7 +118,7 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
     </div>
 
     <div class="pd-buy">
-        <div class="pd-kicker">Category: <a href="<?=e(categoryUrl($parent))?>"><?=e($parent['name'])?></a><?php if($catBrands):?><span aria-hidden="true">|</span><a href="#brands"><?=plural(count($catBrands),'brand')?></a><?php endif;?></div>
+        <div class="pd-kicker">Category: <a href="<?=e(categoryUrl($parent))?>"><?=e($parent['name'])?></a><?php if($only):?><span aria-hidden="true">|</span>Brand: <a href="brand.php?slug=<?=e($only['slug'])?>"><?=e($only['name'])?></a><?php elseif($catBrands):?><span aria-hidden="true">|</span><a href="#brands"><?=plural(count($catBrands),'brand')?></a><?php endif;?></div>
         <h1><?=e($name)?></h1>
         <p class="pd-lead"><?=e($entry['description']?:'See which brands we offer, then ask for a quote.')?></p>
 
@@ -125,7 +135,8 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
             <?php if($current): // main.js sends this form in the background; category.js keeps the product up to date with the choices. ?>
             <input type="hidden" name="csrf" value="<?=e(csrfToken())?>"><input type="hidden" name="action" value="add"><input type="hidden" name="go" value="back"><input type="hidden" name="qty" value="1"><input type="hidden" name="product_id" id="cp-product" value="<?=(int)$current['id']?>">
             <?php endif;?>
-            <?php if($catBrands):?>
+            <?php if($only):?><input type="hidden" id="cp-brand" name="options[Brand]" value="<?=e($only['name'])?>">
+            <?php elseif($catBrands):?>
             <div class="pd-field" data-option="__brand"><label class="pd-legend" for="cp-brand">Brand</label><div class="pd-choices"><span class="cp-select"><select id="cp-brand" name="options[Brand]"><option value="">Any brand</option><?php foreach($catBrands as $brand):?><option value="<?=e($brand['name'])?>"><?=e($brand['name'])?></option><?php endforeach;?></select><?=icon('chevron-down')?></span></div></div>
             <?php endif;?>
             <?php foreach($optionGroups as $key=>$values):$gid='opt-'.preg_replace('/\W+/','-',strtolower($key));?>
@@ -133,7 +144,7 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
             <?php endforeach;?>
 
             <div class="pd-actions cp-buy">
-                <?php if($catBrands||$optionGroups):?><p class="pd-selection"><span>Your selection</span><strong id="cp-summary" aria-live="polite"><?=e(implode(' · ',array_merge($catBrands?['Any brand']:[],array_values($selected))?:['All options']))?></strong></p><?php endif;?>
+                <?php if($catBrands||$optionGroups):?><p class="pd-selection"><span>Your selection</span><strong id="cp-summary" aria-live="polite"><?=e(implode(' · ',array_merge($catBrands?[$only['name']??'Any brand']:[],array_values($selected))?:['All options']))?></strong></p><?php endif;?>
                 <?php if($current):?>
                 <button type="submit" class="btn btn-add-cart pd-cta"><?=icon('shopping-cart')?> Add to quote list</button>
                 <?php // Nothing listed to add yet: the quote goes by WhatsApp instead.
@@ -147,7 +158,7 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
             <li class="is-wa"><?=waIcon()?><span>Quote on WhatsApp</span></li>
             <li><?=icon('receipt')?><span>Pay only after quote</span></li>
         </ul>
-        <div class="pd-help"><?php if($site['phone']):?><a href="tel:<?=e(preg_replace('/[^+0-9]/','',$site['phone']))?>"><?=icon('phone')?> Call <?=e($site['phone'])?></a><?php else:?><a href="contact.php"><?=icon('headphones')?> Need help? Contact us</a><?php endif;?><a href="<?=$showFacts?'#category-facts':'#brands'?>"><?=$showFacts?'Quick facts':'See brands'?> <?=icon('arrow-down')?></a></div>
+        <div class="pd-help"><?php if($site['phone']):?><a href="tel:<?=e(preg_replace('/[^+0-9]/','',$site['phone']))?>"><?=icon('phone')?> Call <?=e($site['phone'])?></a><?php else:?><a href="contact.php"><?=icon('headphones')?> Need help? Contact us</a><?php endif;?><a href="<?=$showFacts?'#category-facts':($only?'#category-overview':'#brands')?>"><?=$showFacts?'Quick facts':($only?'Overview':'See brands')?> <?=icon('arrow-down')?></a></div>
     </div>
 </section>
 
@@ -168,7 +179,7 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
     </aside><?php endif;?>
 </section>
 
-<section id="brands" class="container pd-section cp-brands" aria-labelledby="bc-title">
+<?php if(!$only):?><section id="brands" class="container pd-section cp-brands" aria-labelledby="bc-title">
     <div class="bc-head">
         <div><h2 id="bc-title">Brands for <?=e($name)?></h2><p><?=$catBrands?'Tap a brand to see everything it offers. Many of these brands also cover other categories.':'We can source this category on request. Tell us what you need and we will confirm the brands and availability.'?></p></div>
         <?php if($catBrands):?><span class="bc-count"><strong><?=count($catBrands)?></strong> <?=count($catBrands)===1?'brand':'brands'?></span><?php endif;?>
@@ -186,9 +197,9 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
     <?php else:?>
     <div class="bc-empty"><?=icon('message-circle')?><div><strong>Brands for <?=e($name)?> on request</strong><span>Message us your requirement and we will confirm which brands we can supply.</span></div><?php whatsappButton('Ask on WhatsApp','Hello Saboo Plywood, which brands do you have for '.$name.'?','btn btn-wa');?></div>
     <?php endif;?>
-</section>
+</section><?php endif;?>
 
-<?php $siblings=array_values(array_filter($parent['items'],fn($item)=>$item['id']!==$entry['id']));if($siblings):?><section id="related-categories" class="container pd-related"><?php sectionHead('KEEP EXPLORING','More '.$parent['name'].' categories','categories.php','All categories');?><div class="material-category-grid"><?php foreach(array_slice($siblings,0,3) as $category)include 'includes/category-card.php';?></div></section><?php endif;?>
+<?php $siblings=array_values(array_filter($parent['items'],fn($item)=>$item['id']!==$entry['id']));if($siblings&&!$only):?><section id="related-categories" class="container pd-related"><?php sectionHead('KEEP EXPLORING','More '.$parent['name'].' categories','categories.php','All categories');?><div class="material-category-grid"><?php foreach(array_slice($siblings,0,3) as $category)include 'includes/category-card.php';?></div></section><?php endif;?>
 
 <section class="container pd-section pd-faq" id="category-faq">
     <h2>Frequently asked questions</h2>
@@ -205,6 +216,6 @@ $waHref=whatsappReady()?whatsappUrl($quoteMessage('',$selected,$GLOBALS['canonic
 </section>
 
 <dialog class="zoom-dialog" aria-label="Enlarged image"><button class="icon-button zoom-close" aria-label="Close image zoom"><?=icon('x')?></button><img src="<?=e($gallery[0]['src'])?>" alt="Enlarged image of <?=e($name)?>"></dialog>
-<script id="category-data" type="application/json"><?=json_encode(['name'=>$name,'url'=>$GLOBALS['canonical'],'whatsapp'=>whatsappReady()?$site['whatsapp']:'','range'=>$range,'perUnit'=>$perUnit,'labels'=>array_combine(array_keys($optionGroups)?:[],array_map($optionLabel,array_keys($optionGroups))?:[]),'products'=>array_map(fn($p)=>['id'=>$p['id'],'price'=>$p['price_text'],'image'=>$p['image'],'variants'=>$p['variants']],$items)],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?></script>
+<script id="category-data" type="application/json"><?=json_encode(['name'=>$name,'url'=>$GLOBALS['canonical'],'whatsapp'=>whatsappReady()?$site['whatsapp']:'','range'=>$range,'perUnit'=>$perUnit,'labels'=>array_combine(array_keys($optionGroups)?:[],array_map($optionLabel,array_keys($optionGroups))?:[]),'products'=>array_map(fn($p)=>['id'=>$p['id'],'brand'=>findBy($brands,'id',$p['brand_id'])['name']??'','price'=>$p['price_text'],'image'=>$p['image'],'variants'=>$p['variants']],$items)],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?></script>
 <script src="<?=e(asset('assets/js/category.js'))?>" defer></script>
 <?php pageEnd();?>

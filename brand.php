@@ -56,15 +56,30 @@ pageStart($entry['meta_title']?:$entry['name'].' – Categories & Range',$entry[
         <div><span class="eyebrow">BRAND</span><h1><?=e($entry['name'])?></h1></div>
       </div>
       <?php if($offered):?><ul class="cg-stats">
+        <?php if($offeredCount===1):$n=count(array_filter(productsIn($offered[0]['items'][0]),fn($p)=>$p['brand_id']==$entry['id']));?>
+        <li><strong><?=$n?></strong> <?=$n===1?'product':'products'?></li>
+        <?php else:?>
         <li><strong><?=$offeredCount?></strong> <?=$offeredCount===1?'category':'categories'?></li>
         <li><strong><?=count($offered)?></strong> <?=count($offered)===1?'range':'ranges'?></li>
+        <?php endif;?>
       </ul><?php endif;?>
     </div>
     <p><?=e($entry['description']?:'Ask us about the '.$entry['name'].' range, current pricing and availability.')?></p>
   </header>
 </div>
 
-<?php if($offered):$lg=$rowSpans($offeredCount,4);$md=$rowSpans($offeredCount,2);$i=0;?>
+<?php // A brand with one category needs no card to click through: all its products are listed right here.
+$own=$offeredCount===1?array_values(array_filter(productsIn($offered[0]['items'][0]),fn($p)=>$p['brand_id']==$entry['id'])):[];
+usort($own,fn($a,$b)=>strnatcasecmp($a['name'],$b['name']));
+if($own):$only=$offered[0]['items'][0];?>
+<section id="offers" class="container bp-section bp-range" aria-labelledby="bp-offers-title">
+    <div class="bp-head">
+        <h2 id="bp-offers-title"><?=e($only['name'])?> from <?=e($entry['name'])?></h2>
+        <?php if($only['description']):?><p><?=e($only['description'])?></p><?php endif;?>
+    </div>
+    <div class="product-grid"><?php $hideWish=true;foreach($own as $product)include 'includes/product-card.php';unset($hideWish);?></div>
+</section>
+<?php elseif($offered):$lg=$rowSpans($offeredCount,4);$md=$rowSpans($offeredCount,2);$i=0;?>
 <section id="offers" class="container bp-section" aria-labelledby="bp-offers-title">
     <div class="bp-head">
         <h2 id="bp-offers-title">What <?=e($entry['name'])?> offers</h2>
@@ -76,14 +91,14 @@ pageStart($entry['meta_title']?:$entry['name'].' – Categories & Range',$entry[
         <?php endif;?>
     </div>
     <div class="bp-grid">
-    <?php foreach($offered as $o):foreach($o['items'] as $c):$href='category.php?slug='.rawurlencode($c['slug']).'#brands';?>
+    <?php foreach($offered as $o):foreach($o['items'] as $c):$href='category.php?slug='.rawurlencode($c['slug']).'&brand='.rawurlencode($entry['slug']);?>
         <div class="bp-cell" data-type="<?=e($o['group']['slug'])?>" style="--lg:<?=$lg[$i]?>;--md:<?=$md[$i]?>">
             <article class="bp-card">
                 <a class="bp-img" href="<?=e($href)?>" tabindex="-1" aria-hidden="true"><img src="<?=e($c['image'])?>" alt="" width="640" height="400" loading="lazy"></a>
                 <div class="bp-body">
                     <span class="bp-type"><?=e($o['group']['name'])?></span>
                     <h3><a href="<?=e($href)?>"><?=e($c['name'])?></a></h3>
-                    <a class="bc-view" href="<?=e($href)?>">Compare brands <?=icon('arrow-right')?></a>
+                    <a class="bc-view" href="<?=e($href)?>">Show more <?=icon('arrow-right')?></a>
                 </div>
             </article>
         </div>
