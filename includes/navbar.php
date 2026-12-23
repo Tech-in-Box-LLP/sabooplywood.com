@@ -69,7 +69,7 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
 
     <form class="hd-search" action="search.php" method="get" role="search">
         <label class="sr-only" for="hd-q"><?=e($hdSearchLabel)?></label>
-        <input id="hd-q" name="q" type="search" placeholder="<?=e($hdSearchLabel)?>…" autocomplete="off" enterkeyhint="search" value="<?=e($hdQuery)?>">
+        <input id="hd-q" name="q" type="search" required pattern=".*\S.*" title="Type a product, brand or category" placeholder="<?=e($hdSearchLabel)?>…" autocomplete="off" enterkeyhint="search" value="<?=e($hdQuery)?>">
         <button type="submit" class="hd-search-go" aria-label="<?=e($hdSearchLabel)?>"><?=icon('search')?></button>
         <button type="button" class="hd-search-close" aria-label="Close search"><?=icon('x')?></button>
         <?php if($hdPopular):?>
@@ -97,7 +97,7 @@ $hdCur=static fn(string $key): string=>$hdActive===$key?' aria-current="page"':'
     <div class="hd-d-body">
         <form class="hd-d-search" action="search.php" method="get" role="search">
             <label class="sr-only" for="hd-dq"><?=e($hdSearchLabel)?></label>
-            <?=icon('search')?><input id="hd-dq" name="q" type="search" placeholder="<?=e($hdSearchLabel)?>…" autocomplete="off" enterkeyhint="search">
+            <?=icon('search')?><input id="hd-dq" name="q" type="search" required pattern=".*\S.*" title="Type a product, brand or category" placeholder="<?=e($hdSearchLabel)?>…" autocomplete="off" enterkeyhint="search">
         </form>
         <div class="hd-d-nav" role="navigation" aria-label="Mobile navigation"><ul>
         <?php foreach($hdNav as $key=>[$url,$label,$ico]):if($key==='products')continue; // that entry only opens the desktop menu ?>

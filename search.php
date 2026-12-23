@@ -1,6 +1,8 @@
 <?php
 require 'functions/helpers.php';
 $query=mb_substr(trim(is_string($_GET['q']??null)?$_GET['q']:''),0,80);
+// A blank search has nothing to show: send the visitor to the categories instead of an empty page.
+if($query===''){header('Location: categories.php',true,302);exit;}
 $needle=mb_strtolower($query);
 $GLOBALS['noindex']=true; // search results are not for search engines
 $matches=static fn(array $row,array $fields):bool=>$needle!==''&&(bool)array_filter($fields,fn($f)=>str_contains(mb_strtolower((string)($row[$f]??'')),$needle));
@@ -30,7 +32,7 @@ pageStart($query!==''?'Search: '.$query:'Search','Search the products, brands an
     <span class="eyebrow">SEARCH</span>
     <h1><?=$query!==''?e(plural($total,'result')).' for “'.e($query).'”':'Search '.$searchable?></h1>
     <form method="get" action="search.php" role="search">
-        <label class="directory-search"><?=icon('search')?><input name="q" type="search" value="<?=e($query)?>" placeholder="Try “marine” or a brand name" aria-label="Search <?=$searchable?>" autocomplete="off" enterkeyhint="search"></label>
+        <label class="directory-search"><?=icon('search')?><input name="q" type="search" required pattern=".*\S.*" title="Type a product, brand or category" value="<?=e($query)?>" placeholder="Try “marine” or a brand name" aria-label="Search <?=$searchable?>" autocomplete="off" enterkeyhint="search"></label>
     </form>
 </section>
 <?php if($foundProducts):?>
@@ -44,7 +46,5 @@ pageStart($query!==''?'Search: '.$query:'Search','Search the products, brands an
 <?php endif;?>
 <?php if($query!==''&&!$total):?>
 <section class="container section"><div class="empty-state"><?=icon('search')?><h2>Nothing found for “<?=e($query)?>”</h2><p>Try a shorter word, or browse every category and brand. You can also tell us what you need.</p><p><a class="text-link" href="categories.php">All categories <?=icon('arrow-right')?></a> &nbsp; <a class="text-link" href="brands.php">All brands <?=icon('arrow-right')?></a></p><?php whatsappButton('Ask on WhatsApp','Hello Saboo Plywood, I could not find what I was looking for: '.$query,'btn btn-wa');?></div></section>
-<?php elseif($query===''):?>
-<section class="container section"><div class="empty-state"><?=icon('layout-grid')?><h2>Find a category or brand</h2><p>Type what you are looking for above, or browse everything we offer.</p><p><a class="text-link" href="categories.php">All categories <?=icon('arrow-right')?></a> &nbsp; <a class="text-link" href="brands.php">All brands <?=icon('arrow-right')?></a></p></div></section>
 <?php endif;?>
 <?php pageEnd();?>
