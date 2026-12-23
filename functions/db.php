@@ -26,7 +26,8 @@ function mediaUrl(?string $value): string
 {
     $value = trim((string) $value);
     if ($value === '') {
-        return 'assets/images/placeholder.svg';
+        // Nothing uploaded yet: show a plywood photograph, never a blank box.
+        return 'https://images.unsplash.com/photo-1517958189574-a9423e47b514?w=1200&h=1000&fit=crop&q=75&auto=format';
     }
     if (preg_match('#^https?://#i', $value) || str_starts_with($value, 'assets/')) {
         return $value;
